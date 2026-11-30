@@ -1,59 +1,101 @@
-import { DOCUMENT, inject, Service } from '@angular/core';
+import { DestroyRef, DOCUMENT, inject, reflectComponentType, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PRIMARY_OUTLET, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { DEFAULT_PAGE_METADATA } from '@jet/constants/default-page-metadata.constant';
 import { PageMetadata } from '@jet/interfaces/page-metadata.interface';
+import { TranslocoService } from '@jsverse/transloco';
+import { catchError, of, Subscription, switchMap } from 'rxjs';
 import { WebSite, WithContext } from 'schema-dts';
 import { LoggerService } from '../logger/logger.service';
+
+const SITE_NAME = 'Jet';
+const DEFAULT_METADATA_KEY = 'constants.page-metadata';
 
 /* eslint-disable @typescript-eslint/naming-convention */
 const WEBSITE_JSON_LD: WithContext<WebSite> = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: DEFAULT_PAGE_METADATA.title,
+  name: SITE_NAME,
   url: new URL('/', import.meta.env.NG_APP_APP_URL).href,
 };
 /* eslint-enable @typescript-eslint/naming-convention */
 
 @Service()
 export class PageMetadataService extends TitleStrategy {
+  readonly #destroyRef = inject(DestroyRef);
   readonly #document = inject(DOCUMENT);
   readonly #meta = inject(Meta);
   readonly #title = inject(Title);
+  readonly #translocoService = inject(TranslocoService);
   readonly #loggerService = inject(LoggerService);
+  #translationSubscription: Subscription | undefined;
 
   public constructor() {
     super();
 
+    this.#translationSubscription = undefined;
+    this.#destroyRef.onDestroy(() => this.#translationSubscription?.unsubscribe());
     this.#loggerService.logServiceInitialization('PageMetadataService');
   }
 
   public override updateTitle(routerStateSnapshot: RouterStateSnapshot): void {
     let route = routerStateSnapshot.root;
     let pageMetadata: Partial<PageMetadata> | undefined;
+    let component = route.component;
 
     while (true) {
       pageMetadata = route.data['pageMetadata'] ?? pageMetadata;
+      component = route.component ?? component;
       const child = route.children.find((candidate) => candidate.outlet === PRIMARY_OUTLET);
       if (!child) break;
       route = child;
     }
 
-    const title =
-      pageMetadata?.title ?? this.buildTitle(routerStateSnapshot) ?? DEFAULT_PAGE_METADATA.title;
+    const componentKey = component
+      ? reflectComponentType(component)?.selector.replace(/^jet-/, '')
+      : undefined;
+    const metadataKeys = [DEFAULT_METADATA_KEY];
+    if (componentKey) metadataKeys.push(`${componentKey}.page-metadata`);
+    const routeTitle = this.buildTitle(routerStateSnapshot);
     const image = pageMetadata?.og?.image ?? DEFAULT_PAGE_METADATA.og.image;
     const url = new URL(routerStateSnapshot.url, import.meta.env.NG_APP_APP_URL);
     url.search = '';
     url.hash = '';
 
-    this.#updateTitle(title);
-    this.#updateDescription(pageMetadata?.description ?? DEFAULT_PAGE_METADATA.description);
+    this.#translationSubscription?.unsubscribe();
+    this.#translationSubscription = this.#translocoService.langChanges$
+      .pipe(
+        switchMap((language) =>
+          this.#translocoService
+            .selectTranslateObject<Pick<Partial<PageMetadata>, 'description' | 'title'>>(
+              metadataKeys,
+              {},
+              language,
+            )
+            .pipe(catchError(() => of([]))),
+        ),
+      )
+      .subscribe(([defaultMetadata, localizedMetadata]) => {
+        this.#updateTitle(
+          pageMetadata?.title ??
+            localizedMetadata?.title ??
+            routeTitle ??
+            defaultMetadata?.title ??
+            SITE_NAME,
+        );
+        this.#updateDescription(
+          pageMetadata?.description ??
+            localizedMetadata?.description ??
+            defaultMetadata?.description ??
+            '',
+        );
+      });
     this.#updateCanonical(url.href);
     this.#updateWebsiteJsonLd(url.pathname === '/');
     this.#updateNoIndex(pageMetadata?.noIndex ?? DEFAULT_PAGE_METADATA.noIndex);
     this.#updateOpenGraphImage(image);
     this.#updateOpenGraphType(pageMetadata?.og?.type ?? DEFAULT_PAGE_METADATA.og.type);
-    this.#updateOpenGraphSiteName(DEFAULT_PAGE_METADATA.title);
+    this.#updateOpenGraphSiteName(SITE_NAME);
     this.#updateTwitterCard(pageMetadata?.twitter?.card ?? DEFAULT_PAGE_METADATA.twitter.card);
   }
 

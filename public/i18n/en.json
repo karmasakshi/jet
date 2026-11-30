@@ -28,15 +28,23 @@
     "english": "English",
     "home": "Home",
     "light": "Light",
+    "page-metadata": { "description": "Jet.", "title": "Jet" },
     "profile": "Profile",
     "settings": "Settings"
   },
   "footer": { "v-x": "v{{ x }}" },
-  "home-page": { "toolbar-title": "Jet" },
+  "home-page": {
+    "page-metadata": {
+      "description": "Angular framework for your AI agents to consistently build accessible, performant, scalable and secure web apps.",
+      "title": "Jet: Angular framework for building high quality web apps"
+    },
+    "toolbar-title": "Jet"
+  },
   "message-page": {
     "message": "Message",
     "not-found": "Not found",
     "open-home": "Open Home",
+    "page-metadata": { "title": "Message" },
     "sign-in-link-description": "Click the link in the email we sent to sign in.",
     "sign-in-link-sent": "Sign in link sent",
     "that-page-doesnt-exist": "That page doesn't exist.",
@@ -63,6 +71,7 @@
     "email": "Email",
     "name": "Name",
     "name-error-maxlength-x": "Name must be at most {{ x }} characters",
+    "page-metadata": { "title": "Profile" },
     "phone": "Phone",
     "profile": "Profile",
     "profile-created-on-x": "Profile created on {{ x }}",
@@ -78,6 +87,7 @@
     "email": "Email",
     "email-error-email": "Enter a valid email",
     "email-error-required": "Email is required",
+    "page-metadata": { "title": "Reset Password" },
     "reset-password": "Reset password",
     "sign-in": "Sign in",
     "sign-up": "Sign up",
@@ -89,6 +99,10 @@
     "check-for-updates": "Check for updates",
     "keep-settings-and-reload": "Keep settings and reload",
     "last-checked-on-x": "Last checked on {{ x }}",
+    "page-metadata": {
+      "description": "Manage your language, color scheme, and app updates.",
+      "title": "Settings"
+    },
     "reload": "Reload",
     "reset": "Reset",
     "reset-settings-and-reload": "Reset settings and reload",
@@ -107,6 +121,7 @@
     "otp": "OTP",
     "otp-error-pattern": "Enter the 6-digit OTP",
     "otp-error-required": "OTP is required",
+    "page-metadata": { "title": "Sign In" },
     "password": "Password",
     "password-error-minlength-x": "Password must be at least {{ x }} characters",
     "password-error-required": "Password is required",
@@ -124,12 +139,13 @@
     "toggle-visibility": "Toggle visibility",
     "toolbar-title": "Sign In"
   },
-  "sign-out-page": { "toolbar-title": "Sign Out" },
+  "sign-out-page": { "page-metadata": { "title": "Sign Out" }, "toolbar-title": "Sign Out" },
   "sign-up-page": {
     "clear": "Clear",
     "email": "Email",
     "email-error-email": "Enter a valid email",
     "email-error-required": "Email is required",
+    "page-metadata": { "title": "Sign Up" },
     "password": "Password",
     "password-confirmation": "Password confirmation",
     "password-confirmation-error-minlength-x": "Password confirmation must be at least {{ x }} characters",
@@ -158,6 +174,7 @@
     "new-password-confirmation-error-required": "New password confirmation is required",
     "new-password-error-minlength-x": "New password must be at least {{ x }} characters",
     "new-password-error-required": "New password is required",
+    "page-metadata": { "title": "Update Password" },
     "save": "Save",
     "toggle-visibility": "Toggle visibility",
     "toolbar-title": "Update Password",

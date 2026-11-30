@@ -67,4 +67,4 @@ Keep the codebase organized and readable by humans.
 
 - Use Angular CLI generator to generate services; then add a mock.
 - Log service initialization.
-- Avoid using Transloco in root-level services; the translation file may not be available at the time of service initialization.
+- Note that translations may not be available at the time of a root service initialization.

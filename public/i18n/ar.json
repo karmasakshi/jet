@@ -28,15 +28,23 @@
     "english": "الإنجليزية",
     "home": "الرئيسية",
     "light": "فاتح",
+    "page-metadata": { "description": "Jet.", "title": "Jet" },
     "profile": "الملف الشخصي",
     "settings": "الإعدادات"
   },
   "footer": { "v-x": "v{{ x }}" },
-  "home-page": { "toolbar-title": "Jet" },
+  "home-page": {
+    "page-metadata": {
+      "description": "إطار عمل Angular يساعد وكلاء الذكاء الاصطناعي على بناء تطبيقات ويب سهلة الوصول وعالية الأداء وقابلة للتوسع وآمنة.",
+      "title": "Jet: إطار عمل Angular لبناء تطبيقات ويب عالية الجودة"
+    },
+    "toolbar-title": "Jet"
+  },
   "message-page": {
     "message": "رسالة",
     "not-found": "غير موجود",
     "open-home": "فتح الرئيسية",
+    "page-metadata": { "title": "رسالة" },
     "sign-in-link-description": "انقر على الرابط الموجود في البريد الإلكتروني الذي أرسلناه لتسجيل الدخول.",
     "sign-in-link-sent": "تم إرسال رابط تسجيل الدخول",
     "that-page-doesnt-exist": "هذه الصفحة غير موجودة.",
@@ -63,6 +71,7 @@
     "email": "البريد الإلكتروني",
     "name": "الاسم",
     "name-error-maxlength-x": "يجب ألا يتجاوز الاسم {{ x }} حرفًا",
+    "page-metadata": { "title": "الملف الشخصي" },
     "phone": "الهاتف",
     "profile": "الملف الشخصي",
     "profile-created-on-x": "تم إنشاء الملف الشخصي في {{ x }}",
@@ -78,6 +87,7 @@
     "email": "البريد الإلكتروني",
     "email-error-email": "أدخل بريدًا إلكترونيًا صالحًا",
     "email-error-required": "البريد الإلكتروني مطلوب",
+    "page-metadata": { "title": "إعادة تعيين كلمة المرور" },
     "reset-password": "إعادة تعيين كلمة المرور",
     "sign-in": "تسجيل الدخول",
     "sign-up": "إنشاء حساب",
@@ -89,6 +99,10 @@
     "check-for-updates": "التحقق من وجود تحديثات",
     "keep-settings-and-reload": "الاحتفاظ بالإعدادات وإعادة التحميل",
     "last-checked-on-x": "آخر تحقق في {{ x }}",
+    "page-metadata": {
+      "description": "أدر إعدادات اللغة ونظام الألوان وتحديثات التطبيق.",
+      "title": "الإعدادات"
+    },
     "reload": "إعادة التحميل",
     "reset": "إعادة تعيين",
     "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل",
@@ -107,6 +121,7 @@
     "otp": "رمز التحقق",
     "otp-error-pattern": "أدخل رمز التحقق المكوّن من 6 أرقام",
     "otp-error-required": "رمز التحقق مطلوب",
+    "page-metadata": { "title": "تسجيل الدخول" },
     "password": "كلمة المرور",
     "password-error-minlength-x": "يجب أن تتكون كلمة المرور من {{ x }} أحرف على الأقل",
     "password-error-required": "كلمة المرور مطلوبة",
@@ -124,12 +139,16 @@
     "toggle-visibility": "تبديل مستوى الظهور",
     "toolbar-title": "تسجيل الدخول"
   },
-  "sign-out-page": { "toolbar-title": "تسجيل الخروج" },
+  "sign-out-page": {
+    "page-metadata": { "title": "تسجيل الخروج" },
+    "toolbar-title": "تسجيل الخروج"
+  },
   "sign-up-page": {
     "clear": "مسح",
     "email": "البريد الإلكتروني",
     "email-error-email": "أدخل بريدًا إلكترونيًا صالحًا",
     "email-error-required": "البريد الإلكتروني مطلوب",
+    "page-metadata": { "title": "إنشاء حساب" },
     "password": "كلمة المرور",
     "password-confirmation": "تأكيد كلمة المرور",
     "password-confirmation-error-minlength-x": "يجب أن يتكون تأكيد كلمة المرور من {{ x }} أحرف على الأقل",
@@ -158,6 +177,7 @@
     "new-password-confirmation-error-required": "تأكيد كلمة المرور الجديدة مطلوب",
     "new-password-error-minlength-x": "يجب أن تتكون كلمة المرور الجديدة من {{ x }} أحرف على الأقل",
     "new-password-error-required": "كلمة المرور الجديدة مطلوبة",
+    "page-metadata": { "title": "تحديث كلمة المرور" },
     "save": "حفظ",
     "toggle-visibility": "تبديل مستوى الظهور",
     "toolbar-title": "تحديث كلمة المرور",
