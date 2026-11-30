@@ -99,10 +99,7 @@
     "check-for-updates": "Check for updates",
     "keep-settings-and-reload": "Keep settings and reload",
     "last-checked-on-x": "Last checked on {{ x }}",
-    "page-metadata": {
-      "description": "Manage your language, color scheme, and app updates.",
-      "title": "Settings"
-    },
+    "page-metadata": { "title": "Settings" },
     "reload": "Reload",
     "reset": "Reset",
     "reset-settings-and-reload": "Reset settings and reload",

@@ -99,10 +99,7 @@
     "check-for-updates": "التحقق من وجود تحديثات",
     "keep-settings-and-reload": "الاحتفاظ بالإعدادات وإعادة التحميل",
     "last-checked-on-x": "آخر تحقق في {{ x }}",
-    "page-metadata": {
-      "description": "أدر إعدادات اللغة ونظام الألوان وتحديثات التطبيق.",
-      "title": "الإعدادات"
-    },
+    "page-metadata": { "title": "الإعدادات" },
     "reload": "إعادة التحميل",
     "reset": "إعادة تعيين",
     "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل",
