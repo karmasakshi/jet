@@ -1,11 +1,11 @@
-<ng-container>
-  @let _emailControl = signInFormGroup.controls.email;
-  @let _emailLinkControl = emailLinkFormGroup.controls.email;
-  @let _otpControl = phoneSignInFormGroup.controls.otp;
-  @let _passwordControl = signInFormGroup.controls.password;
-  @let _phoneControl = phoneSignInFormGroup.controls.phone;
-  @let _returnUrl = returnUrl();
+@let _emailControl = signInFormGroup.controls.email;
+@let _emailLinkControl = emailLinkFormGroup.controls.email;
+@let _otpControl = phoneSignInFormGroup.controls.otp;
+@let _passwordControl = signInFormGroup.controls.password;
+@let _phoneControl = phoneSignInFormGroup.controls.phone;
+@let _returnUrl = returnUrl();
 
+<ng-container>
   <jet-page
     *transloco="let t; prefix: 'sign-in-page'"
     [toolbarTitle]="t('toolbar-title')"

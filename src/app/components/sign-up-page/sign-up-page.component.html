@@ -1,9 +1,9 @@
-<ng-container>
-  @let _emailControl = signUpFormGroup.controls.email;
-  @let _passwordConfirmationControl = signUpFormGroup.controls.passwordConfirmation;
-  @let _passwordControl = signUpFormGroup.controls.password;
-  @let _returnUrl = returnUrl();
+@let _emailControl = signUpFormGroup.controls.email;
+@let _passwordConfirmationControl = signUpFormGroup.controls.passwordConfirmation;
+@let _passwordControl = signUpFormGroup.controls.password;
+@let _returnUrl = returnUrl();
 
+<ng-container>
   <jet-page
     *transloco="let t; prefix: 'sign-up-page'"
     [toolbarTitle]="t('toolbar-title')"

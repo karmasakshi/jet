@@ -1,8 +1,8 @@
-<ng-container>
-  @let _nameControl = profileFormGroup.controls.name;
-  @let _profile = profile();
-  @let _usernameControl = profileFormGroup.controls.username;
+@let _nameControl = profileFormGroup.controls.name;
+@let _profile = profile();
+@let _usernameControl = profileFormGroup.controls.username;
 
+<ng-container>
   <jet-page
     *transloco="let t; prefix: 'profile-page'"
     [toolbarTitle]="t('toolbar-title')"

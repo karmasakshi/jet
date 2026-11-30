@@ -1,7 +1,7 @@
-<ng-container>
-  @let _lastUpdateCheckTimestamp = lastUpdateCheckTimestamp();
-  @let _settings = settings();
+@let _lastUpdateCheckTimestamp = lastUpdateCheckTimestamp();
+@let _settings = settings();
 
+<ng-container>
   <jet-page
     *transloco="let t; prefix: 'settings-page'"
     [toolbarTitle]="t('toolbar-title')"
