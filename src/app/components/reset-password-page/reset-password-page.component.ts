@@ -13,7 +13,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { Router, RouterLink } from '@angular/router';
-import { PageComponent } from '@jet/components/page/page.component';
 import { HasUnsavedChanges } from '@jet/interfaces/has-unsaved-changes.interface';
 import { AlertService } from '@jet/services/alert/alert.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
@@ -22,6 +21,7 @@ import { UserService } from '@jet/services/user/user.service';
 import { closeFillIcon } from '@jet/svgs/close-fill';
 import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
+import { PageComponent } from '../page/page.component';
 
 @Component({
   imports: [

@@ -3,9 +3,9 @@ import { Component, inject, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { RouterLink } from '@angular/router';
-import { PageComponent } from '@jet/components/page/page.component';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { TranslocoModule } from '@jsverse/transloco';
+import { PageComponent } from '../page/page.component';
 
 @Component({
   imports: [

@@ -4,7 +4,6 @@ import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatListModule } from '@angular/material/list';
 import { MatMenuModule } from '@angular/material/menu';
-import { PageComponent } from '@jet/components/page/page.component';
 import { COLOR_SCHEME_OPTIONS } from '@jet/constants/color-scheme-options.constant';
 import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
@@ -28,6 +27,7 @@ import { resetSettingsFillIcon } from '@jet/svgs/reset_settings-fill';
 import { translateFillIcon } from '@jet/svgs/translate-fill';
 import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { translate, TranslocoModule } from '@jsverse/transloco';
+import { PageComponent } from '../page/page.component';
 
 @Component({
   imports: [
