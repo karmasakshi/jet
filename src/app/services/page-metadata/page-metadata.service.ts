@@ -1,8 +1,9 @@
-import { DestroyRef, DOCUMENT, inject, reflectComponentType, Service } from '@angular/core';
+import { DestroyRef, DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PRIMARY_OUTLET, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { PageMetadata } from '@jet/interfaces/page-metadata.interface';
 import { TranslocoService } from '@jsverse/transloco';
+import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { catchError, of, Subscription, switchMap } from 'rxjs';
 import { WebSite, WithContext } from 'schema-dts';
 import { LoggerService } from '../logger/logger.service';
@@ -12,8 +13,9 @@ const DEFAULT_PAGE_METADATA: Omit<PageMetadata, 'description' | 'title'> = {
   og: { image: new URL('/og-image.jpg', import.meta.env.NG_APP_APP_URL).href, type: 'website' },
   twitter: { card: 'summary_large_image' },
 };
+const DEFAULT_DESCRIPTION_KEY = marker('constants.page-metadata.description');
+const DEFAULT_TITLE_KEY = marker('constants.page-metadata.title');
 const SITE_NAME = 'Jet';
-const DEFAULT_METADATA_KEY = 'constants.page-metadata';
 
 /* eslint-disable @typescript-eslint/naming-convention */
 const WEBSITE_JSON_LD: WithContext<WebSite> = {
@@ -45,21 +47,18 @@ export class PageMetadataService extends TitleStrategy {
   public override updateTitle(routerStateSnapshot: RouterStateSnapshot): void {
     let route = routerStateSnapshot.root;
     let pageMetadata: Partial<PageMetadata> | undefined;
-    let component = route.component;
+    let descriptionKey: string = DEFAULT_DESCRIPTION_KEY;
+    let titleKey: string = DEFAULT_TITLE_KEY;
 
     while (true) {
       pageMetadata = route.data['pageMetadata'] ?? pageMetadata;
-      component = route.component ?? component;
+      descriptionKey = route.data['descriptionKey'] ?? descriptionKey;
+      titleKey = route.data['titleKey'] ?? titleKey;
       const child = route.children.find((candidate) => candidate.outlet === PRIMARY_OUTLET);
       if (!child) break;
       route = child;
     }
 
-    const componentKey = component
-      ? reflectComponentType(component)?.selector.replace(/^jet-/, '')
-      : undefined;
-    const metadataKeys = [DEFAULT_METADATA_KEY];
-    if (componentKey) metadataKeys.push(`${componentKey}.page-metadata`);
     const routeTitle = this.buildTitle(routerStateSnapshot);
     const image = pageMetadata?.og?.image ?? DEFAULT_PAGE_METADATA.og.image;
     const url = new URL(routerStateSnapshot.url, import.meta.env.NG_APP_APP_URL);
@@ -71,28 +70,13 @@ export class PageMetadataService extends TitleStrategy {
       .pipe(
         switchMap((language) =>
           this.#translocoService
-            .selectTranslateObject<Pick<Partial<PageMetadata>, 'description' | 'title'>>(
-              metadataKeys,
-              {},
-              language,
-            )
+            .selectTranslate<string[]>([titleKey, descriptionKey], {}, language)
             .pipe(catchError(() => of([]))),
         ),
       )
-      .subscribe(([defaultMetadata, localizedMetadata]) => {
-        this.#updateTitle(
-          pageMetadata?.title ??
-            localizedMetadata?.title ??
-            routeTitle ??
-            defaultMetadata?.title ??
-            SITE_NAME,
-        );
-        this.#updateDescription(
-          pageMetadata?.description ??
-            localizedMetadata?.description ??
-            defaultMetadata?.description ??
-            '',
-        );
+      .subscribe(([translatedTitle, translatedDescription]) => {
+        this.#updateTitle(pageMetadata?.title ?? routeTitle ?? translatedTitle ?? SITE_NAME);
+        this.#updateDescription(pageMetadata?.description ?? translatedDescription ?? '');
       });
     this.#updateCanonical(url.href);
     this.#updateWebsiteJsonLd(url.pathname === '/');

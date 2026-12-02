@@ -8,16 +8,18 @@ import { PageMetadataService } from './page-metadata.service';
 
 const englishMetadata = { description: 'Test description', title: 'Test title' };
 const arabicMetadata = { description: 'وصف تجريبي', title: 'عنوان تجريبي' };
+const pageKey = 'test-page';
 const metadataKey = 'page-metadata';
-const componentKey = 'test-page';
+const descriptionKey = `${pageKey}.${metadataKey}.description`;
+const titleKey = `${pageKey}.${metadataKey}.title`;
 const translations = {
   ar: {
-    [componentKey]: { [metadataKey]: arabicMetadata },
     constants: { [metadataKey]: { description: 'الوصف الافتراضي', title: 'العنوان الافتراضي' } },
+    [pageKey]: { [metadataKey]: arabicMetadata },
   },
   en: {
-    [componentKey]: { [metadataKey]: englishMetadata },
     constants: { [metadataKey]: { description: 'Default description', title: 'Default title' } },
+    [pageKey]: { [metadataKey]: englishMetadata },
   },
 };
 
@@ -53,6 +55,7 @@ describe('PageMetadataService', () => {
 
     await harness.navigateByUrl('/profile');
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+    expect(document.title).toBe('Default title');
   });
 
   it('applies Open Graph overrides and derives the canonical from the route', async () => {
@@ -66,7 +69,13 @@ describe('PageMetadataService', () => {
         }),
       ],
       providers: [
-        provideRouter([{ component: TestPageComponent, data: { pageMetadata }, path: 'profile' }]),
+        provideRouter([
+          {
+            component: TestPageComponent,
+            data: { descriptionKey, pageMetadata, titleKey },
+            path: 'profile',
+          },
+        ]),
         { provide: TitleStrategy, useExisting: PageMetadataService },
       ],
     });

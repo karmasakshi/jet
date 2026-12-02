@@ -45,7 +45,9 @@ Keep the codebase organized and readable by humans.
 
 - Update [sitemap-main.xml](./public/sitemaps/sitemap-main.xml) when adding a route.
 - Add path to [nav-items.constant.ts](./src/app/constants/nav-items.constant.ts).
-- Set prerendering strategy in [app.routes.server.ts](./src/app/app.routes.server.ts).
+- Set prerendering strategy in [app.routes.server.ts](./src/app/app.routes.server.ts); prerender every indexable route.
+- Set `titleKey` in route `data` using `marker()`; also set `descriptionKey` for indexable routes.
+- Set `pageMetadata: { noIndex: true }` in route `data` for routes that should not be indexed.
 
 ## Scripts
 
