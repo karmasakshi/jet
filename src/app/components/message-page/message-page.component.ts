@@ -24,8 +24,8 @@ export class MessagePageComponent {
   readonly #loggerService = inject(LoggerService);
 
   public readonly case = input<
-    'email-verification-pending' | 'reset-password-email-sent' | 'sign-in-link-sent'
-  >();
+    'email-verification-pending' | 'reset-password-email-sent' | 'sign-in-link-sent' | undefined
+  >(undefined);
 
   public constructor() {
     this.#loggerService.logComponentInitialization('MessagePageComponent');
