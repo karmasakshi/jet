@@ -1,10 +1,8 @@
 @let _case = case();
 
-<ng-container *transloco="let t; prefix: 'message-page'">
+<ng-container>
   <jet-page
-    [seoDescription]="t('seo.description')"
-    [seoKeywords]="t('seo.keywords')"
-    [seoTitle]="t('seo.title')"
+    *transloco="let t; prefix: 'message-page'"
     [toolbarTitle]="t('toolbar-title')"
   >
     <div class="jet-stack">

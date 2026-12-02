@@ -1,11 +1,9 @@
 @let _lastUpdateCheckTimestamp = lastUpdateCheckTimestamp();
 @let _settings = settings();
 
-<ng-container *transloco="let t; prefix: 'settings-page'">
+<ng-container>
   <jet-page
-    [seoDescription]="t('seo.description')"
-    [seoKeywords]="t('seo.keywords')"
-    [seoTitle]="t('seo.title')"
+    *transloco="let t; prefix: 'settings-page'"
     [toolbarTitle]="t('toolbar-title')"
   >
     <mat-card>

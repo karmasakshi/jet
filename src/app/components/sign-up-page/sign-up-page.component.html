@@ -3,11 +3,9 @@
 @let _passwordControl = signUpFormGroup.controls.password;
 @let _returnUrl = returnUrl();
 
-<ng-container *transloco="let t; prefix: 'sign-up-page'">
+<ng-container>
   <jet-page
-    [seoDescription]="t('seo.description')"
-    [seoKeywords]="t('seo.keywords')"
-    [seoTitle]="t('seo.title')"
+    *transloco="let t; prefix: 'sign-up-page'"
     [toolbarTitle]="t('toolbar-title')"
   >
     <div class="jet-stack">
