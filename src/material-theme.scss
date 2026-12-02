@@ -199,10 +199,14 @@ body {
 
     footer {
       background-color: var(--mat-sys-surface-container-low);
-      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      padding-bottom: 16px;
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
       padding-top: 16px;
+
+      &:last-child {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
 
       &.jet-add-safe-area-padding {
         padding-inline-start: calc(16px + var(--jet-safe-area-start));
