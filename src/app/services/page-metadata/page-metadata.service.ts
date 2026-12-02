@@ -1,13 +1,17 @@
 import { DestroyRef, DOCUMENT, inject, reflectComponentType, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PRIMARY_OUTLET, RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { DEFAULT_PAGE_METADATA } from '@jet/constants/default-page-metadata.constant';
 import { PageMetadata } from '@jet/interfaces/page-metadata.interface';
 import { TranslocoService } from '@jsverse/transloco';
 import { catchError, of, Subscription, switchMap } from 'rxjs';
 import { WebSite, WithContext } from 'schema-dts';
 import { LoggerService } from '../logger/logger.service';
 
+const DEFAULT_PAGE_METADATA: Omit<PageMetadata, 'description' | 'title'> = {
+  noIndex: false,
+  og: { image: new URL('/og-image.jpg', import.meta.env.NG_APP_APP_URL).href, type: 'website' },
+  twitter: { card: 'summary_large_image' },
+};
 const SITE_NAME = 'Jet';
 const DEFAULT_METADATA_KEY = 'constants.page-metadata';
 
