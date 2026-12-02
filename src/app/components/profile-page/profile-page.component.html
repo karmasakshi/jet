@@ -16,26 +16,26 @@
         width="480"
         [alt]="t('profile')"
       />
-      <mat-card-header class="profile-card-header">
+      <mat-card-header class="items-center gap-4 pb-6">
         <img
-          class="profile-avatar-preview"
+          class="size-24 flex-none rounded-full object-cover"
           height="96"
           priority
           width="96"
           [alt]="t('avatar')"
           [ngSrc]="_profile?.avatar_url ?? './media/placeholder.svg'"
         />
-        <div class="profile-avatar-copy">
+        <div class="min-w-0 overflow-hidden">
           <mat-card-title class="truncate">{{
             _profile?.name || _profile?.username || t('profile')
           }}</mat-card-title>
           <mat-card-subtitle id="avatar-help">{{ t('avatar-help') }}</mat-card-subtitle>
-          <div class="profile-avatar-actions">
+          <div class="mt-3 flex flex-wrap items-center gap-2">
             <input
               #avatarFileInput
               accept="image/*"
               autocomplete="photo"
-              class="profile-file-input"
+              class="sr-only"
               id="avatar-file-input"
               type="file"
               [disabled]="profileFormGroup.disabled"

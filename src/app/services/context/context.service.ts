@@ -99,16 +99,16 @@ export class ContextService {
   }
 
   #setColorScheme(colorScheme: ColorScheme): void {
-    const body: HTMLElement = this.#document.body;
+    const documentElement: HTMLElement = this.#document.documentElement;
 
-    body.classList.remove(
+    documentElement.classList.remove(
       ...COLOR_SCHEME_OPTIONS.map((colorSchemeOption) => colorSchemeOption.value),
     );
 
     if (colorScheme === DEFAULT_COLOR_SCHEME_OPTION.value) {
       return;
     } else {
-      body.classList.add(colorScheme);
+      documentElement.classList.add(colorScheme);
     }
   }
 

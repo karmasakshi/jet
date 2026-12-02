@@ -9,8 +9,11 @@ import { LoggerService } from '@jet/services/logger/logger.service';
     mat-card::after {
       animation: shimmer 1.2s ease-in-out infinite alternate;
       background: linear-gradient(180deg, transparent, rgb(255 255 255 / 6%), transparent);
+      content: '';
       filter: blur(64px);
+      inset: 0;
       mix-blend-mode: difference;
+      position: absolute;
       transform: translateY(-100%);
     }
 

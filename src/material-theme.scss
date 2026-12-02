@@ -84,10 +84,17 @@ html {
       background-color: var(--mat-sys-surface-container-low),
     )
   );
+
+  &.dark {
+    color-scheme: dark;
+  }
+
+  &.light {
+    color-scheme: light;
+  }
 }
 
 body {
-  background-color: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
@@ -103,14 +110,6 @@ body {
         ),
       )
     );
-  }
-
-  &.dark {
-    color-scheme: dark;
-  }
-
-  &.light {
-    color-scheme: light;
   }
 
   &.pwa {
@@ -170,16 +169,21 @@ body {
       padding-bottom: calc(env(safe-area-inset-bottom) + 48px);
     }
 
-    .jet-sidenav-content-toolbar {
-      gap: 8px;
-      overflow-x: auto;
+    .jet-sidenav-content-toolbar,
+    footer,
+    main {
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
-      position: relative;
 
       &.jet-add-safe-area-padding {
         padding-inline-start: calc(16px + var(--jet-safe-area-start));
       }
+    }
+
+    .jet-sidenav-content-toolbar {
+      gap: 8px;
+      overflow-x: auto;
+      position: relative;
     }
 
     .mat-mdc-tab-nav-panel {
@@ -187,29 +191,17 @@ body {
 
       main {
         padding-bottom: 16px;
-        padding-inline-end: calc(16px + var(--jet-safe-area-end));
-        padding-inline-start: 16px;
         padding-top: 16px;
-
-        &.jet-add-safe-area-padding {
-          padding-inline-start: calc(16px + var(--jet-safe-area-start));
-        }
       }
     }
 
     footer {
       background-color: var(--mat-sys-surface-container-low);
       padding-bottom: 16px;
-      padding-inline-end: calc(16px + var(--jet-safe-area-end));
-      padding-inline-start: 16px;
       padding-top: 16px;
 
       &:last-child {
         padding-bottom: calc(16px + env(safe-area-inset-bottom));
-      }
-
-      &.jet-add-safe-area-padding {
-        padding-inline-start: calc(16px + var(--jet-safe-area-start));
       }
     }
 
@@ -230,13 +222,13 @@ body {
           active-indicator-color: var(--mat-sys-on-secondary),
           active-label-text-color: var(--mat-sys-on-secondary),
           active-ripple-color: var(--mat-sys-on-secondary),
+          disabled-ripple-color: var(--mat-sys-on-secondary),
           divider-height: 0,
           inactive-focus-label-text-color: var(--mat-sys-on-secondary),
           inactive-hover-label-text-color: var(--mat-sys-on-secondary),
           inactive-label-text-color: var(--mat-sys-on-secondary),
           inactive-ripple-color: var(--mat-sys-on-secondary),
           pagination-icon-color: var(--mat-sys-on-secondary),
-          disabled-ripple-color: var(--mat-sys-on-secondary),
         )
       );
 

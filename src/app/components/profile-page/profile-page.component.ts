@@ -49,44 +49,7 @@ import { PageComponent } from '../page/page.component';
     TranslocoModule,
   ],
   selector: 'jet-profile-page',
-  styles: `
-    .profile-card-header {
-      align-items: center;
-      gap: 16px;
-      padding-bottom: 24px;
-    }
-
-    .profile-avatar-preview {
-      border-radius: 50%;
-      flex: 0 0 auto;
-      height: 96px;
-      object-fit: cover;
-      width: 96px;
-    }
-
-    .profile-avatar-actions {
-      align-items: center;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .profile-avatar-copy {
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .profile-file-input {
-      clip: rect(0 0 0 0);
-      clip-path: inset(50%);
-      height: 1px;
-      overflow: hidden;
-      position: absolute;
-      white-space: nowrap;
-      width: 1px;
-    }
-  `,
+  styles: ``,
   templateUrl: './profile-page.component.html',
 })
 export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
