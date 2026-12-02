@@ -5,6 +5,7 @@
 /.agents
 /.angular
 /.aws
+/.claude
 /.codex
 /dist
 /node_modules

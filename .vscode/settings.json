@@ -22,5 +22,10 @@
   "files.associations": { "*.css": "tailwindcss" },
   "files.insertFinalNewline": true,
   "files.trimFinalNewlines": true,
-  "files.trimTrailingWhitespace": true
+  "files.trimTrailingWhitespace": true,
+  "json.schemaDownload.trustedDomains": {
+    "https://static.modelcontextprotocol.io/schemas/": true,
+    "https://supabase.com/schemas/": true,
+    "https://openapi.vercel.sh/": true
+  }
 }
