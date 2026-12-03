@@ -15,6 +15,7 @@ describe('WebStorageService', () => {
   });
 
   afterEach(() => {
+    vi.restoreAllMocks();
     localStorage.clear();
     sessionStorage.clear();
   });
@@ -41,5 +42,28 @@ describe('WebStorageService', () => {
 
     expect(sessionStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.key`)).toBeNull();
     expect(sessionStorage.getItem('other-key')).toBe('value');
+  });
+
+  it('should not throw when storage is full', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Storage is full', 'QuotaExceededError');
+    });
+
+    expect(() => service.setLocalStorageItem(LocalStorageKey.Settings, {})).not.toThrow();
+  });
+
+  it('should return null when storage is blocked', () => {
+    vi.spyOn(window, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('Storage is blocked', 'SecurityError');
+    });
+
+    expect(service.getLocalStorageItem(LocalStorageKey.Settings)).toBeNull();
+    expect(() => service.clearLocalStorage()).not.toThrow();
+  });
+
+  it('should return null for a value that is not JSON', () => {
+    localStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.Settings}`, '{');
+
+    expect(service.getLocalStorageItem(LocalStorageKey.Settings)).toBeNull();
   });
 });
