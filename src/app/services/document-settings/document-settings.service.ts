@@ -1,5 +1,6 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
 import {
+  afterNextRender,
   computed,
   DestroyRef,
   DOCUMENT,
@@ -33,23 +34,18 @@ export class DocumentSettingsService {
   readonly #settingsService = inject(SettingsService);
   readonly #translocoService = inject(TranslocoService);
 
-  readonly #isPwaMode: boolean;
   readonly #colorSchemeOption: Signal<ColorSchemeOption>;
   readonly #languageOption: Signal<LanguageOption>;
 
   public constructor() {
-    this.#isPwaMode = this.#breakpointObserver.isMatched('(display-mode: standalone)');
-
     this.#colorSchemeOption = computed(() => this.#settingsService.settings().colorSchemeOption);
 
     this.#languageOption = computed(() => this.#settingsService.settings().languageOption);
 
-    if (this.#isPwaMode) {
-      this.#document.body.classList.add('jet-pwa');
-      this.#disableUserScalable();
-    }
-
-    this.#setPlatformClass();
+    afterNextRender(() => {
+      this.#setPwaClass();
+      this.#setPlatformClass();
+    });
 
     this.#breakpointObserver
       .observe('(prefers-color-scheme: dark)')
@@ -155,6 +151,15 @@ export class DocumentSettingsService {
     if (platformClass) {
       this.#document.body.classList.add(`jet-${platformClass}`);
     }
+  }
+
+  #setPwaClass(): void {
+    if (!this.#breakpointObserver.isMatched('(display-mode: standalone)')) {
+      return;
+    }
+
+    this.#document.body.classList.add('jet-pwa');
+    this.#disableUserScalable();
   }
 
   #setThemeColorMeta(colorScheme: ColorScheme): void {
