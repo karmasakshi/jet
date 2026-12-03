@@ -5,7 +5,7 @@ import { tuneFillIcon } from '@jet/svgs/tune-fill';
 import { marker } from '@jsverse/transloco-keys-manager/marker';
 
 export const NAV_ITEMS: NavItem[] = [
-  { badge: null, nameKey: marker('constants.home'), path: '/', svgIcon: homeFillIcon },
-  { badge: null, nameKey: marker('constants.profile'), path: '/profile', svgIcon: personFillIcon },
-  { badge: null, nameKey: marker('constants.settings'), path: '/settings', svgIcon: tuneFillIcon },
+  { nameKey: marker('constants.home'), path: '/', svgIcon: homeFillIcon },
+  { nameKey: marker('constants.profile'), path: '/profile', svgIcon: personFillIcon },
+  { nameKey: marker('constants.settings'), path: '/settings', svgIcon: tuneFillIcon },
 ];

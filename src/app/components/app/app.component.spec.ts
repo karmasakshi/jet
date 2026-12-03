@@ -4,8 +4,6 @@ import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { provideRouter } from '@angular/router';
 import { AnalyticsService } from '@jet/services/analytics/analytics.service';
 import { AnalyticsServiceMock } from '@jet/services/analytics/analytics.service.mock';
-import { BadgeContentService } from '@jet/services/badge-content/badge-content.service';
-import { BadgeContentServiceMock } from '@jet/services/badge-content/badge-content.service.mock';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { LoggerServiceMock } from '@jet/services/logger/logger.service.mock';
 import { NavItemService } from '@jet/services/nav-item/nav-item.service';
@@ -34,7 +32,6 @@ describe('AppComponent', () => {
         },
         provideRouter([]),
         { provide: AnalyticsService, useClass: AnalyticsServiceMock },
-        { provide: BadgeContentService, useClass: BadgeContentServiceMock },
         { provide: LoggerService, useClass: LoggerServiceMock },
         { provide: NavItemService, useClass: NavItemServiceMock },
         { provide: SettingsService, useClass: SettingsServiceMock },

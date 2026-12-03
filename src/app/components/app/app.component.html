@@ -52,12 +52,7 @@
               [aria-label]="navItem.nameKey | transloco"
               [routerLink]="[navItem.path]"
             >
-              <mat-icon
-                aria-hidden="false"
-                [matBadge]="getBadgeContent(navItem.badge)"
-                [matBadgeHidden]="!navItem.badge"
-                [svgIcon]="navItem.svgIcon.name"
-              />
+              <mat-icon [svgIcon]="navItem.svgIcon.name" />
             </a>
           }
         </nav>

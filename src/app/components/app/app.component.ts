@@ -9,7 +9,6 @@ import {
   Signal,
   WritableSignal,
 } from '@angular/core';
-import { MatBadgeModule } from '@angular/material/badge';
 import { MatIconModule } from '@angular/material/icon';
 import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
 import { MatTabsModule } from '@angular/material/tabs';
@@ -18,11 +17,9 @@ import { APP_VERSION } from '@jet/constants/app-version.constant';
 import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
 import { NavItem } from '@jet/interfaces/nav-item.interface';
 import { AnalyticsService } from '@jet/services/analytics/analytics.service';
-import { BadgeContentService } from '@jet/services/badge-content/badge-content.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { SettingsService } from '@jet/services/settings/settings.service';
-import { Badge } from '@jet/types/badge.type';
 import { Direction } from '@jet/types/direction.type';
 import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
@@ -33,7 +30,6 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   imports: [
     FooterComponent,
-    MatBadgeModule,
     MatIconModule,
     MatSidenavModule,
     MatTabsModule,
@@ -50,7 +46,6 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 export class AppComponent implements OnInit {
   readonly #breakpointObserver = inject(BreakpointObserver);
   readonly #analyticsService = inject(AnalyticsService);
-  readonly #badgeContentService = inject(BadgeContentService);
   readonly #loggerService = inject(LoggerService);
   readonly #navItemService = inject(NavItemService);
   readonly #settingsService = inject(SettingsService);
@@ -98,9 +93,5 @@ export class AppComponent implements OnInit {
 
   public ngOnInit(): void {
     this.#analyticsService.logAnalyticsEvent({ data: { version: APP_VERSION }, name: 'start' });
-  }
-
-  public getBadgeContent(badge: Badge | null): null | number | string {
-    return this.#badgeContentService.getBadgeContent(badge);
   }
 }

@@ -27,10 +27,7 @@
           (click)="clickNavItem.emit()"
         >
           <mat-icon
-            aria-hidden="false"
             matListItemIcon
-            [matBadge]="getBadgeContent(navItem.badge)"
-            [matBadgeHidden]="!navItem.badge"
             [svgIcon]="navItem.svgIcon.name"
           />
           <span>{{ navItem.nameKey | transloco }}</span>
