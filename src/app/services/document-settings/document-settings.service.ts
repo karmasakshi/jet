@@ -24,7 +24,7 @@ import { LoggerService } from '../logger/logger.service';
 import { SettingsService } from '../settings/settings.service';
 
 @Service()
-export class ContextService {
+export class DocumentSettingsService {
   readonly #breakpointObserver = inject(BreakpointObserver);
   readonly #destroyRef = inject(DestroyRef);
   readonly #document = inject(DOCUMENT);
@@ -88,7 +88,7 @@ export class ContextService {
       { debugName: 'colorSchemeOption' },
     );
 
-    this.#loggerService.logServiceInitialization('ContextService');
+    this.#loggerService.logServiceInitialization('DocumentSettingsService');
   }
 
   #disableUserScalable(): void {

@@ -25,8 +25,8 @@ import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
 import { progressBarInterceptor } from '@jet/interceptors/progress-bar/progress-bar.interceptor';
 import { timeoutInterceptor } from '@jet/interceptors/timeout/timeout.interceptor';
 import { LanguageOption } from '@jet/interfaces/language-option.interface';
-import { ContextService } from '@jet/services/context/context.service';
 import { DocumentMetaService } from '@jet/services/document-meta/document-meta.service';
+import { DocumentSettingsService } from '@jet/services/document-settings/document-settings.service';
 import { ServiceWorkerService } from '@jet/services/service-worker/service-worker.service';
 import { Language } from '@jet/types/language.type';
 import { provideTransloco } from '@jsverse/transloco';
@@ -38,7 +38,7 @@ export const appConfig: ApplicationConfig = {
     { provide: DEFAULT_CURRENCY_CODE, useValue: 'INR' },
     provideBrowserGlobalErrorListeners(),
     provideEnvironmentInitializer(() => {
-      inject(ContextService);
+      inject(DocumentSettingsService);
       inject(ServiceWorkerService);
     }),
     { provide: MatPaginatorIntl, useClass: JetMatPaginatorIntl },

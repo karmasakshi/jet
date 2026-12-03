@@ -4,10 +4,10 @@ import { LoggerService } from '../logger/logger.service';
 import { LoggerServiceMock } from '../logger/logger.service.mock';
 import { SettingsService } from '../settings/settings.service';
 import { SettingsServiceMock } from '../settings/settings.service.mock';
-import { ContextService } from './context.service';
+import { DocumentSettingsService } from './document-settings.service';
 
-describe('ContextService', () => {
-  let service: ContextService;
+describe('DocumentSettingsService', () => {
+  let service: DocumentSettingsService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -17,7 +17,7 @@ describe('ContextService', () => {
         { provide: SettingsService, useClass: SettingsServiceMock },
       ],
     });
-    service = TestBed.inject(ContextService);
+    service = TestBed.inject(DocumentSettingsService);
   });
 
   it('should be created', () => {
