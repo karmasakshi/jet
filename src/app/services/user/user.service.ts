@@ -11,6 +11,7 @@ import {
   Provider,
   Session,
   SignInWithPasswordlessCredentials,
+  SupabaseClient,
   User,
   UserAttributes,
   UserResponse,
@@ -59,7 +60,7 @@ export class UserService {
 
   public resetPasswordForEmail(
     email: string,
-  ): Promise<{ data: null; error: AuthError } | { data: object; error: null }> {
+  ): ReturnType<SupabaseClient['auth']['resetPasswordForEmail']> {
     return this.#supabaseClient.auth.resetPasswordForEmail(email, {
       redirectTo: this.#getRedirectUrlWithReturnUrl('/update-password'),
     });

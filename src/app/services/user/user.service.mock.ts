@@ -9,6 +9,7 @@ import {
   OAuthResponse,
   Provider,
   SignInWithPasswordlessCredentials,
+  SupabaseClient,
   User,
   UserAttributes,
   UserResponse,
@@ -36,7 +37,7 @@ export class UserServiceMock {
 
   public resetPasswordForEmail(
     _email: string,
-  ): Promise<{ data: null; error: AuthError } | { data: object; error: null }> {
+  ): ReturnType<SupabaseClient['auth']['resetPasswordForEmail']> {
     return Promise.resolve({ data: {}, error: null });
   }
 
