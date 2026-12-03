@@ -173,6 +173,8 @@ body {
     .jet-sidenav-content-toolbar {
       gap: 8px;
       overflow-x: auto;
+      padding-inline-end: calc(16px + var(--jet-safe-area-end));
+      padding-inline-start: 16px;
       position: relative;
 
       &.jet-add-safe-area-padding {
