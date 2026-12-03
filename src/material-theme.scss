@@ -85,11 +85,11 @@ html {
     )
   );
 
-  &.dark {
+  &.jet-dark {
     color-scheme: dark;
   }
 
-  &.light {
+  &.jet-light {
     color-scheme: light;
   }
 }
@@ -99,7 +99,7 @@ body {
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
-  &.ar {
+  &.jet-ar {
     @include mat.theme(
       (
         typography: (
@@ -113,8 +113,8 @@ body {
     );
   }
 
-  &.pwa {
-    &.ios {
+  &.jet-pwa {
+    &.jet-ios {
       --jet-safe-area-inset-top: calc(env(safe-area-inset-top) + 32px);
     }
   }

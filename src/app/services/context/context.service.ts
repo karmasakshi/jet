@@ -45,7 +45,7 @@ export class ContextService {
     this.#languageOption = computed(() => this.#settingsService.settings().languageOption);
 
     if (this.#isPwaMode) {
-      this.#document.body.classList.add('pwa');
+      this.#document.body.classList.add('jet-pwa');
       this.#disableUserScalable();
     }
 
@@ -102,25 +102,27 @@ export class ContextService {
     const documentElement: HTMLElement = this.#document.documentElement;
 
     documentElement.classList.remove(
-      ...COLOR_SCHEME_OPTIONS.map((colorSchemeOption) => colorSchemeOption.value),
+      ...COLOR_SCHEME_OPTIONS.map((colorSchemeOption) => `jet-${colorSchemeOption.value}`),
     );
 
     if (colorScheme === DEFAULT_COLOR_SCHEME_OPTION.value) {
       return;
     } else {
-      documentElement.classList.add(colorScheme);
+      documentElement.classList.add(`jet-${colorScheme}`);
     }
   }
 
   #setFontClass(language: Language): void {
     const body: HTMLElement = this.#document.body;
 
-    body.classList.remove(...LANGUAGE_OPTIONS.map((languageOption) => languageOption.value));
+    body.classList.remove(
+      ...LANGUAGE_OPTIONS.map((languageOption) => `jet-${languageOption.value}`),
+    );
 
     if (language === DEFAULT_LANGUAGE_OPTION.value) {
       return;
     } else {
-      body.classList.add(language);
+      body.classList.add(`jet-${language}`);
     }
   }
 
@@ -151,7 +153,7 @@ export class ContextService {
     })();
 
     if (platformClass) {
-      this.#document.body.classList.add(platformClass);
+      this.#document.body.classList.add(`jet-${platformClass}`);
     }
   }
 
