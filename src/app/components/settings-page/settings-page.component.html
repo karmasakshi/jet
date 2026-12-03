@@ -1,10 +1,7 @@
 @let _lastUpdateCheckTimestamp = lastUpdateCheckTimestamp();
 @let _settings = settings();
 
-<jet-page
-  *transloco="let t; prefix: 'settings-page'"
-  [toolbarTitle]="t('toolbar-title')"
->
+<jet-page *transloco="let t; prefix: 'settings-page'">
   <mat-card>
     <mat-card-content>
       <mat-action-list>

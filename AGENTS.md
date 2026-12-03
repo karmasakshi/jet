@@ -47,6 +47,7 @@ Keep the codebase organized and readable by humans.
 - Add path to [nav-items.constant.ts](./src/app/constants/nav-items.constant.ts).
 - Set prerendering strategy in [app.routes.server.ts](./src/app/app.routes.server.ts); prerender every indexable route.
 - Set `titleKey` in route `data` using `marker()`; also set `descriptionKey` for indexable routes.
+- Set `toolbarTitleKey` in route `data` using `marker()` only when the toolbar title differs from the title; bind `toolbarTitle` on `jet-page` for titles set at runtime.
 - Set `documentMeta: { noIndex: true }` in route `data` for routes that should not be indexed.
 
 ## Scripts

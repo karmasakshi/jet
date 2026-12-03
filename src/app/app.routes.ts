@@ -8,6 +8,7 @@ export const routes: Routes = [
     data: {
       descriptionKey: marker('home-page.document-meta.description'),
       titleKey: marker('home-page.document-meta.title'),
+      toolbarTitleKey: marker('home-page.toolbar-title'),
     },
     path: '',
   },

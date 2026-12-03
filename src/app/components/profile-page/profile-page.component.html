@@ -2,10 +2,7 @@
 @let _profile = profile();
 @let _usernameControl = profileFormGroup.controls.username;
 
-<jet-page
-  *transloco="let t; prefix: 'profile-page'"
-  [toolbarTitle]="t('toolbar-title')"
->
+<jet-page *transloco="let t; prefix: 'profile-page'">
   <div class="jet-stack">
     <mat-card class="jet-centered-card">
       <img

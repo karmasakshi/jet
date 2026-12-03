@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { signal, Signal, WritableSignal } from '@angular/core';
 
 export class ToolbarTitleServiceMock {
@@ -13,7 +11,7 @@ export class ToolbarTitleServiceMock {
     this.toolbarTitle = this.#toolbarTitle.asReadonly();
   }
 
-  public setToolbarTitle(_toolbarTitle: string): void {
-    // Do nothing
+  public setToolbarTitle(toolbarTitle: string): void {
+    this.#toolbarTitle.set(toolbarTitle);
   }
 }

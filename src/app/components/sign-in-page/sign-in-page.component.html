@@ -5,10 +5,7 @@
 @let _phoneControl = phoneSignInFormGroup.controls.phone;
 @let _returnUrl = returnUrl();
 
-<jet-page
-  *transloco="let t; prefix: 'sign-in-page'"
-  [toolbarTitle]="t('toolbar-title')"
->
+<jet-page *transloco="let t; prefix: 'sign-in-page'">
   <div class="jet-stack items-center">
     @if (_returnUrl !== '/') {
       <span>{{ t('sign-in-to-continue-to-x', { x: _returnUrl }) }}</span>

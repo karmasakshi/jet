@@ -48,7 +48,6 @@
     "sign-in-link-description": "انقر على الرابط الموجود في البريد الإلكتروني الذي أرسلناه لتسجيل الدخول.",
     "sign-in-link-sent": "تم إرسال رابط تسجيل الدخول",
     "that-page-doesnt-exist": "هذه الصفحة غير موجودة.",
-    "toolbar-title": "رسالة",
     "update-password-link-description": "إذا كان هناك حساب مرتبط بهذا البريد الإلكتروني، فسنرسل رابطًا لتسجيل الدخول وتحديث كلمة المرور.",
     "verification-email-sent": "تم إرسال بريد التحقق",
     "verify-link-description": "انقر على الرابط الموجود في البريد الإلكتروني الذي أرسلناه للتحقق من بريدك الإلكتروني.",
@@ -78,7 +77,6 @@
     "profile-last-updated-on-x": "آخر تحديث للملف الشخصي في {{ x }}",
     "save": "حفظ",
     "sign-out": "تسجيل الخروج",
-    "toolbar-title": "الملف الشخصي",
     "update-password": "تحديث كلمة المرور",
     "x-of-y-characters": "{{ x }} من {{ y }} حرفًا"
   },
@@ -90,8 +88,7 @@
     "email-error-required": "البريد الإلكتروني مطلوب",
     "reset-password": "إعادة تعيين كلمة المرور",
     "sign-in": "تسجيل الدخول",
-    "sign-up": "إنشاء حساب",
-    "toolbar-title": "إعادة تعيين كلمة المرور"
+    "sign-up": "إنشاء حساب"
   },
   "settings-page": {
     "change-color-scheme": "تغيير نظام الألوان",
@@ -102,8 +99,7 @@
     "last-checked-on-x": "آخر تحقق في {{ x }}",
     "reload": "إعادة التحميل",
     "reset-settings": "إعادة تعيين الإعدادات",
-    "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل",
-    "toolbar-title": "الإعدادات"
+    "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل"
   },
   "sidenav": { "home": "الرئيسية", "open-home": "فتح الرئيسية" },
   "sign-in-page": {
@@ -133,13 +129,9 @@
     "sign-in-to-continue-to-x": "سجّل الدخول للمتابعة إلى {{ x }}",
     "sign-in-with-google": "تسجيل الدخول باستخدام Google",
     "sign-up": "إنشاء حساب",
-    "toggle-visibility": "تبديل مستوى الظهور",
-    "toolbar-title": "تسجيل الدخول"
+    "toggle-visibility": "تبديل مستوى الظهور"
   },
-  "sign-out-page": {
-    "document-meta": { "title": "تسجيل الخروج" },
-    "toolbar-title": "تسجيل الخروج"
-  },
+  "sign-out-page": { "document-meta": { "title": "تسجيل الخروج" } },
   "sign-up-page": {
     "clear": "مسح",
     "document-meta": { "title": "إنشاء حساب" },
@@ -156,8 +148,7 @@
     "reset-password": "إعادة تعيين كلمة المرور",
     "sign-in": "تسجيل الدخول",
     "sign-up": "إنشاء حساب",
-    "toggle-visibility": "تبديل مستوى الظهور",
-    "toolbar-title": "إنشاء حساب"
+    "toggle-visibility": "تبديل مستوى الظهور"
   },
   "toolbar": {
     "home": "الرئيسية",
@@ -177,7 +168,6 @@
     "new-password-error-required": "كلمة المرور الجديدة مطلوبة",
     "save": "حفظ",
     "toggle-visibility": "تبديل مستوى الظهور",
-    "toolbar-title": "تحديث كلمة المرور",
     "update-password": "تحديث كلمة المرور"
   }
 }
