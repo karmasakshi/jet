@@ -1,5 +1,5 @@
 import { RouterStateSnapshot } from '@angular/router';
 
-export class PageMetadataServiceMock {
+export class DocumentMetaServiceMock {
   public updateTitle: (snapshot: RouterStateSnapshot) => void = () => undefined;
 }

@@ -6,14 +6,14 @@ export const routes: Routes = [
   {
     component: HomePageComponent,
     data: {
-      descriptionKey: marker('home-page.page-metadata.description'),
-      titleKey: marker('home-page.page-metadata.title'),
+      descriptionKey: marker('home-page.document-meta.description'),
+      titleKey: marker('home-page.document-meta.title'),
     },
     path: '',
   },
   { loadChildren: async () => (await import('./lazy.routes')).lazyRoutes, path: '' },
   {
-    data: { pageMetadata: { noIndex: true }, titleKey: marker('message-page.page-metadata.title') },
+    data: { documentMeta: { noIndex: true }, titleKey: marker('message-page.document-meta.title') },
     loadComponent: async () =>
       (await import('@jet/components/message-page/message-page.component')).MessagePageComponent,
     path: '**',

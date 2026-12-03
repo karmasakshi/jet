@@ -1,4 +1,4 @@
-export interface PageMetadata {
+export interface DocumentMeta {
   description: string;
   noIndex: boolean;
   og: { image: string; type: string };

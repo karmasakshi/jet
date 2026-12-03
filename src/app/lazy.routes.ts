@@ -10,8 +10,8 @@ export const lazyRoutes: Routes = [
   {
     data: {
       case: 'email-verification-pending',
-      pageMetadata: { noIndex: true },
-      titleKey: marker('message-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('message-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/message-page/message-page.component')).MessagePageComponent,
@@ -20,7 +20,7 @@ export const lazyRoutes: Routes = [
   {
     canActivate: [isSignedInGuard],
     canDeactivate: [hasUnsavedChangesGuard],
-    data: { pageMetadata: { noIndex: true }, titleKey: marker('profile-page.page-metadata.title') },
+    data: { documentMeta: { noIndex: true }, titleKey: marker('profile-page.document-meta.title') },
     loadComponent: async () =>
       (await import('@jet/components/profile-page/profile-page.component')).ProfilePageComponent,
     path: 'profile',
@@ -30,8 +30,8 @@ export const lazyRoutes: Routes = [
     canActivate: [isSignedOutGuard],
     canDeactivate: [hasUnsavedChangesGuard],
     data: {
-      pageMetadata: { noIndex: true },
-      titleKey: marker('reset-password-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('reset-password-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/reset-password-page/reset-password-page.component'))
@@ -41,21 +41,21 @@ export const lazyRoutes: Routes = [
   {
     data: {
       case: 'reset-password-email-sent',
-      pageMetadata: { noIndex: true },
-      titleKey: marker('message-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('message-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/message-page/message-page.component')).MessagePageComponent,
     path: 'reset-password-email-sent',
   },
   {
-    data: { titleKey: marker('settings-page.page-metadata.title') },
+    data: { titleKey: marker('settings-page.document-meta.title') },
     loadComponent: async () =>
       (await import('@jet/components/settings-page/settings-page.component')).SettingsPageComponent,
     path: 'settings',
   },
   {
-    data: { pageMetadata: { noIndex: true }, titleKey: marker('sign-in-page.page-metadata.title') },
+    data: { documentMeta: { noIndex: true }, titleKey: marker('sign-in-page.document-meta.title') },
     loadComponent: async () =>
       (await import('@jet/components/sign-in-page/sign-in-page.component')).SignInPageComponent,
     path: 'sign-in',
@@ -63,8 +63,8 @@ export const lazyRoutes: Routes = [
   {
     data: {
       case: 'sign-in-link-sent',
-      pageMetadata: { noIndex: true },
-      titleKey: marker('message-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('message-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/message-page/message-page.component')).MessagePageComponent,
@@ -73,8 +73,8 @@ export const lazyRoutes: Routes = [
   {
     canActivate: [isSignedInGuard],
     data: {
-      pageMetadata: { noIndex: true },
-      titleKey: marker('sign-out-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('sign-out-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/sign-out-page/sign-out-page.component')).SignOutPageComponent,
@@ -83,7 +83,7 @@ export const lazyRoutes: Routes = [
   {
     canActivate: [isSignedOutGuard],
     canDeactivate: [hasUnsavedChangesGuard],
-    data: { pageMetadata: { noIndex: true }, titleKey: marker('sign-up-page.page-metadata.title') },
+    data: { documentMeta: { noIndex: true }, titleKey: marker('sign-up-page.document-meta.title') },
     loadComponent: async () =>
       (await import('@jet/components/sign-up-page/sign-up-page.component')).SignUpPageComponent,
     path: 'sign-up',
@@ -92,8 +92,8 @@ export const lazyRoutes: Routes = [
     canActivate: [isSignedInGuard, hasEmailGuard],
     canDeactivate: [hasUnsavedChangesGuard],
     data: {
-      pageMetadata: { noIndex: true },
-      titleKey: marker('update-password-page.page-metadata.title'),
+      documentMeta: { noIndex: true },
+      titleKey: marker('update-password-page.document-meta.title'),
     },
     loadComponent: async () =>
       (await import('@jet/components/update-password-page/update-password-page.component'))

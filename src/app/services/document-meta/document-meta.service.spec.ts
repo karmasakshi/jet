@@ -2,31 +2,35 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { PageMetadata } from '@jet/interfaces/page-metadata.interface';
+import { DocumentMeta } from '@jet/interfaces/document-meta.interface';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
-import { PageMetadataService } from './page-metadata.service';
+import { DocumentMetaService } from './document-meta.service';
 
-const englishMetadata = { description: 'Test description', title: 'Test title' };
-const arabicMetadata = { description: 'وصف تجريبي', title: 'عنوان تجريبي' };
+const englishDocumentMeta = { description: 'Test description', title: 'Test title' };
+const arabicDocumentMeta = { description: 'وصف تجريبي', title: 'عنوان تجريبي' };
 const pageKey = 'test-page';
-const metadataKey = 'page-metadata';
-const descriptionKey = `${pageKey}.${metadataKey}.description`;
-const titleKey = `${pageKey}.${metadataKey}.title`;
+const documentMetaKey = 'document-meta';
+const descriptionKey = `${pageKey}.${documentMetaKey}.description`;
+const titleKey = `${pageKey}.${documentMetaKey}.title`;
 const translations = {
   ar: {
-    constants: { [metadataKey]: { description: 'الوصف الافتراضي', title: 'العنوان الافتراضي' } },
-    [pageKey]: { [metadataKey]: arabicMetadata },
+    constants: {
+      [documentMetaKey]: { description: 'الوصف الافتراضي', title: 'العنوان الافتراضي' },
+    },
+    [pageKey]: { [documentMetaKey]: arabicDocumentMeta },
   },
   en: {
-    constants: { [metadataKey]: { description: 'Default description', title: 'Default title' } },
-    [pageKey]: { [metadataKey]: englishMetadata },
+    constants: {
+      [documentMetaKey]: { description: 'Default description', title: 'Default title' },
+    },
+    [pageKey]: { [documentMetaKey]: englishDocumentMeta },
   },
 };
 
 @Component({ selector: 'jet-test-page', template: '' })
 class TestPageComponent {}
 
-describe('PageMetadataService', () => {
+describe('DocumentMetaService', () => {
   it('removes the robots tag when navigating to an indexable page', async () => {
     TestBed.configureTestingModule({
       imports: [
@@ -39,12 +43,12 @@ describe('PageMetadataService', () => {
         provideRouter([
           {
             component: TestPageComponent,
-            data: { pageMetadata: { noIndex: true } },
+            data: { documentMeta: { noIndex: true } },
             path: 'hidden',
           },
           { component: TestPageComponent, path: 'profile' },
         ]),
-        { provide: TitleStrategy, useExisting: PageMetadataService },
+        { provide: TitleStrategy, useExisting: DocumentMetaService },
       ],
     });
 
@@ -60,7 +64,7 @@ describe('PageMetadataService', () => {
 
   it('applies Open Graph overrides and derives the canonical from the route', async () => {
     const image = 'https://cdn.example.com/profile.jpg';
-    const pageMetadata: Partial<PageMetadata> = { og: { image, type: 'profile' } };
+    const documentMeta: Partial<DocumentMeta> = { og: { image, type: 'profile' } };
     TestBed.configureTestingModule({
       imports: [
         TranslocoTestingModule.forRoot({
@@ -72,20 +76,20 @@ describe('PageMetadataService', () => {
         provideRouter([
           {
             component: TestPageComponent,
-            data: { descriptionKey, pageMetadata, titleKey },
+            data: { descriptionKey, documentMeta, titleKey },
             path: 'profile',
           },
         ]),
-        { provide: TitleStrategy, useExisting: PageMetadataService },
+        { provide: TitleStrategy, useExisting: DocumentMetaService },
       ],
     });
 
     await RouterTestingHarness.create('/profile?ref=email#bio');
-    expect(document.title).toBe(englishMetadata.title);
+    expect(document.title).toBe(englishDocumentMeta.title);
     TestBed.inject(TranslocoService).setActiveLang('ar');
-    expect(document.title).toBe(arabicMetadata.title);
+    expect(document.title).toBe(arabicDocumentMeta.title);
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(
-      arabicMetadata.description,
+      arabicDocumentMeta.description,
     );
     expect(document.head.querySelector('meta[property="og:type"]')?.getAttribute('content')).toBe(
       'profile',
