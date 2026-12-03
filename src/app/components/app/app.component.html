@@ -16,10 +16,12 @@
       [mode]="_matSidenavMode"
       [(opened)]="isMatSidenavOpen"
     >
-      <jet-sidenav
-        [navItemPath]="_navItemPath"
-        (clickNavItem)="_matSidenavMode === 'over' && matSidenav.close()"
-      />
+      @defer (on immediate; hydrate on idle) {
+        <jet-sidenav
+          [navItemPath]="_navItemPath"
+          (clickNavItem)="_matSidenavMode === 'over' && matSidenav.close()"
+        />
+      }
     </mat-sidenav>
     <mat-sidenav-content
       class="jet-sidenav-content"

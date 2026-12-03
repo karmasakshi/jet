@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { MAT_TOOLTIP_DEFAULT_OPTIONS } from '@angular/material/tooltip';
-import { provideClientHydration } from '@angular/platform-browser';
+import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import {
   provideRouter,
   TitleStrategy,
@@ -48,7 +48,7 @@ export const appConfig: ApplicationConfig = {
       useValue: { disableTooltipInteractivity: true, position: 'above', showDelay: 900 },
     },
     { provide: TitleStrategy, useExisting: DocumentMetaService },
-    provideClientHydration(),
+    provideClientHydration(withIncrementalHydration()),
     provideRouter(
       routes,
       withComponentInputBinding(),
