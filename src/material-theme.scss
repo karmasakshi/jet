@@ -170,21 +170,14 @@ body {
       padding-bottom: calc(env(safe-area-inset-bottom) + 48px);
     }
 
-    .jet-sidenav-content-toolbar,
-    footer,
-    main {
-      padding-inline-end: calc(16px + var(--jet-safe-area-end));
-      padding-inline-start: 16px;
-
-      &.jet-add-safe-area-padding {
-        padding-inline-start: calc(16px + var(--jet-safe-area-start));
-      }
-    }
-
     .jet-sidenav-content-toolbar {
       gap: 8px;
       overflow-x: auto;
       position: relative;
+
+      &.jet-add-safe-area-padding {
+        padding-inline-start: calc(16px + var(--jet-safe-area-start));
+      }
     }
 
     .mat-mdc-tab-nav-panel {
@@ -192,17 +185,29 @@ body {
 
       main {
         padding-bottom: 16px;
+        padding-inline-end: calc(16px + var(--jet-safe-area-end));
+        padding-inline-start: 16px;
         padding-top: 16px;
+
+        &.jet-add-safe-area-padding {
+          padding-inline-start: calc(16px + var(--jet-safe-area-start));
+        }
       }
     }
 
     footer {
       background-color: var(--mat-sys-surface-container-low);
       padding-bottom: 16px;
+      padding-inline-end: calc(16px + var(--jet-safe-area-end));
+      padding-inline-start: 16px;
       padding-top: 16px;
 
       &:last-child {
         padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+
+      &.jet-add-safe-area-padding {
+        padding-inline-start: calc(16px + var(--jet-safe-area-start));
       }
     }
 
