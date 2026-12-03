@@ -36,7 +36,7 @@ describe('SettingsService', () => {
     expect(createService(null)).toBeTruthy();
   });
 
-  it('should restore options from stored values', () => {
+  it('should restore settings from stored settings', () => {
     const service = createService({ colorScheme: 'dark', language: 'ar' });
 
     expect(service.settings().colorSchemeOption).toBe(
@@ -45,13 +45,13 @@ describe('SettingsService', () => {
     expect(service.settings().languageOption).toBe(arabicLanguageOption);
   });
 
-  it('should default each unknown or missing stored value', () => {
+  it('should default each unknown or missing stored setting', () => {
     const service = createService({ colorScheme: 'unknown' });
 
     expect(service.settings()).toEqual(DEFAULT_SETTINGS);
   });
 
-  it('should store values only', () => {
+  it('should save settings as stored settings', () => {
     const setLocalStorageItem = vi.spyOn(webStorageService, 'setLocalStorageItem');
     const service = createService(null);
 

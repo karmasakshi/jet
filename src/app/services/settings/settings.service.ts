@@ -33,16 +33,13 @@ export class SettingsService {
 
     effect(
       () => {
-        this.#loggerService.logEffectRun('settings');
+        this.#loggerService.logEffectRun('storedSettings');
 
-        const settings = this.#settings();
+        const storedSettings: StoredSettings = this.#toStoredSettings(this.#settings());
 
-        this.#webStorageService.setLocalStorageItem(
-          LocalStorageKey.StoredSettings,
-          this.#toStoredSettings(settings),
-        );
+        this.#webStorageService.setLocalStorageItem(LocalStorageKey.StoredSettings, storedSettings);
       },
-      { debugName: 'settings' },
+      { debugName: 'storedSettings' },
     );
 
     this.#loggerService.logServiceInitialization('SettingsService');
