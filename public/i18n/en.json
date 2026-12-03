@@ -102,7 +102,7 @@
     "last-checked-on-x": "Last checked on {{ x }}",
     "reload": "Reload",
     "reset-settings": "Reset settings",
-    "restore-defaults-and-reload": "Restore defaults and reload",
+    "reset-settings-and-reload": "Reset settings and reload",
     "toolbar-title": "Settings"
   },
   "sidenav": { "home": "Home", "open-home": "Open Home" },

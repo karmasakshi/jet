@@ -102,7 +102,7 @@
     "last-checked-on-x": "آخر تحقق في {{ x }}",
     "reload": "إعادة التحميل",
     "reset-settings": "إعادة تعيين الإعدادات",
-    "restore-defaults-and-reload": "استعادة الإعدادات الافتراضية وإعادة التحميل",
+    "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل",
     "toolbar-title": "الإعدادات"
   },
   "sidenav": { "home": "الرئيسية", "open-home": "فتح الرئيسية" },
