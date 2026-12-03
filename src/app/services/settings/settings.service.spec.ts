@@ -58,7 +58,7 @@ describe('SettingsService', () => {
     service.updateSettings({ languageOption: arabicLanguageOption });
     TestBed.tick();
 
-    expect(setLocalStorageItem).toHaveBeenLastCalledWith(LocalStorageKey.Settings, {
+    expect(setLocalStorageItem).toHaveBeenLastCalledWith(LocalStorageKey.StoredSettings, {
       colorScheme: DEFAULT_SETTINGS.colorSchemeOption.value,
       language: 'ar',
     });

@@ -22,7 +22,7 @@ export class SettingsService {
   public constructor() {
     const storedSettings: null | Partial<StoredSettings> =
       this.#webStorageService.getLocalStorageItem<Partial<StoredSettings>>(
-        LocalStorageKey.Settings,
+        LocalStorageKey.StoredSettings,
       );
 
     this.#settings = signal(this.#toSettings(storedSettings));
@@ -38,7 +38,7 @@ export class SettingsService {
         const settings = this.#settings();
 
         this.#webStorageService.setLocalStorageItem(
-          LocalStorageKey.Settings,
+          LocalStorageKey.StoredSettings,
           this.#toStoredSettings(settings),
         );
       },
