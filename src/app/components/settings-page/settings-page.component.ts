@@ -15,6 +15,7 @@ import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
 import { ServiceWorkerService } from '@jet/services/service-worker/service-worker.service';
 import { SettingsService } from '@jet/services/settings/settings.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { WebStorageService } from '@jet/services/web-storage/web-storage.service';
 import { autorenewFillIcon } from '@jet/svgs/autorenew-fill';
 import { contrastFillIcon } from '@jet/svgs/contrast-fill';
@@ -25,7 +26,6 @@ import { lightModeFillIcon } from '@jet/svgs/light_mode-fill';
 import { refreshFillIcon } from '@jet/svgs/refresh-fill';
 import { resetSettingsFillIcon } from '@jet/svgs/reset_settings-fill';
 import { translateFillIcon } from '@jet/svgs/translate-fill';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { translate, TranslocoModule } from '@jsverse/transloco';
 import { PageComponent } from '../page/page.component';
 
@@ -51,6 +51,7 @@ export class SettingsPageComponent {
   readonly #progressBarService = inject(ProgressBarService);
   readonly #serviceWorkerService = inject(ServiceWorkerService);
   readonly #settingsService = inject(SettingsService);
+  readonly #svgIconService = inject(SvgIconService);
   readonly #webStorageService = inject(WebStorageService);
 
   protected readonly colorSchemeOptions: ColorSchemeOption[];
@@ -59,7 +60,7 @@ export class SettingsPageComponent {
   protected readonly settings: Signal<Settings>;
 
   public constructor() {
-    addSvgIcons([
+    this.#svgIconService.addSvgIcons([
       autorenewFillIcon,
       contrastFillIcon,
       darkModeFillIcon,

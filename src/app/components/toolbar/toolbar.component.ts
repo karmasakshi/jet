@@ -9,9 +9,9 @@ import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analyti
 import { ProgressBarConfiguration } from '@jet/interfaces/progress-bar-configuration.interface';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { ToolbarTitleService } from '@jet/services/toolbar-title/toolbar-title.service';
 import { shortTextFillIcon } from '@jet/svgs/short_text-fill';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
 
 @Component({
@@ -40,6 +40,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 export class ToolbarComponent {
   readonly #loggerService = inject(LoggerService);
   readonly #progressBarService = inject(ProgressBarService);
+  readonly #svgIconService = inject(SvgIconService);
   readonly #toolbarTitleService = inject(ToolbarTitleService);
 
   protected readonly progressBarConfiguration: Signal<ProgressBarConfiguration>;
@@ -50,7 +51,10 @@ export class ToolbarComponent {
   public readonly shouldAddSafeAreaPadding = input.required<boolean>();
 
   public constructor() {
-    addSvgIcons([shortTextFillIcon, { name: 'logo', url: './media/logo.svg' }]);
+    this.#svgIconService.addSvgIcons([
+      shortTextFillIcon,
+      { name: 'logo', url: './media/logo.svg' },
+    ]);
 
     this.progressBarConfiguration = this.#progressBarService.progressBarConfiguration;
 

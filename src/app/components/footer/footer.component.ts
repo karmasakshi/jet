@@ -5,8 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { APP_VERSION } from '@jet/constants/app-version.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { LoggerService } from '@jet/services/logger/logger.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { alternateEmailFillIcon } from '@jet/svgs/alternate_email-fill';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
 
 @Component({
@@ -23,11 +23,12 @@ import { TranslocoModule } from '@jsverse/transloco';
 })
 export class FooterComponent {
   readonly #loggerService = inject(LoggerService);
+  readonly #svgIconService = inject(SvgIconService);
 
   protected readonly version: string;
 
   public constructor() {
-    addSvgIcons([alternateEmailFillIcon]);
+    this.#svgIconService.addSvgIcons([alternateEmailFillIcon]);
 
     this.version = APP_VERSION;
 

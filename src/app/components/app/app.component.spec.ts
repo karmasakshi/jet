@@ -10,6 +10,8 @@ import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { NavItemServiceMock } from '@jet/services/nav-item/nav-item.service.mock';
 import { SettingsService } from '@jet/services/settings/settings.service';
 import { SettingsServiceMock } from '@jet/services/settings/settings.service.mock';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
+import { SvgIconServiceMock } from '@jet/services/svg-icon/svg-icon.service.mock';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import { EMPTY } from 'rxjs';
 import { AppComponent } from './app.component';
@@ -35,6 +37,7 @@ describe('AppComponent', () => {
         { provide: LoggerService, useClass: LoggerServiceMock },
         { provide: NavItemService, useClass: NavItemServiceMock },
         { provide: SettingsService, useClass: SettingsServiceMock },
+        { provide: SvgIconService, useClass: SvgIconServiceMock },
       ],
     }).compileComponents();
 

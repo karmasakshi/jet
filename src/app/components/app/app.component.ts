@@ -20,8 +20,8 @@ import { AnalyticsService } from '@jet/services/analytics/analytics.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { SettingsService } from '@jet/services/settings/settings.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { Direction } from '@jet/types/direction.type';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
 import { FooterComponent } from '../footer/footer.component';
 import { SidenavComponent } from '../sidenav/sidenav.component';
@@ -49,6 +49,7 @@ export class AppComponent implements OnInit {
   readonly #loggerService = inject(LoggerService);
   readonly #navItemService = inject(NavItemService);
   readonly #settingsService = inject(SettingsService);
+  readonly #svgIconService = inject(SvgIconService);
 
   protected readonly direction: Signal<Direction>;
   protected readonly isLargeViewport: Signal<boolean>;
@@ -59,7 +60,7 @@ export class AppComponent implements OnInit {
   protected readonly shouldAddSafeAreaPadding: Signal<boolean>;
 
   public constructor() {
-    addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
+    this.#svgIconService.addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
 
     this.direction = this.#settingsService.direction;
 

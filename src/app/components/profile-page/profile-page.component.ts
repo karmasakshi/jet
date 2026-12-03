@@ -21,12 +21,12 @@ import { AlertService } from '@jet/services/alert/alert.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProfileService } from '@jet/services/profile/profile.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { UserService } from '@jet/services/user/user.service';
 import { closeFillIcon } from '@jet/svgs/close-fill';
 import { deleteFillIcon } from '@jet/svgs/delete-fill';
 import { editFillIcon } from '@jet/svgs/edit-fill';
 import { ProfileRow, ProfileUpdate } from '@jet/types/supabase/profile.type';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { translate, TranslocoModule } from '@jsverse/transloco';
 import { User } from '@supabase/supabase-js';
 import { PageComponent } from '../page/page.component';
@@ -58,6 +58,7 @@ export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
   readonly #loggerService = inject(LoggerService);
   readonly #profileService = inject(ProfileService);
   readonly #progressBarService = inject(ProgressBarService);
+  readonly #svgIconService = inject(SvgIconService);
   readonly #userService = inject(UserService);
 
   #isLoading: boolean;
@@ -76,7 +77,7 @@ export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
   }>;
 
   public constructor() {
-    addSvgIcons([closeFillIcon, deleteFillIcon, editFillIcon]);
+    this.#svgIconService.addSvgIcons([closeFillIcon, deleteFillIcon, editFillIcon]);
 
     this.#isLoading = false;
 

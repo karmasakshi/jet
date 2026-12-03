@@ -9,7 +9,7 @@ import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { NavItem } from '@jet/interfaces/nav-item.interface';
 import { LoggerService } from '@jet/services/logger/logger.service';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { TranslocoModule } from '@jsverse/transloco';
 
 @Component({
@@ -29,6 +29,7 @@ import { TranslocoModule } from '@jsverse/transloco';
 })
 export class SidenavComponent {
   readonly #loggerService = inject(LoggerService);
+  readonly #svgIconService = inject(SvgIconService);
 
   protected readonly clickNavItem = output<void>();
   protected readonly navItems: NavItem[];
@@ -36,7 +37,7 @@ export class SidenavComponent {
   public readonly navItemPath = input.required<string | undefined>();
 
   public constructor() {
-    addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
+    this.#svgIconService.addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
 
     this.navItems = NAV_ITEMS;
 

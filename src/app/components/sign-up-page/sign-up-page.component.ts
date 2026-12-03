@@ -21,11 +21,11 @@ import { HasUnsavedChanges } from '@jet/interfaces/has-unsaved-changes.interface
 import { AlertService } from '@jet/services/alert/alert.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { UserService } from '@jet/services/user/user.service';
 import { closeFillIcon } from '@jet/svgs/close-fill';
 import { visibilityFillIcon } from '@jet/svgs/visibility-fill';
 import { visibilityOffFillIcon } from '@jet/svgs/visibility_off-fill';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { translate, TranslocoModule } from '@jsverse/transloco';
 import { PageComponent } from '../page/page.component';
 
@@ -53,6 +53,7 @@ export class SignUpPageComponent implements HasUnsavedChanges, OnInit {
   readonly #alertService = inject(AlertService);
   readonly #loggerService = inject(LoggerService);
   readonly #progressBarService = inject(ProgressBarService);
+  readonly #svgIconService = inject(SvgIconService);
   readonly #userService = inject(UserService);
 
   #isLoading: boolean;
@@ -69,7 +70,7 @@ export class SignUpPageComponent implements HasUnsavedChanges, OnInit {
   public readonly returnUrl = input<string>('/');
 
   public constructor() {
-    addSvgIcons([closeFillIcon, visibilityFillIcon, visibilityOffFillIcon]);
+    this.#svgIconService.addSvgIcons([closeFillIcon, visibilityFillIcon, visibilityOffFillIcon]);
 
     this.#isLoading = false;
 

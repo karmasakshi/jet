@@ -17,9 +17,9 @@ import { HasUnsavedChanges } from '@jet/interfaces/has-unsaved-changes.interface
 import { AlertService } from '@jet/services/alert/alert.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
+import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { UserService } from '@jet/services/user/user.service';
 import { closeFillIcon } from '@jet/svgs/close-fill';
-import { addSvgIcons } from '@jet/utilities/add-svg-icons.utility';
 import { TranslocoModule } from '@jsverse/transloco';
 import { PageComponent } from '../page/page.component';
 
@@ -46,6 +46,7 @@ export class ResetPasswordPageComponent implements HasUnsavedChanges, OnInit {
   readonly #alertService = inject(AlertService);
   readonly #loggerService = inject(LoggerService);
   readonly #progressBarService = inject(ProgressBarService);
+  readonly #svgIconService = inject(SvgIconService);
   readonly #userService = inject(UserService);
 
   #isLoading: boolean;
@@ -55,7 +56,7 @@ export class ResetPasswordPageComponent implements HasUnsavedChanges, OnInit {
   public readonly email = input<null | string>(null);
 
   public constructor() {
-    addSvgIcons([closeFillIcon]);
+    this.#svgIconService.addSvgIcons([closeFillIcon]);
 
     this.#isLoading = false;
 
