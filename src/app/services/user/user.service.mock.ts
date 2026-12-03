@@ -2,7 +2,6 @@
 
 import { Signal, signal, WritableSignal } from '@angular/core';
 import {
-  AuthError,
   AuthOtpResponse,
   AuthResponse,
   AuthTokenResponsePassword,
@@ -60,8 +59,8 @@ export class UserServiceMock {
     return Promise.resolve({} as AuthTokenResponsePassword);
   }
 
-  public signOut(): Promise<{ error: AuthError | null }> {
-    return Promise.resolve({ error: null });
+  public async signOut(): Promise<void> {
+    return Promise.resolve();
   }
 
   public signUp(_email: string, _password: string, _returnUrl: string): Promise<AuthResponse> {

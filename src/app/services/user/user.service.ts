@@ -3,7 +3,6 @@ import { QueryParam } from '@jet/enums/query-param.enum';
 import { SUPABASE_CLIENT } from '@jet/injection-tokens/supabase-client.injection-token';
 import { CustomUserAppMetadata } from '@jet/interfaces/custom-user-app-metadata.interface';
 import {
-  AuthError,
   AuthOtpResponse,
   AuthResponse,
   AuthTokenResponsePassword,
@@ -41,10 +40,20 @@ export class UserService {
     this.isAdmin = computed(() => {
       const session = this.#session();
 
-      return session === null
-        ? false
-        : jwtDecode<{ app_metadata: CustomUserAppMetadata }>(session.access_token).app_metadata
-            .app_role === 'admin';
+      if (session === null) {
+        return false;
+      }
+
+      try {
+        return (
+          jwtDecode<{ app_metadata: CustomUserAppMetadata }>(session.access_token).app_metadata
+            .app_role === 'admin'
+        );
+      } catch (exception: unknown) {
+        this.#loggerService.logException(exception);
+
+        return false;
+      }
     });
 
     this.isSignedIn = computed(() => this.#session() !== null);
@@ -97,8 +106,16 @@ export class UserService {
     return this.#supabaseClient.auth.signInWithPassword({ email, password });
   }
 
-  public signOut(): Promise<{ error: AuthError | null }> {
-    return this.#supabaseClient.auth.signOut();
+  public async signOut(): Promise<void> {
+    try {
+      await this.#supabaseClient.auth.signOut({ scope: 'local' });
+    } catch (exception: unknown) {
+      if (this.isSignedIn()) {
+        throw exception;
+      }
+
+      this.#loggerService.logException(exception);
+    }
   }
 
   public signUp(email: string, password: string, returnUrl: string): Promise<AuthResponse> {
