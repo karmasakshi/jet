@@ -105,7 +105,7 @@ export class SettingsPageComponent {
     this.#document.location.reload();
   }
 
-  protected reset(): void {
+  protected resetSettings(): void {
     this.#webStorageService.clearLocalStorage();
     this.#webStorageService.clearSessionStorage();
     this.reload();

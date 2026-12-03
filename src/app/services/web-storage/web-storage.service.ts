@@ -14,11 +14,11 @@ export class WebStorageService {
   }
 
   public clearLocalStorage(): void {
-    localStorage.clear();
+    this.#clearItems(localStorage);
   }
 
   public clearSessionStorage(): void {
-    sessionStorage.clear();
+    this.#clearItems(sessionStorage);
   }
 
   public getLocalStorageItem<T>(localStorageKey: LocalStorageKey): null | T {
@@ -43,6 +43,14 @@ export class WebStorageService {
 
   public setSessionStorageItem(sessionStorageKey: SessionStorageKey, value: unknown): void {
     this.#setItem(sessionStorage, sessionStorageKey, value);
+  }
+
+  #clearItems(storage: Storage): void {
+    const keyPrefix = `${this.#namespace}.`;
+
+    Object.keys(storage)
+      .filter((key) => key.startsWith(keyPrefix))
+      .forEach((key) => storage.removeItem(key));
   }
 
   #getKey(key: LocalStorageKey | SessionStorageKey): string {

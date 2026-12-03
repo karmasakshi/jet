@@ -65,15 +65,15 @@
         <button
           mat-list-item
           type="button"
-          [jetAnalyticsEvent]="{ name: 'reset' }"
-          (click)="reset()"
+          [jetAnalyticsEvent]="{ name: 'reset_settings' }"
+          (click)="resetSettings()"
         >
           <mat-icon
             matListItemIcon
             svgIcon="reset-settings-fill"
           />
-          <span matListItemTitle>{{ t('reset') }}</span>
-          <span matListItemLine>{{ t('reset-settings-and-reload') }}</span>
+          <span matListItemTitle>{{ t('reset-settings') }}</span>
+          <span matListItemLine>{{ t('restore-defaults-and-reload') }}</span>
         </button>
       </mat-action-list>
     </mat-card-content>
