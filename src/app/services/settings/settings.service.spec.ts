@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { LoggerService } from '../logger/logger.service';
 import { LoggerServiceMock } from '../logger/logger.service.mock';
-import { StorageService } from '../storage/storage.service';
-import { StorageServiceMock } from '../storage/storage.service.mock';
+import { WebStorageService } from '../web-storage/web-storage.service';
+import { WebStorageServiceMock } from '../web-storage/web-storage.service.mock';
 import { SettingsService } from './settings.service';
 
 describe('SettingsService', () => {
@@ -12,7 +12,7 @@ describe('SettingsService', () => {
     TestBed.configureTestingModule({
       providers: [
         { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: StorageService, useClass: StorageServiceMock },
+        { provide: WebStorageService, useClass: WebStorageServiceMock },
       ],
     });
     service = TestBed.inject(SettingsService);

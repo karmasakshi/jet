@@ -16,7 +16,7 @@ import { translate } from '@jsverse/transloco';
 import { AlertService } from '../alert/alert.service';
 import { AnalyticsService } from '../analytics/analytics.service';
 import { LoggerService } from '../logger/logger.service';
-import { StorageService } from '../storage/storage.service';
+import { WebStorageService } from '../web-storage/web-storage.service';
 
 @Service()
 export class ServiceWorkerService {
@@ -26,7 +26,7 @@ export class ServiceWorkerService {
   readonly #alertService = inject(AlertService);
   readonly #analyticsService = inject(AnalyticsService);
   readonly #loggerService = inject(LoggerService);
-  readonly #storageService = inject(StorageService);
+  readonly #webStorageService = inject(WebStorageService);
 
   #isUpdateReady: boolean;
   readonly #lastUpdateCheckTimestamp: WritableSignal<string>;
@@ -37,7 +37,7 @@ export class ServiceWorkerService {
     this.#isUpdateReady = false;
 
     const storedLastUpdateCheckTimestamp: null | string =
-      this.#storageService.getLocalStorageItem<string>(LocalStorageKey.LastUpdateCheckTimestamp);
+      this.#webStorageService.getLocalStorageItem<string>(LocalStorageKey.LastUpdateCheckTimestamp);
 
     this.#lastUpdateCheckTimestamp = signal(
       storedLastUpdateCheckTimestamp ?? new Date().toISOString(),
@@ -52,7 +52,7 @@ export class ServiceWorkerService {
         const lastUpdateCheckTimestamp: string = this.#lastUpdateCheckTimestamp();
 
         untracked(() =>
-          this.#storageService.setLocalStorageItem(
+          this.#webStorageService.setLocalStorageItem(
             LocalStorageKey.LastUpdateCheckTimestamp,
             lastUpdateCheckTimestamp,
           ),

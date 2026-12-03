@@ -4,13 +4,13 @@ import { SessionStorageKey } from '@jet/enums/session-storage-key.enum';
 import { LoggerService } from '../logger/logger.service';
 
 @Service()
-export class StorageService {
+export class WebStorageService {
   readonly #loggerService = inject(LoggerService);
 
   readonly #namespace = `${import.meta.env.NG_APP_APP_ID}`;
 
   public constructor() {
-    this.#loggerService.logServiceInitialization('StorageService');
+    this.#loggerService.logServiceInitialization('WebStorageService');
   }
 
   public clearLocalStorage(): void {

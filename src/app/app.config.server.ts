@@ -10,10 +10,10 @@ import { ServiceWorkerService } from '@jet/services/service-worker/service-worke
 import { ServiceWorkerServiceMock } from '@jet/services/service-worker/service-worker.service.mock';
 import { SettingsService } from '@jet/services/settings/settings.service';
 import { SettingsServiceMock } from '@jet/services/settings/settings.service.mock';
-import { StorageService } from '@jet/services/storage/storage.service';
-import { StorageServiceMock } from '@jet/services/storage/storage.service.mock';
 import { UserService } from '@jet/services/user/user.service';
 import { UserServiceMock } from '@jet/services/user/user.service.mock';
+import { WebStorageService } from '@jet/services/web-storage/web-storage.service';
+import { WebStorageServiceMock } from '@jet/services/web-storage/web-storage.service.mock';
 import { appConfig } from './app.config';
 import { serverRoutes } from './app.routes.server';
 
@@ -25,8 +25,8 @@ const serverConfig: ApplicationConfig = {
     { provide: ProgressBarService, useClass: ProgressBarServiceMock },
     { provide: ServiceWorkerService, useClass: ServiceWorkerServiceMock },
     { provide: SettingsService, useClass: SettingsServiceMock },
-    { provide: StorageService, useClass: StorageServiceMock },
     { provide: UserService, useClass: UserServiceMock },
+    { provide: WebStorageService, useClass: WebStorageServiceMock },
   ],
 };
 

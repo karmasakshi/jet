@@ -15,7 +15,7 @@ import { LoggerService } from '@jet/services/logger/logger.service';
 import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.service';
 import { ServiceWorkerService } from '@jet/services/service-worker/service-worker.service';
 import { SettingsService } from '@jet/services/settings/settings.service';
-import { StorageService } from '@jet/services/storage/storage.service';
+import { WebStorageService } from '@jet/services/web-storage/web-storage.service';
 import { autorenewFillIcon } from '@jet/svgs/autorenew-fill';
 import { contrastFillIcon } from '@jet/svgs/contrast-fill';
 import { darkModeFillIcon } from '@jet/svgs/dark_mode-fill';
@@ -51,7 +51,7 @@ export class SettingsPageComponent {
   readonly #progressBarService = inject(ProgressBarService);
   readonly #serviceWorkerService = inject(ServiceWorkerService);
   readonly #settingsService = inject(SettingsService);
-  readonly #storageService = inject(StorageService);
+  readonly #webStorageService = inject(WebStorageService);
 
   protected readonly colorSchemeOptions: ColorSchemeOption[];
   protected readonly languageOptions: LanguageOption[];
@@ -106,8 +106,8 @@ export class SettingsPageComponent {
   }
 
   protected reset(): void {
-    this.#storageService.clearLocalStorage();
-    this.#storageService.clearSessionStorage();
+    this.#webStorageService.clearLocalStorage();
+    this.#webStorageService.clearSessionStorage();
     this.reload();
   }
 

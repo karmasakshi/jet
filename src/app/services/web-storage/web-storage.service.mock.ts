@@ -3,7 +3,7 @@
 import { LocalStorageKey } from '@jet/enums/local-storage-key.enum';
 import { SessionStorageKey } from '@jet/enums/session-storage-key.enum';
 
-export class StorageServiceMock {
+export class WebStorageServiceMock {
   public clearLocalStorage(): void {
     // Do nothing
   }

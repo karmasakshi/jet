@@ -4,12 +4,12 @@ import { LocalStorageKey } from '@jet/enums/local-storage-key.enum';
 import { Settings } from '@jet/interfaces/settings.interface';
 import { Direction } from '@jet/types/direction.type';
 import { LoggerService } from '../logger/logger.service';
-import { StorageService } from '../storage/storage.service';
+import { WebStorageService } from '../web-storage/web-storage.service';
 
 @Service()
 export class SettingsService {
   readonly #loggerService = inject(LoggerService);
-  readonly #storageService = inject(StorageService);
+  readonly #webStorageService = inject(WebStorageService);
 
   readonly #settings: WritableSignal<Settings>;
 
@@ -19,7 +19,7 @@ export class SettingsService {
   public constructor() {
     this.#settings = signal({
       ...DEFAULT_SETTINGS,
-      ...this.#storageService.getLocalStorageItem<Settings>(LocalStorageKey.Settings),
+      ...this.#webStorageService.getLocalStorageItem<Settings>(LocalStorageKey.Settings),
     });
 
     this.direction = computed(() => this.#settings().languageOption.direction);
@@ -32,7 +32,7 @@ export class SettingsService {
 
         const settings = this.#settings();
 
-        this.#storageService.setLocalStorageItem(LocalStorageKey.Settings, settings);
+        this.#webStorageService.setLocalStorageItem(LocalStorageKey.Settings, settings);
       },
       { debugName: 'settings' },
     );
