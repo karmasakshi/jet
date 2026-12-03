@@ -7,7 +7,6 @@ import {
   provideBrowserGlobalErrorListeners,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { MatPaginatorIntl } from '@angular/material/paginator';
 import { MAT_SNACK_BAR_DEFAULT_OPTIONS } from '@angular/material/snack-bar';
 import { MAT_TOOLTIP_DEFAULT_OPTIONS } from '@angular/material/tooltip';
 import { provideClientHydration } from '@angular/platform-browser';
@@ -18,7 +17,6 @@ import {
   withInMemoryScrolling,
 } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
-import { JetMatPaginatorIntl } from '@jet/classes/jet-mat-paginator-intl/jet-mat-paginator-intl';
 import { TranslocoHttpLoader } from '@jet/classes/transloco-http-loader/transloco-http-loader';
 import { DEFAULT_LANGUAGE_OPTION } from '@jet/constants/default-language-option.constant';
 import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
@@ -41,7 +39,6 @@ export const appConfig: ApplicationConfig = {
       inject(DocumentSettingsService);
       inject(ServiceWorkerService);
     }),
-    { provide: MatPaginatorIntl, useClass: JetMatPaginatorIntl },
     {
       provide: MAT_SNACK_BAR_DEFAULT_OPTIONS,
       useValue: { duration: 4500, verticalPosition: 'top' },

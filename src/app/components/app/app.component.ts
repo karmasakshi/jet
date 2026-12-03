@@ -9,9 +9,14 @@ import {
   Signal,
   WritableSignal,
 } from '@angular/core';
-import { MatIconModule } from '@angular/material/icon';
-import { MatDrawerMode, MatSidenavModule } from '@angular/material/sidenav';
-import { MatTabsModule } from '@angular/material/tabs';
+import { MatIcon } from '@angular/material/icon';
+import {
+  MatDrawerMode,
+  MatSidenav,
+  MatSidenavContainer,
+  MatSidenavContent,
+} from '@angular/material/sidenav';
+import { MatTabLink, MatTabNav, MatTabNavPanel } from '@angular/material/tabs';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { APP_VERSION } from '@jet/constants/app-version.constant';
 import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
@@ -30,9 +35,13 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   imports: [
     FooterComponent,
-    MatIconModule,
-    MatSidenavModule,
-    MatTabsModule,
+    MatIcon,
+    MatSidenav,
+    MatSidenavContainer,
+    MatSidenavContent,
+    MatTabLink,
+    MatTabNav,
+    MatTabNavPanel,
     RouterLink,
     RouterOutlet,
     SidenavComponent,

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { LoggerServiceMock } from '@jet/services/logger/logger.service.mock';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { TableComponent } from './table.component';
 
 describe('TableComponent', () => {
@@ -9,7 +10,7 @@ describe('TableComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [TableComponent],
+      imports: [TableComponent, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
       providers: [{ provide: LoggerService, useClass: LoggerServiceMock }],
     }).compileComponents();
 

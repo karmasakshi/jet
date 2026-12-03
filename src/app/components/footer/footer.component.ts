@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatDividerModule } from '@angular/material/divider';
-import { MatIconModule } from '@angular/material/icon';
+import { MatButton } from '@angular/material/button';
+import { MatDivider } from '@angular/material/divider';
+import { MatIcon } from '@angular/material/icon';
 import { APP_VERSION } from '@jet/constants/app-version.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { LoggerService } from '@jet/services/logger/logger.service';
@@ -10,13 +10,7 @@ import { alternateEmailFillIcon } from '@jet/svgs/alternate_email-fill';
 import { TranslocoModule } from '@jsverse/transloco';
 
 @Component({
-  imports: [
-    AnalyticsEventDirective,
-    MatButtonModule,
-    MatDividerModule,
-    MatIconModule,
-    TranslocoModule,
-  ],
+  imports: [AnalyticsEventDirective, MatButton, MatDivider, MatIcon, TranslocoModule],
   selector: 'jet-footer',
   styles: ``,
   templateUrl: './footer.component.html',

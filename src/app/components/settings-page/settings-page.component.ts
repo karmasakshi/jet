@@ -1,9 +1,15 @@
 import { DatePipe } from '@angular/common';
 import { Component, DOCUMENT, inject, Signal } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
-import { MatMenuModule } from '@angular/material/menu';
+import { MatCard, MatCardContent } from '@angular/material/card';
+import { MatIcon } from '@angular/material/icon';
+import {
+  MatActionList,
+  MatListItem,
+  MatListItemIcon,
+  MatListItemLine,
+  MatListItemTitle,
+} from '@angular/material/list';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
 import { COLOR_SCHEME_OPTIONS } from '@jet/constants/color-scheme-options.constant';
 import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
@@ -33,10 +39,17 @@ import { PageComponent } from '../page/page.component';
   imports: [
     AnalyticsEventDirective,
     DatePipe,
-    MatCardModule,
-    MatIconModule,
-    MatListModule,
-    MatMenuModule,
+    MatActionList,
+    MatCard,
+    MatCardContent,
+    MatIcon,
+    MatListItem,
+    MatListItemIcon,
+    MatListItemLine,
+    MatListItemTitle,
+    MatMenu,
+    MatMenuItem,
+    MatMenuTrigger,
     PageComponent,
     TranslocoModule,
   ],

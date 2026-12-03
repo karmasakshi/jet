@@ -1,9 +1,9 @@
 import { Component, inject, input } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
+import { MatCard } from '@angular/material/card';
 import { LoggerService } from '@jet/services/logger/logger.service';
 
 @Component({
-  imports: [MatCardModule],
+  imports: [MatCard],
   selector: 'jet-skeleton-card',
   styles: `
     mat-card::after {

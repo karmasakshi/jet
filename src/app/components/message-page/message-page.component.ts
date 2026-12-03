@@ -1,7 +1,14 @@
 import { NgOptimizedImage } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCardModule } from '@angular/material/card';
+import { MatButton } from '@angular/material/button';
+import {
+  MatCard,
+  MatCardActions,
+  MatCardHeader,
+  MatCardImage,
+  MatCardSubtitle,
+  MatCardTitle,
+} from '@angular/material/card';
 import { RouterLink } from '@angular/router';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { TranslocoModule } from '@jsverse/transloco';
@@ -9,8 +16,13 @@ import { PageComponent } from '../page/page.component';
 
 @Component({
   imports: [
-    MatButtonModule,
-    MatCardModule,
+    MatButton,
+    MatCard,
+    MatCardActions,
+    MatCardHeader,
+    MatCardImage,
+    MatCardSubtitle,
+    MatCardTitle,
     NgOptimizedImage,
     PageComponent,
     RouterLink,

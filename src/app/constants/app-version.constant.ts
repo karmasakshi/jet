@@ -1,3 +1,3 @@
-import packageJson from '@jet/package.json' with { type: 'json' };
+import { version } from '@jet/package.json';
 
-export const APP_VERSION: string = packageJson.version;
+export const APP_VERSION: string = version;
