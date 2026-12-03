@@ -1,4 +1,4 @@
 export enum LocalStorageKey {
+  DistilledSettings = 'distilledSettings',
   LastUpdateCheckTimestamp = 'lastUpdateCheckTimestamp',
-  StoredSettings = 'storedSettings',
 }

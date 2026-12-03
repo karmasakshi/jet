@@ -16,8 +16,8 @@ const arabicLanguageOption = LANGUAGE_OPTIONS.find(
 describe('SettingsService', () => {
   let webStorageService: WebStorageServiceMock;
 
-  const createService = (storedSettings: unknown): SettingsService => {
-    vi.spyOn(webStorageService, 'getLocalStorageItem').mockReturnValue(storedSettings);
+  const createService = (distilledSettings: unknown): SettingsService => {
+    vi.spyOn(webStorageService, 'getLocalStorageItem').mockReturnValue(distilledSettings);
 
     return TestBed.inject(SettingsService);
   };
@@ -36,7 +36,7 @@ describe('SettingsService', () => {
     expect(createService(null)).toBeTruthy();
   });
 
-  it('should restore settings from stored settings', () => {
+  it('should restore settings from distilled settings', () => {
     const service = createService({ colorScheme: 'dark', language: 'ar' });
 
     expect(service.settings().colorSchemeOption).toBe(
@@ -45,20 +45,20 @@ describe('SettingsService', () => {
     expect(service.settings().languageOption).toBe(arabicLanguageOption);
   });
 
-  it('should default each unknown or missing stored setting', () => {
+  it('should default each unknown or missing distilled setting', () => {
     const service = createService({ colorScheme: 'unknown' });
 
     expect(service.settings()).toEqual(DEFAULT_SETTINGS);
   });
 
-  it('should save settings as stored settings', () => {
+  it('should save settings as distilled settings', () => {
     const setLocalStorageItem = vi.spyOn(webStorageService, 'setLocalStorageItem');
     const service = createService(null);
 
     service.updateSettings({ languageOption: arabicLanguageOption });
     TestBed.tick();
 
-    expect(setLocalStorageItem).toHaveBeenLastCalledWith(LocalStorageKey.StoredSettings, {
+    expect(setLocalStorageItem).toHaveBeenLastCalledWith(LocalStorageKey.DistilledSettings, {
       colorScheme: DEFAULT_SETTINGS.colorSchemeOption.value,
       language: 'ar',
     });

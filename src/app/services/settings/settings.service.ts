@@ -3,8 +3,8 @@ import { COLOR_SCHEME_OPTIONS } from '@jet/constants/color-scheme-options.consta
 import { DEFAULT_SETTINGS } from '@jet/constants/default-settings.constant';
 import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
 import { LocalStorageKey } from '@jet/enums/local-storage-key.enum';
+import { DistilledSettings } from '@jet/interfaces/distilled-settings.interface';
 import { Settings } from '@jet/interfaces/settings.interface';
-import { StoredSettings } from '@jet/interfaces/stored-settings.interface';
 import { Direction } from '@jet/types/direction.type';
 import { LoggerService } from '../logger/logger.service';
 import { WebStorageService } from '../web-storage/web-storage.service';
@@ -20,12 +20,12 @@ export class SettingsService {
   public readonly settings: Signal<Settings>;
 
   public constructor() {
-    const storedSettings: null | Partial<StoredSettings> =
-      this.#webStorageService.getLocalStorageItem<Partial<StoredSettings>>(
-        LocalStorageKey.StoredSettings,
+    const distilledSettings: null | Partial<DistilledSettings> =
+      this.#webStorageService.getLocalStorageItem<Partial<DistilledSettings>>(
+        LocalStorageKey.DistilledSettings,
       );
 
-    this.#settings = signal(this.#toSettings(storedSettings));
+    this.#settings = signal(this.#toSettings(distilledSettings));
 
     this.direction = computed(() => this.#settings().languageOption.direction);
 
@@ -33,13 +33,16 @@ export class SettingsService {
 
     effect(
       () => {
-        this.#loggerService.logEffectRun('storedSettings');
+        this.#loggerService.logEffectRun('distilledSettings');
 
-        const storedSettings: StoredSettings = this.#toStoredSettings(this.#settings());
+        const distilledSettings: DistilledSettings = this.#toDistilledSettings(this.#settings());
 
-        this.#webStorageService.setLocalStorageItem(LocalStorageKey.StoredSettings, storedSettings);
+        this.#webStorageService.setLocalStorageItem(
+          LocalStorageKey.DistilledSettings,
+          distilledSettings,
+        );
       },
-      { debugName: 'storedSettings' },
+      { debugName: 'distilledSettings' },
     );
 
     this.#loggerService.logServiceInitialization('SettingsService');
@@ -49,20 +52,20 @@ export class SettingsService {
     this.#settings.update((settings) => ({ ...settings, ...partialSettings }));
   }
 
-  #toSettings(storedSettings: null | Partial<StoredSettings>): Settings {
+  #toSettings(distilledSettings: null | Partial<DistilledSettings>): Settings {
     return {
       colorSchemeOption:
         COLOR_SCHEME_OPTIONS.find(
-          (colorSchemeOption) => colorSchemeOption.value === storedSettings?.colorScheme,
+          (colorSchemeOption) => colorSchemeOption.value === distilledSettings?.colorScheme,
         ) ?? DEFAULT_SETTINGS.colorSchemeOption,
       languageOption:
         LANGUAGE_OPTIONS.find(
-          (languageOption) => languageOption.value === storedSettings?.language,
+          (languageOption) => languageOption.value === distilledSettings?.language,
         ) ?? DEFAULT_SETTINGS.languageOption,
     };
   }
 
-  #toStoredSettings(settings: Settings): StoredSettings {
+  #toDistilledSettings(settings: Settings): DistilledSettings {
     return {
       colorScheme: settings.colorSchemeOption.value,
       language: settings.languageOption.value,

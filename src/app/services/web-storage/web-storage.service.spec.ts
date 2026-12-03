@@ -26,12 +26,12 @@ describe('WebStorageService', () => {
   });
 
   it('should clear only app keys from local storage', () => {
-    service.setLocalStorageItem(LocalStorageKey.StoredSettings, {});
+    service.setLocalStorageItem(LocalStorageKey.DistilledSettings, {});
     localStorage.setItem('other-key', 'value');
 
     service.clearLocalStorage();
 
-    expect(service.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(service.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
     expect(localStorage.getItem('other-key')).toBe('value');
   });
 
@@ -48,7 +48,7 @@ describe('WebStorageService', () => {
   it('should remove unknown app keys on initialization', () => {
     localStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`, 'value');
     localStorage.setItem(
-      `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.StoredSettings}`,
+      `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.DistilledSettings}`,
       '{}',
     );
     localStorage.setItem('other-key', 'value');
@@ -58,7 +58,7 @@ describe('WebStorageService', () => {
 
     expect(localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`)).toBeNull();
     expect(
-      localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.StoredSettings}`),
+      localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.DistilledSettings}`),
     ).toBe('{}');
     expect(localStorage.getItem('other-key')).toBe('value');
     expect(sessionStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`)).toBeNull();
@@ -69,7 +69,7 @@ describe('WebStorageService', () => {
       throw new DOMException('Storage is full', 'QuotaExceededError');
     });
 
-    expect(() => service.setLocalStorageItem(LocalStorageKey.StoredSettings, {})).not.toThrow();
+    expect(() => service.setLocalStorageItem(LocalStorageKey.DistilledSettings, {})).not.toThrow();
   });
 
   it('should return null when reading throws', () => {
@@ -77,34 +77,37 @@ describe('WebStorageService', () => {
       throw new DOMException('Storage is unavailable', 'SecurityError');
     });
 
-    expect(service.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(service.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
   });
 
   it('should not throw when removing or clearing throws', () => {
-    service.setLocalStorageItem(LocalStorageKey.StoredSettings, {});
+    service.setLocalStorageItem(LocalStorageKey.DistilledSettings, {});
     vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => {
       throw new DOMException('Storage is unavailable', 'SecurityError');
     });
 
-    expect(() => service.removeLocalStorageItem(LocalStorageKey.StoredSettings)).not.toThrow();
+    expect(() => service.removeLocalStorageItem(LocalStorageKey.DistilledSettings)).not.toThrow();
     expect(() => service.clearLocalStorage()).not.toThrow();
   });
 
   it('should remove the item when setting undefined', () => {
-    service.setLocalStorageItem(LocalStorageKey.StoredSettings, {});
+    service.setLocalStorageItem(LocalStorageKey.DistilledSettings, {});
 
-    service.setLocalStorageItem(LocalStorageKey.StoredSettings, undefined);
+    service.setLocalStorageItem(LocalStorageKey.DistilledSettings, undefined);
 
-    expect(service.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(service.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
     expect(
-      localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.StoredSettings}`),
+      localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.DistilledSettings}`),
     ).toBeNull();
   });
 
   it('should return null for a value that is not JSON', () => {
-    localStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.StoredSettings}`, '{');
+    localStorage.setItem(
+      `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.DistilledSettings}`,
+      '{',
+    );
 
-    expect(service.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(service.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
   });
 
   it('should not read or write when storage is blocked', () => {
@@ -115,9 +118,9 @@ describe('WebStorageService', () => {
     const blockedService = TestBed.runInInjectionContext(() => new WebStorageService());
 
     expect(() =>
-      blockedService.setLocalStorageItem(LocalStorageKey.StoredSettings, {}),
+      blockedService.setLocalStorageItem(LocalStorageKey.DistilledSettings, {}),
     ).not.toThrow();
-    expect(blockedService.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(blockedService.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
     expect(() => blockedService.clearLocalStorage()).not.toThrow();
   });
 });
@@ -141,13 +144,13 @@ describe('WebStorageService on the server', () => {
 
   it('should not read or write storage', () => {
     localStorage.setItem(
-      `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.StoredSettings}`,
+      `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.DistilledSettings}`,
       '{}',
     );
 
     service.setLocalStorageItem(LocalStorageKey.LastUpdateCheckTimestamp, 'value');
 
-    expect(service.getLocalStorageItem(LocalStorageKey.StoredSettings)).toBeNull();
+    expect(service.getLocalStorageItem(LocalStorageKey.DistilledSettings)).toBeNull();
     expect(
       localStorage.getItem(
         `${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.LastUpdateCheckTimestamp}`,
