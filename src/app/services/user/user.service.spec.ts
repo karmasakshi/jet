@@ -46,6 +46,20 @@ describe('UserService', () => {
     expect(service).toBeTruthy();
   });
 
+  it('should wait for the initial session', async () => {
+    let hasInitialSession = false;
+    void service.waitForInitialSession().then(() => (hasInitialSession = true));
+
+    await Promise.resolve();
+    expect(hasInitialSession).toBe(false);
+
+    emitAuthStateChange('INITIAL_SESSION', createSession(createAccessToken({})));
+    await service.waitForInitialSession();
+
+    expect(hasInitialSession).toBe(true);
+    expect(service.isSignedIn()).toBe(true);
+  });
+
   it('should identify an admin from the access token', () => {
     emitAuthStateChange(
       'SIGNED_IN',

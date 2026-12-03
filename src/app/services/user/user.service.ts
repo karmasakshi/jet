@@ -26,6 +26,7 @@ export class UserService {
   readonly #loggerService = inject(LoggerService);
 
   readonly #session: WritableSignal<null | Session>;
+  readonly #initialSession: Promise<void>;
 
   public readonly hasEmail: Signal<boolean>;
   public readonly isAdmin: Signal<boolean>;
@@ -34,6 +35,16 @@ export class UserService {
 
   public constructor() {
     this.#session = signal(null);
+
+    this.#initialSession = new Promise((resolve) => {
+      this.#supabaseClient.auth.onAuthStateChange((event, session) => {
+        this.#session.set(session);
+
+        if (event === 'INITIAL_SESSION') {
+          resolve();
+        }
+      });
+    });
 
     this.hasEmail = computed(() => Boolean(this.#session()?.user.email));
 
@@ -59,10 +70,6 @@ export class UserService {
     this.isSignedIn = computed(() => this.#session() !== null);
 
     this.user = computed(() => this.#session()?.user ?? null);
-
-    this.#supabaseClient.auth.onAuthStateChange((_event, session) => {
-      this.#session.set(session);
-    });
 
     this.#loggerService.logServiceInitialization('UserService');
   }
@@ -128,6 +135,10 @@ export class UserService {
 
   public updateUser(userAttributes: UserAttributes): Promise<UserResponse> {
     return this.#supabaseClient.auth.updateUser(userAttributes);
+  }
+
+  public waitForInitialSession(): Promise<void> {
+    return this.#initialSession;
   }
 
   public verifyOtp(params: VerifyOtpParams): Promise<AuthResponse> {

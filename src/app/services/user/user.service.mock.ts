@@ -71,6 +71,10 @@ export class UserServiceMock {
     return Promise.resolve({} as UserResponse);
   }
 
+  public waitForInitialSession(): Promise<void> {
+    return Promise.resolve();
+  }
+
   public verifyOtp(_params: VerifyOtpParams): Promise<AuthResponse> {
     return Promise.resolve({} as AuthResponse);
   }
