@@ -57,10 +57,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
     ),
-    provideServiceWorker('ngsw-worker.js', {
-      enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
-    }),
+    provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() }),
     provideTransloco({
       config: {
         availableLangs: LANGUAGE_OPTIONS.map(
