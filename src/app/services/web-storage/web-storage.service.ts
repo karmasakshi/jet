@@ -1,4 +1,5 @@
-import { DOCUMENT, inject, Service } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, inject, PLATFORM_ID, Service } from '@angular/core';
 import { LocalStorageKey } from '@jet/enums/local-storage-key.enum';
 import { SessionStorageKey } from '@jet/enums/session-storage-key.enum';
 import { LoggerService } from '../logger/logger.service';
@@ -6,75 +7,68 @@ import { LoggerService } from '../logger/logger.service';
 @Service()
 export class WebStorageService {
   readonly #document = inject(DOCUMENT);
+  readonly #platformId = inject(PLATFORM_ID);
   readonly #loggerService = inject(LoggerService);
 
-  readonly #namespace = `${import.meta.env.NG_APP_APP_ID}`;
+  readonly #keyPrefix: string;
+  readonly #localStorage: null | Storage;
+  readonly #sessionStorage: null | Storage;
 
   public constructor() {
+    this.#keyPrefix = `${import.meta.env.NG_APP_APP_ID}.`;
+
+    this.#localStorage = this.#getStorage('localStorage');
+
+    this.#sessionStorage = this.#getStorage('sessionStorage');
+
     this.#loggerService.logServiceInitialization('WebStorageService');
   }
 
   public clearLocalStorage(): void {
-    this.#clearItems('localStorage');
+    this.#clearItems(this.#localStorage);
   }
 
   public clearSessionStorage(): void {
-    this.#clearItems('sessionStorage');
+    this.#clearItems(this.#sessionStorage);
   }
 
   public getLocalStorageItem<T>(localStorageKey: LocalStorageKey): null | T {
-    return this.#getItem<T>('localStorage', localStorageKey);
+    return this.#getItem<T>(this.#localStorage, localStorageKey);
   }
 
   public getSessionStorageItem<T>(sessionStorageKey: SessionStorageKey): null | T {
-    return this.#getItem<T>('sessionStorage', sessionStorageKey);
+    return this.#getItem<T>(this.#sessionStorage, sessionStorageKey);
   }
 
   public removeLocalStorageItem(localStorageKey: LocalStorageKey): void {
-    this.#removeItem('localStorage', localStorageKey);
+    this.#removeItem(this.#localStorage, localStorageKey);
   }
 
   public removeSessionStorageItem(sessionStorageKey: SessionStorageKey): void {
-    this.#removeItem('sessionStorage', sessionStorageKey);
+    this.#removeItem(this.#sessionStorage, sessionStorageKey);
   }
 
   public setLocalStorageItem(localStorageKey: LocalStorageKey, value: unknown): void {
-    this.#setItem('localStorage', localStorageKey, value);
+    this.#setItem(this.#localStorage, localStorageKey, value);
   }
 
   public setSessionStorageItem(sessionStorageKey: SessionStorageKey, value: unknown): void {
-    this.#setItem('sessionStorage', sessionStorageKey, value);
+    this.#setItem(this.#sessionStorage, sessionStorageKey, value);
   }
 
-  #clearItems(webStorageName: 'localStorage' | 'sessionStorage'): void {
+  #clearItems(storage: null | Storage): void {
     try {
-      const storage: Storage | undefined = this.#document.defaultView?.[webStorageName];
-
-      if (!storage) {
-        return;
-      }
-
-      const keyPrefix = `${this.#namespace}.`;
-
-      Object.keys(storage)
-        .filter((key) => key.startsWith(keyPrefix))
-        .forEach((key) => storage.removeItem(key));
+      Object.keys(storage ?? {})
+        .filter((key) => key.startsWith(this.#keyPrefix))
+        .forEach((key) => storage?.removeItem(key));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
   }
 
-  #getKey(key: LocalStorageKey | SessionStorageKey): string {
-    return `${this.#namespace}.${key}`;
-  }
-
-  #getItem<T>(
-    webStorageName: 'localStorage' | 'sessionStorage',
-    key: LocalStorageKey | SessionStorageKey,
-  ): null | T {
+  #getItem<T>(storage: null | Storage, key: LocalStorageKey | SessionStorageKey): null | T {
     try {
-      const serializedValue: null | string =
-        this.#document.defaultView?.[webStorageName].getItem(this.#getKey(key)) ?? null;
+      const serializedValue: null | string = storage?.getItem(this.#keyPrefix + key) ?? null;
 
       return serializedValue === null ? null : (JSON.parse(serializedValue) as T);
     } catch (exception: unknown) {
@@ -84,27 +78,41 @@ export class WebStorageService {
     }
   }
 
-  #removeItem(
-    webStorageName: 'localStorage' | 'sessionStorage',
-    key: LocalStorageKey | SessionStorageKey,
-  ): void {
+  #getStorage(webStorageName: 'localStorage' | 'sessionStorage'): null | Storage {
+    if (!isPlatformBrowser(this.#platformId)) {
+      return null;
+    }
+
     try {
-      this.#document.defaultView?.[webStorageName].removeItem(this.#getKey(key));
+      return this.#document.defaultView?.[webStorageName] ?? null;
+    } catch (exception: unknown) {
+      this.#loggerService.logException(exception);
+
+      return null;
+    }
+  }
+
+  #removeItem(storage: null | Storage, key: LocalStorageKey | SessionStorageKey): void {
+    try {
+      storage?.removeItem(this.#keyPrefix + key);
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
   }
 
   #setItem(
-    webStorageName: 'localStorage' | 'sessionStorage',
+    storage: null | Storage,
     key: LocalStorageKey | SessionStorageKey,
     value: unknown,
   ): void {
+    if (value === undefined) {
+      this.#removeItem(storage, key);
+
+      return;
+    }
+
     try {
-      this.#document.defaultView?.[webStorageName].setItem(
-        this.#getKey(key),
-        JSON.stringify(value),
-      );
+      storage?.setItem(this.#keyPrefix + key, JSON.stringify(value));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
