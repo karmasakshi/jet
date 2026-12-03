@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.0](https://github.com/karmasakshi/jet/compare/v6.2.1...v6.3.0) (2026-12-03)
+
+
+### Features
+
+* **general:** add generating page metadata ([a3c7e09](https://github.com/karmasakshi/jet/commit/a3c7e097619d3baede6a52e5a4599aeb51396e4c))
+
 ## [6.2.1](https://github.com/karmasakshi/jet/compare/v6.2.0...v6.2.1) (2026-10-28)
 
 
