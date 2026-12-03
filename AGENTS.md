@@ -71,3 +71,7 @@ Keep the codebase organized and readable by humans.
 - Use Angular CLI generator to generate services; then add a mock.
 - Log service initialization.
 - Note that translations may not be available at the time of a root service initialization.
+
+## Storage
+
+- Change a `LocalStorageKey` or `SessionStorageKey` value when the shape of its stored data changes incompatibly; unknown app keys are removed on initialization.

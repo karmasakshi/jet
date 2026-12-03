@@ -45,6 +45,22 @@ describe('WebStorageService', () => {
     expect(sessionStorage.getItem('other-key')).toBe('value');
   });
 
+  it('should remove unknown app keys on initialization', () => {
+    localStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`, 'value');
+    localStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.Settings}`, '{}');
+    localStorage.setItem('other-key', 'value');
+    sessionStorage.setItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`, 'value');
+
+    TestBed.runInInjectionContext(() => new WebStorageService());
+
+    expect(localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`)).toBeNull();
+    expect(
+      localStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.${LocalStorageKey.Settings}`),
+    ).toBe('{}');
+    expect(localStorage.getItem('other-key')).toBe('value');
+    expect(sessionStorage.getItem(`${import.meta.env.NG_APP_APP_ID}.removed-key`)).toBeNull();
+  });
+
   it('should not throw when storage is full', () => {
     vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
       throw new DOMException('Storage is full', 'QuotaExceededError');

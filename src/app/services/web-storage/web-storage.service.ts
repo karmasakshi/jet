@@ -21,6 +21,10 @@ export class WebStorageService {
 
     this.#sessionStorage = this.#getStorage('sessionStorage');
 
+    this.#removeUnknownItems(this.#localStorage, Object.values(LocalStorageKey));
+
+    this.#removeUnknownItems(this.#sessionStorage, Object.values(SessionStorageKey));
+
     this.#loggerService.logServiceInitialization('WebStorageService');
   }
 
@@ -58,12 +62,14 @@ export class WebStorageService {
 
   #clearItems(storage: null | Storage): void {
     try {
-      Object.keys(storage ?? {})
-        .filter((key) => key.startsWith(this.#keyPrefix))
-        .forEach((key) => storage?.removeItem(key));
+      this.#getAppKeys(storage).forEach((key) => storage?.removeItem(key));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
+  }
+
+  #getAppKeys(storage: null | Storage): string[] {
+    return Object.keys(storage ?? {}).filter((key) => key.startsWith(this.#keyPrefix));
   }
 
   #getItem<T>(storage: null | Storage, key: LocalStorageKey | SessionStorageKey): null | T {
@@ -95,6 +101,18 @@ export class WebStorageService {
   #removeItem(storage: null | Storage, key: LocalStorageKey | SessionStorageKey): void {
     try {
       storage?.removeItem(this.#keyPrefix + key);
+    } catch (exception: unknown) {
+      this.#loggerService.logException(exception);
+    }
+  }
+
+  #removeUnknownItems(storage: null | Storage, knownKeys: string[]): void {
+    try {
+      const knownAppKeys: string[] = knownKeys.map((key) => this.#keyPrefix + key);
+
+      this.#getAppKeys(storage)
+        .filter((key) => !knownAppKeys.includes(key))
+        .forEach((key) => storage?.removeItem(key));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
