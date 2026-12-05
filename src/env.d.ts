@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/naming-convention */
-
 declare interface Env {
   readonly HUSKY: string;
   readonly NG_APP_APP_ID: string;

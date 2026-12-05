@@ -17,14 +17,12 @@ const DEFAULT_DESCRIPTION_KEY = marker('constants.document-meta.description');
 const DEFAULT_TITLE_KEY = marker('constants.document-meta.title');
 const SITE_NAME = 'Jet';
 
-/* eslint-disable @typescript-eslint/naming-convention */
 const WEBSITE_JSON_LD: WithContext<WebSite> = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: SITE_NAME,
   url: new URL('/', import.meta.env.NG_APP_APP_URL).href,
 };
-/* eslint-enable @typescript-eslint/naming-convention */
 
 @Service()
 export class DocumentMetaService extends TitleStrategy {
