@@ -6,17 +6,15 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI-agent friendly**: Includes [`AGENTS.md`](./AGENTS.md) to guide your agent.
-- 🅰️ **Modern Angular**: Leverages modern APIs, standalone components, signals, dependency injection, and modular architecture, following [Angular Style Guide](https://angular.dev/style-guide).
-- 🔌 **MCP compatible**: Supports the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/specification/2026-07-28), enabling AI apps and agents to discover and interact with tools and resources through a standardized protocol.
-- 🌐 **WebMCP ready**: Supports the emerging [WebMCP specification](https://webmachinelearning.github.io/webmcp/), enabling browser-based AI agents to discover and invoke app functionality.
+- 🤖 **AI-agent friendly**: Includes [AGENTS.md](./AGENTS.md) to guide your agent. Includes support for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP), enabling AI apps and agents to discover and interact with tools and resources through a standardized protocol.
+- 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following the [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
 - 📱 **PWA ready**: Delivers native-like experiences with app installability, offline capabilities, seamless updates, and edge-to-edge layouts across portrait and landscape orientations.
 - 🎨 **Themeable**: Supports light, dark, and system color schemes with customizable palettes powered by [Angular Material theming](https://material.angular.dev/guide/theming#custom-color-palettes).
 - 🌍 **Internationalized**: Supports multiple languages through [Transloco](https://jsverse.gitbook.io/transloco), with language-specific fonts, RTL layouts, and localization-ready architecture.
 - 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) through [Supabase Auth](https://supabase.com/docs/guides/auth).
-- 🧩 **Extensible backend**: Includes database migrations and modular backend integrations to simplify data model customization and backend replacement.
-- 🛠️ **Built-in services**: Provides [reusable services](./src/app/services/) for alerts, analytics, PWA updates, loading indicators, web storage, and other common needs.
+- 🧩 **Modular backend**: Easily replace Supabase with your own backend.
+- 🛠️ **Built-in services**: Provides [reusable services](./src/app/services/) for alerts, analytics, PWA updates, web storage, and more.
 - ⚡ **Performance optimized**: Uses modular, lazy-loadable, and tree-shakeable architecture to deliver consistently high performance, with 90+ scores on [Google PageSpeed Insights](https://pagespeed.web.dev/).
 - 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ scores on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
 - ♿ **Accessible by design**: Promotes inclusive user experiences through responsive interfaces and accessibility-conscious component patterns.
