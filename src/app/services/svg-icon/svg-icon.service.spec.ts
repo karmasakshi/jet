@@ -24,7 +24,7 @@ describe('SvgIconService', () => {
     const addSvgIcon = vi.spyOn(matIconRegistry, 'addSvgIcon');
     const svgIcons = [
       { data: '<svg></svg>', name: 'literal' },
-      { name: 'url', url: './media/url.svg' },
+      { name: 'url', url: './assets/url.svg' },
     ];
 
     service.addSvgIcons(svgIcons);

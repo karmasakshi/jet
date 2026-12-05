@@ -7,7 +7,7 @@ Angular starter kit for building high quality PWAs.
 <div align="center">
   <img
     alt="Logo"
-    src="./public/media/logo.svg"
+    src="./public/assets/logo.svg"
     width="64"
   />
 </div>
@@ -143,15 +143,21 @@ Angular starter kit for building high quality PWAs.
 </a>
 
 1. Click the button above, create your repository, then clone it
-2. Create a copy of [.env.template](./.env.template) and name it `.env`, update `NG_APP_APP_ID` to your app name
+2. Create a copy of [.env.template](./.env.template) and name it `.env`
 3. Delete [FUNDING.yml](./.github/FUNDING.yml)
 4. Delete [CHANGELOG.md](./CHANGELOG.md) (a fresh one will be created on first release)
 5. Delete [LICENSE](./LICENSE) and the `license` property in [package.json](./package.json) and [package-lock.json](./package-lock.json)
 6. Reset the `version` property in both [package.json](./package.json) and [package-lock.json](./package-lock.json) to `0.0.0`
 7. Run `npm install`; this will also enable [Husky](https://typicode.github.io/husky/)
-8. Find and replace `jet-tau.vercel.app` with the base URL of your app
-9. Commit
-10. Run `ng serve` and start building!
+8. Commit
+
+## Make it yours
+
+- Update `NG_APP_APP_ID` in `.env` to your app's name
+- Update `NG_APP_APP_URL` in `.env` to your app's URL; also find and replace `jet-tau.vercel.app`
+- Delete [_theme-colors.scss](./_theme-colors.scss) and generate yours by running `ng generate @angular/material:theme-color`
+- Update icons and other assets in [public](./public/)
+- Update [footer](./src/app/components/footer/)
 
 ## License
 

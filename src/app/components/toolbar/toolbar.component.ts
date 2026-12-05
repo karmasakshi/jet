@@ -53,7 +53,7 @@ export class ToolbarComponent {
   public constructor() {
     this.#svgIconService.addSvgIcons([
       shortTextFillIcon,
-      { name: 'logo', url: './media/logo.svg' },
+      { name: 'logo', url: './assets/logo.svg' },
     ]);
 
     this.progressBarConfiguration = this.#progressBarService.progressBarConfiguration;
