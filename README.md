@@ -93,22 +93,22 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI friendly**: Includes [AGENTS.md](./AGENTS.md) and support for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP), enabling AI apps and agents to discover and interact with tools and resources through a standardized protocol.
+- 🤖 **AI friendly**: Includes [AGENTS.md](./AGENTS.md) and support for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP).
 - 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
-- 📱 **PWA ready**: Delivers native-like experiences with app installability, offline capabilities, seamless updates, and edge-to-edge layouts.
-- 🎨 **Themeable**: Supports light, dark, and automatic color schemes with customizable palettes powered by [Angular Material theming](https://material.angular.dev/guide/theming#custom-color-palettes).
+- 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Worker](https://angular.dev/ecosystem/service-workers).
+- ♿ **Accessible by design**: Promotes inclusive user experiences via [Angular Material](https://material.angular.dev/) components.
+- 🎨 **Themeable**: Supports light, dark, and automatic color schemes. Generate your [custom color palette](https://material.angular.dev/guide/theming#custom-color-palettes) to make the app yours.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
 - 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
-- 🧩 **Modular backend**: Bring your own backend, or use the provided migrations to harden your Supabase instance.
+- 🧩 **Modular backend**: Bring your own backend, or use the provided migrations to start your own Supabase instance.
 - 🛠️ **Built-in services**: Provides [reusable services](./src/app/services/) for alerts, analytics, PWA updates, web storage, and more.
 - ⚡ **Performance optimized**: Uses modular, lazy-loadable, and tree-shakeable architecture to deliver high performance, with 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
 - 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
-- ♿ **Accessible by design**: Promotes inclusive user experiences via [Angular Material](https://material.angular.dev/).
 - 🧹 **Code quality**: Enforces consistent coding standards through strict TypeScript, ESLint, and Prettier configurations.
 - 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint) and automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
 - ⚙️ **Environment configuration**: Simplifies environment management via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
-- 🔄 **Actively maintained**: Up to date with modern Angular APIs, evolving web standards, and established development best practices since 2024.
+- 🔄 **Actively maintained**: Updated with modern Angular APIs, evolving web standards, and best practices since 2024.
 
 <br />
 
