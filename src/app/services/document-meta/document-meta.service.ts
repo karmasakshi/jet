@@ -53,7 +53,9 @@ export class DocumentMetaService extends TitleStrategy {
       descriptionKey = route.data['descriptionKey'] ?? descriptionKey;
       titleKey = route.data['titleKey'] ?? titleKey;
       const child = route.children.find((i) => i.outlet === PRIMARY_OUTLET);
-      if (!child) break;
+      if (!child) {
+        break;
+      }
       route = child;
     }
 
@@ -100,7 +102,9 @@ export class DocumentMetaService extends TitleStrategy {
     const link = existing ?? this.#document.createElement('link');
     link.rel = 'canonical';
     link.href = url;
-    if (!existing) this.#document.head.appendChild(link);
+    if (!existing) {
+      this.#document.head.appendChild(link);
+    }
     this.#meta.updateTag({ content: url, property: 'og:url' });
   }
 
@@ -116,7 +120,9 @@ export class DocumentMetaService extends TitleStrategy {
     const script = existing ?? this.#document.createElement('script');
     script.type = 'application/ld+json';
     script.textContent = JSON.stringify(WEBSITE_JSON_LD).replaceAll('<', '\\u003c');
-    if (!existing) this.#document.head.appendChild(script);
+    if (!existing) {
+      this.#document.head.appendChild(script);
+    }
   }
 
   #updateNoIndex(noIndex: boolean): void {
