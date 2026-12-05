@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { ProfileUpdate } from '@jet/types/supabase/profile.type';
 import { FileObject, StorageError } from '@supabase/storage-js';
 

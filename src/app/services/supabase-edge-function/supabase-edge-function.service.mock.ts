@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { SupabaseEdgeFunction } from '@jet/enums/supabase-edge-function.enum';
 import { FunctionInvokeOptions } from '@supabase/functions-js';
 
