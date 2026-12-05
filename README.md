@@ -1,6 +1,6 @@
 # Jet
 
-Angular starter kit for building high quality PWAs.
+Angular starter kit for building high-quality PWAs.
 
 <br />
 
@@ -93,22 +93,22 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [llms.txt](https://llmstxt.org/) and [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
-- 🅰️ **Modern Angular**: Uses latest Angular APIs and established conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
-- 🔎 **SEO optimized**: Includes boilerplates for [robots.txt](https://www.robotstxt.org/robotstxt.html) and [Sitemaps](https://www.sitemaps.org/protocol.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
-- 📱 **PWA ready**: Includes native-like edge-to-edge LTR and RTL layout. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
+- 🤖 **AI-ready**: Includes [AGENTS.md](https://agents.md/) and boilerplate for [llms.txt](https://llmstxt.org/) and [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
+- 🅰️ **Modern Angular**: Uses the latest Angular APIs and established conventions, closely following the [Angular Style Guide](https://angular.dev/style-guide).
+- 🔎 **SEO-optimized**: Includes boilerplate for [robots.txt](https://www.robotstxt.org/robotstxt.html) and [sitemaps](https://www.sitemaps.org/protocol.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
+- 📱 **PWA-ready**: Includes a native-like edge-to-edge layout. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
 - ♿ **Accessible components**: Uses battle-tested, enterprise-grade components from [Angular Material](https://material.angular.dev/).
 - 🎨 **Themeable**: Supports light, dark, and automatic color schemes with [custom color palettes](https://material.angular.dev/guide/theming#custom-color-palettes).
 - 💨 **Minimal custom CSS**: Uses [Tailwind CSS](https://tailwindcss.com/) for utility-first styling, keeping custom CSS to a minimum.
-- 🌍 **Internationalized**: Supports multiple LTR/RTL languages via [Transloco](https://jsverse.gitbook.io/transloco), and language-specific fonts.
-- 🔐 **Authentication & authorization**: Includes production-ready authentication, profile management, and optional Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth). Swap it with your own backend with ease.
-- 🧩 **Production-ready Supabase**: Includes migrations to setup your local and production Supabase instance.
+- 🌍 **Internationalized**: Supports multiple LTR and RTL languages via [Transloco](https://jsverse.gitbook.io/transloco), with language-specific fonts.
+- 🔐 **Authentication & authorization**: Includes production-ready authentication, profile management, and optional Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
+- 🧩 **Production-ready Supabase**: Includes migrations to set up your local and production Supabase instances.
 - 🛠️ **Built-in services**: Includes tree-shakeable [services](./src/app/services/) for common features like alerts, analytics, PWA updates, web storage, and more.
-- ⚡ **Performance optimized**: Uses lazy-loaded, tree-shakeable architecture to deliver high performance, with a 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
-- 🛡️ **Secure by default**: Includes Content Security Policy (CSP) and other security headers, achieving an 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
+- ⚡ **Performance-optimized**: Uses a lazy-loaded, tree-shakeable architecture to deliver high performance, with a 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
+- 🛡️ **Secure by default**: Includes Content Security Policy (CSP) and other security headers, achieving an 80+ score on the [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
 - 🧹 **Code quality**: Enforces consistent coding standards through strict ESLint, Prettier, and TypeScript configurations.
 - 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint). Automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
-- ⚙️ **.env support**: Follows [Twelve-Factor App](https://12factor.net/) and isolates environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
+- ⚙️ **.env support**: Follows the [Twelve-Factor App](https://12factor.net/) methodology and isolates environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
 - 🔄 **Actively maintained**: Regularly updated since 2024 with modern Angular APIs, evolving web standards, and best practices.
 
 <br />
@@ -146,7 +146,7 @@ Angular starter kit for building high quality PWAs.
 1. Click the button above, create your repository, then clone it
 2. Create a copy of [.env.template](./.env.template) and name it `.env`; optionally create `.env.production`
 3. Delete [FUNDING.yml](./.github/FUNDING.yml)
-4. Delete [CHANGELOG.md](./CHANGELOG.md) (a fresh one will be created on first release)
+4. Delete [CHANGELOG.md](./CHANGELOG.md) (a fresh one will be created on the first release)
 5. Delete [LICENSE](./LICENSE) and the `license` property in [package.json](./package.json) and [package-lock.json](./package-lock.json)
 6. Reset the `version` property in both [package.json](./package.json) and [package-lock.json](./package-lock.json) to `0.0.0`
 7. Run `npm install`; this will also enable [Husky](https://typicode.github.io/husky/)
