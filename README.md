@@ -93,16 +93,16 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
+- 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [llms.txt](https://llmstxt.org/) and [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
 - 🅰️ **Modern Angular**: Leverages latest Angular APIs and established conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
-- 🔎 **SEO optimized**: Includes boilerplates for [Sitemaps](https://www.sitemaps.org/protocol.html) and [robots.txt](https://www.robotstxt.org/robotstxt.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
+- 🔎 **SEO optimized**: Includes boilerplates for [robots.txt](https://www.robotstxt.org/robotstxt.html) and [Sitemaps](https://www.sitemaps.org/protocol.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
 - 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
 - ♿ **Accessible**: Promotes inclusive UX via [Angular Material](https://material.angular.dev/).
-- 🎨 **Themeable**: Supports light, dark, and automatic color schemes, with [Material 3 palette generator](https://material.angular.dev/guide/theming#custom-color-palettes) to make the app yours.
+- 🎨 **Themeable**: Supports light, dark, and automatic color schemes with [custom color palettes](https://material.angular.dev/guide/theming#custom-color-palettes).
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
 - 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
-- 🧩 **Modular backend**: Bring your own backend, or use the provided migrations to start your own Supabase instance.
-- 🛠️ **Built-in services**: Provides [reusable services](./src/app/services/) for alerts, analytics, PWA updates, web storage, and more.
+- 🧩 **Modular backend**: Use the provided migrations to prime your Supabase instance, or use your own backend
+- 🛠️ **Built-in services**: Provides tree-shakeable [common services](./src/app/services/) for features including alerts, analytics, PWA updates, web storage, and more.
 - ⚡ **Performance optimized**: Uses modular, lazy-loadable, and tree-shakeable architecture to deliver high performance, with 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
 - 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
 - 🧹 **Code quality**: Enforces consistent coding standards through strict TypeScript, ESLint, and Prettier configurations.
@@ -157,7 +157,6 @@ Angular starter kit for building high quality PWAs.
 - Update `NG_APP_APP_URL` in `.env` to your app's URL; also find and replace `jet-tau.vercel.app`
 - Delete [_theme-colors.scss](./_theme-colors.scss) and generate yours by running `ng generate @angular/material:theme-color`
 - Update icons and other assets in [public](./public/)
-- Update [footer](./src/app/components/footer/)
 
 ## License
 
