@@ -101,9 +101,9 @@ export class DocumentSettingsService {
 
     if (colorScheme === DEFAULT_COLOR_SCHEME_OPTION.value) {
       return;
-    } else {
-      documentElement.classList.add(`jet-${colorScheme}`);
     }
+
+    documentElement.classList.add(`jet-${colorScheme}`);
   }
 
   #setFontClass(language: Language): void {
@@ -113,9 +113,9 @@ export class DocumentSettingsService {
 
     if (language === DEFAULT_LANGUAGE_OPTION.value) {
       return;
-    } else {
-      body.classList.add(`jet-${language}`);
     }
+
+    body.classList.add(`jet-${language}`);
   }
 
   #setLanguage(language: Language): void {
