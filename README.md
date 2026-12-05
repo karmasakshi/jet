@@ -99,8 +99,6 @@
 
 Angular starter kit for building high quality PWAs.
 
-<br />
-
 ## Highlights
 
 - 🤖 **AI-agent friendly**: Includes [`AGENTS.md`](./AGENTS.md) to guide your agent.
