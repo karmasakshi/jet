@@ -33,6 +33,7 @@ module.exports = defineConfig([
         { type: 'attribute', prefix: 'jet', style: 'camelCase' },
       ],
       '@angular-eslint/sort-keys-in-type-decorator': 'off',
+      '@typescript-eslint/explicit-function-return-type': 'error',
       '@typescript-eslint/explicit-member-accessibility': 'error',
       '@typescript-eslint/member-ordering': [
         'error',
@@ -52,13 +53,9 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/naming-convention': [
         'error',
-        {
-          selector: 'objectLiteralProperty',
-          format: null,
-          filter: { regex: '^\\(.*\\)$', match: true },
-        },
         { selector: 'default', format: ['camelCase'], leadingUnderscore: 'forbid' },
         { selector: 'enumMember', format: ['PascalCase'], leadingUnderscore: 'forbid' },
+        { selector: 'objectLiteralProperty', format: null },
         { selector: 'parameter', format: ['camelCase'], leadingUnderscore: 'forbid' },
         {
           selector: 'parameter',
@@ -68,6 +65,7 @@ module.exports = defineConfig([
         },
         { selector: 'property', format: ['camelCase', 'snake_case'], leadingUnderscore: 'forbid' },
         { selector: 'typeLike', format: ['PascalCase'], leadingUnderscore: 'forbid' },
+        { selector: 'typeProperty', format: null },
         {
           selector: 'variable',
           modifiers: ['const'],
@@ -80,8 +78,21 @@ module.exports = defineConfig([
         'error',
         { ignoreParameters: true, ignoreProperties: true },
       ],
+      '@typescript-eslint/no-shadow': 'error',
+      '@typescript-eslint/prefer-readonly': 'error',
+      '@typescript-eslint/promise-function-async': 'error',
+      '@typescript-eslint/strict-boolean-expressions': 'error',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }],
+      curly: 'error',
+      eqeqeq: 'error',
+      'logical-assignment-operators': ['error', 'never'],
       'no-alert': 'error',
       'no-console': 'error',
+      'no-else-return': 'error',
+      'no-inline-comments': 'error',
+      'no-nested-ternary': 'error',
+      'no-param-reassign': 'error',
       'no-restricted-syntax': [
         'error',
         {
@@ -90,6 +101,8 @@ module.exports = defineConfig([
           message: 'Use ES Private (#) instead of TS Private (private).',
         },
       ],
+      'no-useless-return': 'error',
+      'object-shorthand': 'error',
       'perfectionist/sort-arrays': [
         'error',
         {
@@ -100,6 +113,7 @@ module.exports = defineConfig([
       ],
       'perfectionist/sort-classes': 'off',
       'perfectionist/sort-imports': 'off',
+      'prefer-template': 'error',
     },
     languageOptions: { parserOptions: { projectService: true } },
   },
