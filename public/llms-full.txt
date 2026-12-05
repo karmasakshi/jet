@@ -1,6 +1,6 @@
 # Jet
 
-A modern Angular starter kit for AI agents to build polished, production-ready PWAs.
+Angular starter kit for building high quality PWAs.
 
 <br />
 
