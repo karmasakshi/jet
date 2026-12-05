@@ -7,21 +7,21 @@ Angular starter kit for building high quality PWAs.
 ## Highlights
 
 - 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [llms.txt](https://llmstxt.org/) and [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
-- 🅰️ **Modern Angular**: Leverages latest Angular APIs and established conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
+- 🅰️ **Modern Angular**: Uses latest Angular APIs and established conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Includes boilerplates for [robots.txt](https://www.robotstxt.org/robotstxt.html) and [Sitemaps](https://www.sitemaps.org/protocol.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
-- 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
-- ♿ **Accessible**: Promotes inclusive UX via [Angular Material](https://material.angular.dev/).
+- 📱 **PWA ready**: Includes native-like edge-to-edge layout. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
+- ♿ **Accessible components**: Uses battle-tested, enterprise-grade components from [Angular Material](https://material.angular.dev/).
 - 🎨 **Themeable**: Supports light, dark, and automatic color schemes with [custom color palettes](https://material.angular.dev/guide/theming#custom-color-palettes).
 - 💨 **No custom CSS**: Uses [Tailwind CSS](https://tailwindcss.com/) for utility-first styling, keeping custom CSS to a minimum.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
-- 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and optional Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
+- 🔐 **Authentication & authorization**: Includes production-ready authentication, profile management, and optional Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
 - 🧩 **Modular backend**: Use the provided migrations to prime your Supabase instance, or use your own backend.
-- 🛠️ **Built-in services**: Provides tree-shakeable [services](./src/app/services/) for common features like alerts, analytics, PWA updates, web storage, and more.
-- ⚡ **Performance optimized**: Uses lazy-loaded, tree-shakeable architecture to deliver high performance, with 95+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
-- 🛡️ **Secure by default**: Implements Content Security Policy (CSP) and other security headers, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
+- 🛠️ **Built-in services**: Includes tree-shakeable [services](./src/app/services/) for common features like alerts, analytics, PWA updates, web storage, and more.
+- ⚡ **Performance optimized**: Uses lazy-loaded, tree-shakeable architecture to deliver high performance, with 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
+- 🛡️ **Secure by default**: Includes Content Security Policy (CSP) and other security headers, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
 - 🧹 **Code quality**: Enforces consistent coding standards through strict ESLint, Prettier, and TypeScript configurations.
 - 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint). Automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
-- ⚙️ **.env support**: Follows [Twelve-Factor App](https://12factor.net/) by isolating environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
+- ⚙️ **.env support**: Follows [Twelve-Factor App](https://12factor.net/) and isolates environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
 - 🔄 **Actively maintained**: Regularly updated since 2024 with modern Angular APIs, evolving web standards, and best practices.
 
 <br />
@@ -68,7 +68,7 @@ Angular starter kit for building high quality PWAs.
 ## Make it yours
 
 - Update `NG_APP_APP_ID` in `.env` to your app's name
-- Update `NG_APP_APP_URL` in `.env.production` to your app's URL; also find and replace `jet-tau.vercel.app` in code
+- Find and replace `jet-tau.vercel.app` with your app's URL; also update `NG_APP_APP_URL` in `.env.production`
 - Delete [_theme-colors.scss](./_theme-colors.scss) and generate yours by running `ng generate @angular/material:theme-color`
 - Update icons and other assets in [public](./public/)
 
