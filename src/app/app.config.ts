@@ -22,11 +22,9 @@ import { DEFAULT_LANGUAGE_OPTION } from '@jet/constants/default-language-option.
 import { LANGUAGE_OPTIONS } from '@jet/constants/language-options.constant';
 import { progressBarInterceptor } from '@jet/interceptors/progress-bar/progress-bar.interceptor';
 import { timeoutInterceptor } from '@jet/interceptors/timeout/timeout.interceptor';
-import { LanguageOption } from '@jet/interfaces/language-option.interface';
 import { DocumentMetaService } from '@jet/services/document-meta/document-meta.service';
 import { DocumentSettingsService } from '@jet/services/document-settings/document-settings.service';
 import { ServiceWorkerService } from '@jet/services/service-worker/service-worker.service';
-import { Language } from '@jet/types/language.type';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
 
@@ -57,9 +55,7 @@ export const appConfig: ApplicationConfig = {
     provideServiceWorker('ngsw-worker.js', { enabled: !isDevMode() }),
     provideTransloco({
       config: {
-        availableLangs: LANGUAGE_OPTIONS.map(
-          (languageOption: LanguageOption): Language => languageOption.value,
-        ),
+        availableLangs: LANGUAGE_OPTIONS.map((i) => i.value),
         defaultLang: DEFAULT_LANGUAGE_OPTION.value,
         failedRetries: 0,
         fallbackLang: DEFAULT_LANGUAGE_OPTION.value,

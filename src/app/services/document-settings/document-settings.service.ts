@@ -97,9 +97,7 @@ export class DocumentSettingsService {
   #setColorScheme(colorScheme: ColorScheme): void {
     const documentElement: HTMLElement = this.#document.documentElement;
 
-    documentElement.classList.remove(
-      ...COLOR_SCHEME_OPTIONS.map((colorSchemeOption) => `jet-${colorSchemeOption.value}`),
-    );
+    documentElement.classList.remove(...COLOR_SCHEME_OPTIONS.map((i) => `jet-${i.value}`));
 
     if (colorScheme === DEFAULT_COLOR_SCHEME_OPTION.value) {
       return;
@@ -111,9 +109,7 @@ export class DocumentSettingsService {
   #setFontClass(language: Language): void {
     const body: HTMLElement = this.#document.body;
 
-    body.classList.remove(
-      ...LANGUAGE_OPTIONS.map((languageOption) => `jet-${languageOption.value}`),
-    );
+    body.classList.remove(...LANGUAGE_OPTIONS.map((i) => `jet-${i.value}`));
 
     if (language === DEFAULT_LANGUAGE_OPTION.value) {
       return;
@@ -171,9 +167,8 @@ export class DocumentSettingsService {
         : colorScheme;
 
     const colorSchemeOption: ColorSchemeOption =
-      COLOR_SCHEME_OPTIONS.find(
-        (colorSchemeOption) => colorSchemeOption.value === resolvedColorScheme,
-      ) ?? DEFAULT_COLOR_SCHEME_OPTION;
+      COLOR_SCHEME_OPTIONS.find((i) => i.value === resolvedColorScheme) ??
+      DEFAULT_COLOR_SCHEME_OPTION;
 
     this.#meta.updateTag({ content: colorSchemeOption.themeColor, name: 'theme-color' });
   }

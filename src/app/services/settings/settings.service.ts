@@ -20,12 +20,13 @@ export class SettingsService {
   public readonly settings: Signal<Settings>;
 
   public constructor() {
-    const distilledSettings: null | Partial<DistilledSettings> =
-      this.#webStorageService.getLocalStorageItem<Partial<DistilledSettings>>(
-        LocalStorageKey.DistilledSettings,
-      );
-
-    this.#settings = signal(this.#toSettings(distilledSettings));
+    this.#settings = signal(
+      this.#toSettings(
+        this.#webStorageService.getLocalStorageItem<Partial<DistilledSettings>>(
+          LocalStorageKey.DistilledSettings,
+        ),
+      ),
+    );
 
     this.direction = computed(() => this.#settings().languageOption.direction);
 
@@ -55,13 +56,11 @@ export class SettingsService {
   #toSettings(distilledSettings: null | Partial<DistilledSettings>): Settings {
     return {
       colorSchemeOption:
-        COLOR_SCHEME_OPTIONS.find(
-          (colorSchemeOption) => colorSchemeOption.value === distilledSettings?.colorScheme,
-        ) ?? DEFAULT_SETTINGS.colorSchemeOption,
+        COLOR_SCHEME_OPTIONS.find((i) => i.value === distilledSettings?.colorScheme) ??
+        DEFAULT_SETTINGS.colorSchemeOption,
       languageOption:
-        LANGUAGE_OPTIONS.find(
-          (languageOption) => languageOption.value === distilledSettings?.language,
-        ) ?? DEFAULT_SETTINGS.languageOption,
+        LANGUAGE_OPTIONS.find((i) => i.value === distilledSettings?.language) ??
+        DEFAULT_SETTINGS.languageOption,
     };
   }
 

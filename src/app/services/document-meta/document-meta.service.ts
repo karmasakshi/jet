@@ -52,7 +52,7 @@ export class DocumentMetaService extends TitleStrategy {
       documentMeta = route.data['documentMeta'] ?? documentMeta;
       descriptionKey = route.data['descriptionKey'] ?? descriptionKey;
       titleKey = route.data['titleKey'] ?? titleKey;
-      const child = route.children.find((candidate) => candidate.outlet === PRIMARY_OUTLET);
+      const child = route.children.find((i) => i.outlet === PRIMARY_OUTLET);
       if (!child) break;
       route = child;
     }

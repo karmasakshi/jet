@@ -7,7 +7,7 @@ import { UserService } from './user.service';
 
 const createAccessToken = (payload: object): string =>
   ['{"alg":"HS256","typ":"JWT"}', JSON.stringify(payload), 'signature']
-    .map((part) => btoa(part).replaceAll('=', ''))
+    .map((i) => btoa(i).replaceAll('=', ''))
     .join('.');
 
 const createSession = (accessToken: string): Session =>

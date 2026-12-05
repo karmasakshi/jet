@@ -9,9 +9,7 @@ import { WebStorageService } from '../web-storage/web-storage.service';
 import { WebStorageServiceMock } from '../web-storage/web-storage.service.mock';
 import { SettingsService } from './settings.service';
 
-const arabicLanguageOption = LANGUAGE_OPTIONS.find(
-  (languageOption) => languageOption.value === 'ar',
-)!;
+const arabicLanguageOption = LANGUAGE_OPTIONS.find((i) => i.value === 'ar')!;
 
 describe('SettingsService', () => {
   let webStorageService: WebStorageServiceMock;
@@ -40,7 +38,7 @@ describe('SettingsService', () => {
     const service = createService({ colorScheme: 'dark', language: 'ar' });
 
     expect(service.settings().colorSchemeOption).toBe(
-      COLOR_SCHEME_OPTIONS.find((colorSchemeOption) => colorSchemeOption.value === 'dark'),
+      COLOR_SCHEME_OPTIONS.find((i) => i.value === 'dark'),
     );
     expect(service.settings().languageOption).toBe(arabicLanguageOption);
   });

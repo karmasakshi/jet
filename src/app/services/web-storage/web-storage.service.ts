@@ -62,14 +62,14 @@ export class WebStorageService {
 
   #clearItems(storage: null | Storage): void {
     try {
-      this.#getAppKeys(storage).forEach((key) => storage?.removeItem(key));
+      this.#getAppKeys(storage).forEach((i) => storage?.removeItem(i));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
   }
 
   #getAppKeys(storage: null | Storage): string[] {
-    return Object.keys(storage ?? {}).filter((key) => key.startsWith(this.#keyPrefix));
+    return Object.keys(storage ?? {}).filter((i) => i.startsWith(this.#keyPrefix));
   }
 
   #getItem<T>(storage: null | Storage, key: LocalStorageKey | SessionStorageKey): null | T {
@@ -108,11 +108,11 @@ export class WebStorageService {
 
   #removeUnknownItems(storage: null | Storage, knownKeys: string[]): void {
     try {
-      const knownAppKeys: string[] = knownKeys.map((key) => this.#keyPrefix + key);
+      const knownAppKeys: string[] = knownKeys.map((i) => this.#keyPrefix + i);
 
       this.#getAppKeys(storage)
-        .filter((key) => !knownAppKeys.includes(key))
-        .forEach((key) => storage?.removeItem(key));
+        .filter((i) => !knownAppKeys.includes(i))
+        .forEach((i) => storage?.removeItem(i));
     } catch (exception: unknown) {
       this.#loggerService.logException(exception);
     }
