@@ -15,7 +15,7 @@ Angular starter kit for building high quality PWAs.
 <br />
 
 <div align="center">
-  <a href="https://x.com/jetprojectdev">
+  <a href="https://x.com/jetprojectdev" target="_blank">
     <img
       alt="Follow on X"
       src="https://img.shields.io/twitter/follow/jetprojectdev"
