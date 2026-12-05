@@ -43,7 +43,7 @@ Angular starter kit for building high quality PWAs.
 <a href="https://jet-tau.vercel.app">
   <img
     alt="Static badge"
-    src="https://img.shields.io/badge/click%20to-open-gold?style=plastic"
+    src="https://img.shields.io/badge/click%20to-open-green?style=plastic"
   />
 </a>
 
@@ -52,7 +52,7 @@ Angular starter kit for building high quality PWAs.
 <a href="https://github.com/karmasakshi/jet/generate">
   <img
     alt="Static badge"
-    src="https://img.shields.io/badge/click%20to-use-gold?style=plastic"
+    src="https://img.shields.io/badge/click%20to-use-green?style=plastic"
   />
 </a>
 

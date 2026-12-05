@@ -27,12 +27,12 @@ Angular starter kit for building high quality PWAs.
   <a href="https://opensource.org/license/mit">
     <img
       alt="GitHub License"
-      src="https://img.shields.io/github/license/karmasakshi/jet"
+      src="https://img.shields.io/github/license/karmasakshi/jet?color=green"
     /></a>
   <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=jet-tau.vercel.app">
     <img
       alt="HTTP Observatory Report"
-      src="https://img.shields.io/mozilla-observatory/grade-score/jet-tau.vercel.app"
+      src="https://img.shields.io/mozilla-observatory/grade-score/jet-tau.vercel.app?color=green"
     /></a>
 </div>
 
@@ -40,17 +40,22 @@ Angular starter kit for building high quality PWAs.
   <a href="https://github.com/karmasakshi/jet/commits/main">
     <img
       alt="Commits"
-      src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=gold"
+      src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=green"
     /></a>
   <a href="https://github.com/karmasakshi/jet/graphs/contributors">
     <img
       alt="Contributors"
-      src="https://img.shields.io/github/contributors/karmasakshi/jet?color=gold"
+      src="https://img.shields.io/github/contributors/karmasakshi/jet?color=green"
     /></a>
   <a href="https://github.com/karmasakshi/jet/commits/main">
     <img
       alt="Last commit on main"
-      src="https://img.shields.io/github/last-commit/karmasakshi/jet/main?color=gold"
+      src="https://img.shields.io/github/last-commit/karmasakshi/jet/main?color=green"
+    /></a>
+  <a href="https://github.com/karmasakshi/jet/releases">
+    <img
+      alt="Last release"
+      src="https://img.shields.io/github/release-date/karmasakshi/jet?color=green"
     /></a>
   <a href="https://github.com/karmasakshi/jet/pulls">
     <img
@@ -60,11 +65,6 @@ Angular starter kit for building high quality PWAs.
 </div>
 
 <div align="center">
-  <a href="https://github.com/karmasakshi/jet/releases">
-    <img
-      alt="Version"
-      src="https://img.shields.io/github/v/release/karmasakshi/jet?color=blue"
-    /></a>
   <a href="https://github.com/angular/angular/releases">
     <img
       alt="@angular/core version"
@@ -130,7 +130,7 @@ Angular starter kit for building high quality PWAs.
 <a href="https://jet-tau.vercel.app">
   <img
     alt="Static badge"
-    src="https://img.shields.io/badge/click%20to-open-gold?style=plastic"
+    src="https://img.shields.io/badge/click%20to-open-green?style=plastic"
   />
 </a>
 
@@ -139,7 +139,7 @@ Angular starter kit for building high quality PWAs.
 <a href="https://github.com/karmasakshi/jet/generate">
   <img
     alt="Static badge"
-    src="https://img.shields.io/badge/click%20to-use-gold?style=plastic"
+    src="https://img.shields.io/badge/click%20to-use-green?style=plastic"
   />
 </a>
 
