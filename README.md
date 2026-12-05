@@ -1,9 +1,3 @@
-# Jet
-
-Angular starter kit for building high quality PWAs.
-
-<br />
-
 <div align="center">
   <img
     alt="Logo"
@@ -43,6 +37,12 @@ Angular starter kit for building high quality PWAs.
     <img
       alt="Commits"
       src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=gold"
+    />
+  </a>
+  <a href="https://github.com/karmasakshi/jet/graphs/contributors">
+    <img
+      alt="Contributors"
+      src="https://img.shields.io/github/contributors/karmasakshi/jet?color=gold"
     />
   </a>
   <a href="https://github.com/karmasakshi/jet/commits/main">
@@ -92,6 +92,12 @@ Angular starter kit for building high quality PWAs.
     src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fkarmasakshi%2Fjet&countColor=white&style=plastic"
   />
 </div>
+
+<br />
+
+# Jet
+
+Angular starter kit for building high quality PWAs.
 
 <br />
 
