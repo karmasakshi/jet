@@ -167,7 +167,7 @@ export class SignUpPageComponent implements HasUnsavedChanges, OnInit {
 
   #matchFormControlValidator(passwordControl: AbstractControl): ValidatorFn {
     return (passwordConfirmationControl: AbstractControl): null | ValidationErrors => {
-      if (!passwordConfirmationControl.value) {
+      if (passwordConfirmationControl.value === null || passwordConfirmationControl.value === '') {
         return null;
       }
 

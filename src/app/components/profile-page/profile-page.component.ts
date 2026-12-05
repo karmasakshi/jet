@@ -137,16 +137,16 @@ export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
 
     this.identityFormGroup.patchValue({
       email: user?.email ?? null,
-      phone: user?.phone ? `+${user.phone}` : null,
+      phone: user?.phone === undefined || user.phone === '' ? null : `+${user.phone}`,
     });
 
     void this.#selectProfile();
   }
 
   protected async deleteAvatar(): Promise<void> {
-    const avatarUrl = this.profile()?.avatar_url;
+    const avatarUrl = this.profile()?.avatar_url ?? null;
 
-    if (this.#isLoading || !avatarUrl) {
+    if (this.#isLoading || avatarUrl === null) {
       return;
     }
 
@@ -194,7 +194,7 @@ export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
 
     const file: File | undefined = files[0];
 
-    if (!file?.type.startsWith('image/')) {
+    if (file?.type.startsWith('image/') !== true) {
       this.#alertService.showAlert(translate('alerts.avatar-error-invalid'));
 
       avatarFileInput.value = '';
@@ -224,9 +224,9 @@ export class ProfilePageComponent implements HasUnsavedChanges, OnInit {
     try {
       let response;
 
-      let avatarUrl = this.profile()?.avatar_url;
+      let avatarUrl = this.profile()?.avatar_url ?? null;
 
-      if (avatarUrl) {
+      if (avatarUrl !== null) {
         response = await this.#profileService.deleteAvatar(avatarUrl);
 
         if (response.error) {

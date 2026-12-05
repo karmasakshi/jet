@@ -160,7 +160,10 @@ export class UpdatePasswordPageComponent implements HasUnsavedChanges, OnInit {
 
   #matchFormControlValidator(newPasswordControl: AbstractControl): ValidatorFn {
     return (newPasswordConfirmationControl: AbstractControl): null | ValidationErrors => {
-      if (!newPasswordConfirmationControl.value) {
+      if (
+        newPasswordConfirmationControl.value === null ||
+        newPasswordConfirmationControl.value === ''
+      ) {
         return null;
       }
 

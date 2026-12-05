@@ -23,7 +23,7 @@ export class SupabaseEdgeFunctionService {
       { timeout: REQUEST_TIMEOUT_MS, ...functionInvokeOptions },
     );
 
-    if (error) {
+    if (error !== null) {
       throw await this.#getSupabaseEdgeFunctionError(error);
     }
 
@@ -38,14 +38,14 @@ export class SupabaseEdgeFunctionService {
     try {
       const body = await error.context.json();
 
-      const message =
+      const message: string | undefined =
         typeof body?.error === 'string'
           ? body.error
           : typeof body?.message === 'string'
             ? body.message
             : undefined;
 
-      return message ? new Error(message, { cause: error }) : error;
+      return message === undefined ? error : new Error(message, { cause: error });
     } catch {
       return error;
     }

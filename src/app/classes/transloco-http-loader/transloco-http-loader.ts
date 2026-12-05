@@ -21,7 +21,8 @@ export class TranslocoHttpLoader implements TranslocoLoader {
     translocoLoaderData?: TranslocoLoaderData,
   ): Observable<Translation> | Promise<Translation> {
     const scope: string | undefined = translocoLoaderData?.scope;
-    const path: string = scope ? `/i18n/${scope}/${language}.json` : `/i18n/${language}.json`;
+    const path: string =
+      scope === undefined ? `/i18n/${language}.json` : `/i18n/${scope}/${language}.json`;
 
     return this.#httpClient.get<Translation>(path).pipe(
       tap({

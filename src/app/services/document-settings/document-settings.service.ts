@@ -144,7 +144,7 @@ export class DocumentSettingsService {
       }
     })();
 
-    if (platformClass) {
+    if (platformClass !== null) {
       this.#document.body.classList.add(`jet-${platformClass}`);
     }
   }
