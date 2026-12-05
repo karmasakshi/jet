@@ -94,9 +94,9 @@ Angular starter kit for building high quality PWAs.
 ## Highlights
 
 - 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
-- 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
-- 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
-- 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Worker](https://angular.dev/ecosystem/service-workers).
+- 🅰️ **Modern Angular**: Leverages latest Angular APIs and established conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
+- 🔎 **SEO optimized**: Includes boilerplates for [Sitemaps](https://www.sitemaps.org/protocol.html) and [robots.txt](https://www.robotstxt.org/robotstxt.html). Generates [JSON-LD](https://json-ld.org/) tags for rich results. Generates [Open Graph Protocol](https://ogp.me/) tags for rich sharing. Supports Static Site Generation (SSG) via [Angular Hybrid Rendering](https://angular.dev/guide/performance).
+- 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
 - ♿ **Accessible**: Promotes inclusive UX via [Angular Material](https://material.angular.dev/).
 - 🎨 **Themeable**: Supports light, dark, and automatic color schemes, with [Material 3 palette generator](https://material.angular.dev/guide/theming#custom-color-palettes) to make the app yours.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
