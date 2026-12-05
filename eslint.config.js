@@ -46,6 +46,7 @@ module.exports = defineConfig([
         { prefix: 'jet', style: 'camelCase', type: 'attribute' },
       ],
       '@angular-eslint/sort-keys-in-type-decorator': 'off', // Allow decorator keys in any order; conflicts with perfectionist/sort-objects
+      '@typescript-eslint/consistent-type-imports': ['error', { prefer: 'no-type-imports' }], // Disallow `import type` and inline `type` specifiers
       '@typescript-eslint/default-param-last': 'error', // Require default parameters to be last
       '@typescript-eslint/explicit-function-return-type': 'error', // Require explicit return types on functions
       '@typescript-eslint/explicit-member-accessibility': 'error', // Require access modifiers on class members
@@ -96,6 +97,7 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/no-shadow': 'error', // Disallow variables shadowing outer-scope variables
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }], // Disallow unused variables except arguments prefixed with `_`
+      '@typescript-eslint/no-useless-empty-export': 'error', // Disallow empty `export {}` in modules
       '@typescript-eslint/prefer-enum-initializers': 'error', // Require explicit values for enum members
       '@typescript-eslint/prefer-nullish-coalescing': ['error', { ignoreIfStatements: true }], // Require `??` over `||` except in if statements
       '@typescript-eslint/prefer-readonly': 'error', // Require `readonly` on members never reassigned
