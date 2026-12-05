@@ -101,13 +101,13 @@ Angular starter kit for building high quality PWAs.
 - 🎨 **Themeable**: Supports light, dark, and automatic color schemes with [custom color palettes](https://material.angular.dev/guide/theming#custom-color-palettes).
 - 💨 **No custom CSS**: Uses [Tailwind CSS](https://tailwindcss.com/) for utility-first styling, keeping custom CSS to a minimum.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
-- 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
-- 🧩 **Modular backend**: Use the provided migrations to prime your Supabase instance, or use your own backend
-- 🛠️ **Built-in services**: Provides tree-shakeable [common services](./src/app/services/) for features including alerts, analytics, PWA updates, web storage, and more.
-- ⚡ **Performance optimized**: Uses modular, lazy-loadable, and tree-shakeable architecture to deliver high performance, with 90+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
-- 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
-- 🧹 **Code quality**: Enforces consistent coding standards through strict TypeScript, ESLint, and Prettier configurations.
-- 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint) and automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
+- 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and optional Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
+- 🧩 **Modular backend**: Use the provided migrations to prime your Supabase instance, or use your own backend.
+- 🛠️ **Built-in services**: Provides tree-shakeable [services](./src/app/services/) for common features like alerts, analytics, PWA updates, web storage, and more.
+- ⚡ **Performance optimized**: Uses lazy-loaded, tree-shakeable architecture to deliver high performance, with 95+ score on [Google PageSpeed Insights](https://pagespeed.web.dev/).
+- 🛡️ **Secure by default**: Implements Content Security Policy (CSP) and other security headers, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
+- 🧹 **Code quality**: Enforces consistent coding standards through strict ESLint, Prettier, and TypeScript configurations.
+- 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint). Automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
 - ⚙️ **.env support**: Follows [Twelve-Factor App](https://12factor.net/) by isolating environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
 - 🔄 **Actively maintained**: Regularly updated since 2024 with modern Angular APIs, evolving web standards, and best practices.
 
@@ -144,7 +144,7 @@ Angular starter kit for building high quality PWAs.
 </a>
 
 1. Click the button above, create your repository, then clone it
-2. Create a copy of [.env.template](./.env.template) and name it `.env`
+2. Create a copy of [.env.template](./.env.template) and name it `.env`; optionally create `.env.production`
 3. Delete [FUNDING.yml](./.github/FUNDING.yml)
 4. Delete [CHANGELOG.md](./CHANGELOG.md) (a fresh one will be created on first release)
 5. Delete [LICENSE](./LICENSE) and the `license` property in [package.json](./package.json) and [package-lock.json](./package-lock.json)
@@ -155,7 +155,7 @@ Angular starter kit for building high quality PWAs.
 ## Make it yours
 
 - Update `NG_APP_APP_ID` in `.env` to your app's name
-- Update `NG_APP_APP_URL` in `.env` to your app's URL; also find and replace `jet-tau.vercel.app`
+- Update `NG_APP_APP_URL` in `.env.production` to your app's URL; also find and replace `jet-tau.vercel.app` in code
 - Delete [_theme-colors.scss](./_theme-colors.scss) and generate yours by running `ng generate @angular/material:theme-color`
 - Update icons and other assets in [public](./public/)
 
