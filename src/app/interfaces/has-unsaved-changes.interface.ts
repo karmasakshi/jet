@@ -1,4 +1,4 @@
 export interface HasUnsavedChanges {
-  isDirty(): boolean;
-  markAsPristine(): void;
+  isDirty: () => boolean;
+  markAsPristine: () => void;
 }

@@ -46,6 +46,7 @@ module.exports = defineConfig([
         { prefix: 'jet', style: 'camelCase', type: 'attribute' },
       ],
       '@angular-eslint/sort-keys-in-type-decorator': 'off', // Allow decorator keys in any order; conflicts with perfectionist/sort-objects
+      '@typescript-eslint/default-param-last': 'error', // Require default parameters to be last
       '@typescript-eslint/explicit-function-return-type': 'error', // Require explicit return types on functions
       '@typescript-eslint/explicit-member-accessibility': 'error', // Require access modifiers on class members
       '@typescript-eslint/member-ordering': [
@@ -65,6 +66,7 @@ module.exports = defineConfig([
           },
         },
       ],
+      '@typescript-eslint/method-signature-style': ['error', 'property'], // Require property signatures for methods in types
       '@typescript-eslint/naming-convention': [
         // Require consistent casing for identifiers
         'error',
@@ -94,9 +96,11 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/no-shadow': 'error', // Disallow variables shadowing outer-scope variables
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }], // Disallow unused variables except arguments prefixed with `_`
+      '@typescript-eslint/prefer-enum-initializers': 'error', // Require explicit values for enum members
       '@typescript-eslint/prefer-nullish-coalescing': ['error', { ignoreIfStatements: true }], // Require `??` over `||` except in if statements
       '@typescript-eslint/prefer-readonly': 'error', // Require `readonly` on members never reassigned
       '@typescript-eslint/promise-function-async': 'error', // Require functions returning promises to be `async`
+      '@typescript-eslint/require-array-sort-compare': 'error', // Require a compare function for sorting non-string arrays
       '@typescript-eslint/strict-boolean-expressions': 'error', // Disallow non-boolean values in conditions
       '@typescript-eslint/switch-exhaustiveness-check': 'error', // Require switch statements to handle every case
       '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }], // Disallow unbound methods except static ones
@@ -109,6 +113,7 @@ module.exports = defineConfig([
       'no-alert': 'error', // Disallow `alert`, `confirm` and `prompt`
       'no-console': 'error', // Disallow `console` calls
       'no-else-return': ['error', { allowElseIf: false }], // Disallow `else` and `else if` after `return`
+      'no-implicit-coercion': 'error', // Disallow implicit type conversions like `!!x` and `+x`
       'no-inline-comments': 'error', // Disallow comments on the same line as code
       'no-lonely-if': 'error', // Disallow `if` as the only statement in an `else` block
       'no-nested-ternary': 'error', // Disallow nested ternary expressions
