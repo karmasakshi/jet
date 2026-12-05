@@ -29,8 +29,7 @@ Angular starter kit for building high quality PWAs.
       alt="GitHub License"
       src="https://img.shields.io/github/license/karmasakshi/jet"
     />
-  </a>
-  <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=jet-tau.vercel.app">
+  </a><a href="https://developer.mozilla.org/en-US/observatory/analyze?host=jet-tau.vercel.app">
     <img
       alt="HTTP Observatory Report"
       src="https://img.shields.io/mozilla-observatory/grade-score/jet-tau.vercel.app"
@@ -44,20 +43,17 @@ Angular starter kit for building high quality PWAs.
       alt="Commits"
       src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=gold"
     />
-  </a>
-  <a href="https://github.com/karmasakshi/jet/graphs/contributors">
+  </a><a href="https://github.com/karmasakshi/jet/graphs/contributors">
     <img
       alt="Contributors"
       src="https://img.shields.io/github/contributors/karmasakshi/jet?color=gold"
     />
-  </a>
-  <a href="https://github.com/karmasakshi/jet/commits/main">
+  </a><a href="https://github.com/karmasakshi/jet/commits/main">
     <img
       alt="Last commit on main"
       src="https://img.shields.io/github/last-commit/karmasakshi/jet/main?color=gold"
     />
-  </a>
-  <a href="https://github.com/karmasakshi/jet/pulls">
+  </a><a href="https://github.com/karmasakshi/jet/pulls">
     <img
       alt="Static badge"
       src="https://img.shields.io/badge/prs-welcome-gold"
@@ -71,8 +67,7 @@ Angular starter kit for building high quality PWAs.
       alt="Version"
       src="https://img.shields.io/github/v/release/karmasakshi/jet?color=blue"
     />
-  </a>
-  <a href="https://github.com/angular/angular/releases">
+  </a><a href="https://github.com/angular/angular/releases">
     <img
       alt="@angular/core version"
       src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fcore?color=blue"
@@ -83,8 +78,7 @@ Angular starter kit for building high quality PWAs.
       alt="@angular/material version"
       src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fmaterial?color=blue"
     />
-  </a>
-  <a href="https://github.com/supabase/supabase-js/releases">
+  </a><a href="https://github.com/supabase/supabase-js/releases">
     <img
       alt="@supabase/supabase-js version"
       src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40supabase%2Fsupabase-js?color=blue"
