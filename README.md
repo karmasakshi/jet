@@ -99,6 +99,7 @@ Angular starter kit for building high quality PWAs.
 - 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Workers](https://angular.dev/ecosystem/service-workers).
 - ♿ **Accessible**: Promotes inclusive UX via [Angular Material](https://material.angular.dev/).
 - 🎨 **Themeable**: Supports light, dark, and automatic color schemes with [custom color palettes](https://material.angular.dev/guide/theming#custom-color-palettes).
+- 💨 **No custom CSS**: Uses [Tailwind CSS](https://tailwindcss.com/) for utility-first styling, keeping custom CSS to a minimum.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
 - 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
 - 🧩 **Modular backend**: Use the provided migrations to prime your Supabase instance, or use your own backend
