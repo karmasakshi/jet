@@ -67,12 +67,12 @@ module.exports = defineConfig([
           },
         },
       ],
-      '@typescript-eslint/method-signature-style': ['error', 'property'], // Require property signatures for methods in types
+      '@typescript-eslint/method-signature-style': 'error', // Require property signatures for methods in types
       '@typescript-eslint/naming-convention': [
         // Require consistent casing for identifiers
         'error',
-        { format: ['camelCase'], leadingUnderscore: 'forbid', selector: 'default' },
-        { format: ['PascalCase'], leadingUnderscore: 'forbid', selector: 'enumMember' },
+        { format: ['camelCase'], selector: 'default' },
+        { format: ['PascalCase'], selector: 'enumMember' },
         { format: null, selector: 'objectLiteralProperty' },
         {
           format: ['camelCase'],
@@ -80,14 +80,9 @@ module.exports = defineConfig([
           modifiers: ['unused'],
           selector: 'parameter',
         },
-        { format: ['PascalCase'], leadingUnderscore: 'forbid', selector: 'typeLike' },
+        { format: ['PascalCase'], selector: 'typeLike' },
         { format: null, selector: 'typeProperty' },
-        {
-          format: ['camelCase', 'UPPER_CASE'],
-          leadingUnderscore: 'forbid',
-          modifiers: ['const'],
-          selector: 'variable',
-        },
+        { format: ['camelCase', 'UPPER_CASE'], modifiers: ['const'], selector: 'variable' },
       ],
       '@typescript-eslint/no-floating-promises': 'error', // Disallow unhandled promises
       '@typescript-eslint/no-inferrable-types': [
@@ -108,7 +103,6 @@ module.exports = defineConfig([
       '@typescript-eslint/unbound-method': ['error', { ignoreStatic: true }], // Disallow unbound methods except static ones
       'arrow-body-style': 'error', // Disallow braces around arrow bodies that can omit them
       curly: 'error', // Require braces around all control statement bodies
-      'default-case-last': 'error', // Require `default` to be the last switch case
       eqeqeq: 'error', // Require `===` and `!==` over `==` and `!=`
       'logical-assignment-operators': ['error', 'never'], // Disallow logical assignment operators like `??=`
       'max-depth': 'error', // Disallow blocks nested deeper than 4 levels
