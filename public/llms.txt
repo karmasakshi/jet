@@ -6,7 +6,7 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI ready**: Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp). Includes [AGENTS.md](./AGENTS.md) and boilerplates for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/).
+- 🤖 **AI ready**: Includes [AGENTS.md](https://agents.md/) and boilerplates for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/). Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp).
 - 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
 - 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Worker](https://angular.dev/ecosystem/service-workers).
@@ -20,8 +20,8 @@ Angular starter kit for building high quality PWAs.
 - 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ score on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
 - 🧹 **Code quality**: Enforces consistent coding standards through strict TypeScript, ESLint, and Prettier configurations.
 - 📦 **Automated releases**: Enforces conventional commits via [Commitlint](https://github.com/conventional-changelog/commitlint) and automates versioning and changelog generation via [Release Please](https://github.com/googleapis/release-please).
-- ⚙️ **Environment configuration**: Simplifies environment management via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
-- 🔄 **Actively maintained**: Updated with modern Angular APIs, evolving web standards, and best practices since 2024.
+- ⚙️ **.env support**: Follows [Twelve-Factor App](https://12factor.net/) by isolating environment-specific configurations via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular).
+- 🔄 **Actively maintained**: Regularly updated since 2024 with modern Angular APIs, evolving web standards, and best practices.
 
 <br />
 
@@ -48,7 +48,7 @@ Angular starter kit for building high quality PWAs.
 
 ## Get started in a minute
 
-<a href="https://github.com/new?template_name=jet&template_owner=karmasakshi">
+<a href="https://github.com/karmasakshi/jet/generate">
   <img
     alt="Static badge"
     src="https://img.shields.io/badge/click%20to-use-gold?style=plastic"
