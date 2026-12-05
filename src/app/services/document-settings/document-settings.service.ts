@@ -159,12 +159,14 @@ export class DocumentSettingsService {
   }
 
   #setThemeColorMeta(colorScheme: ColorScheme): void {
+    const systemColorScheme: ColorScheme = this.#breakpointObserver.isMatched(
+      '(prefers-color-scheme: dark)',
+    )
+      ? 'dark'
+      : 'light';
+
     const resolvedColorScheme: ColorScheme =
-      colorScheme === 'automatic'
-        ? this.#breakpointObserver.isMatched('(prefers-color-scheme: dark)')
-          ? 'dark'
-          : 'light'
-        : colorScheme;
+      colorScheme === 'automatic' ? systemColorScheme : colorScheme;
 
     const colorSchemeOption: ColorSchemeOption =
       COLOR_SCHEME_OPTIONS.find((i) => i.value === resolvedColorScheme) ??

@@ -38,14 +38,15 @@ export class SupabaseEdgeFunctionService {
     try {
       const body = await error.context.json();
 
-      const message: string | undefined =
-        typeof body?.error === 'string'
-          ? body.error
-          : typeof body?.message === 'string'
-            ? body.message
-            : undefined;
+      if (typeof body?.error === 'string') {
+        return new Error(body.error, { cause: error });
+      }
 
-      return message === undefined ? error : new Error(message, { cause: error });
+      if (typeof body?.message === 'string') {
+        return new Error(body.message, { cause: error });
+      }
+
+      return error;
     } catch {
       return error;
     }
