@@ -29,7 +29,7 @@ describe('UserService', () => {
             auth: {
               onAuthStateChange: (
                 callback: (event: AuthChangeEvent, session: null | Session) => void,
-              ) => {
+              ): void => {
                 emitAuthStateChange = callback;
               },
               signOut,

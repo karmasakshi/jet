@@ -132,7 +132,7 @@ export class SignUpPageComponent implements HasUnsavedChanges, OnInit {
       });
   }
 
-  protected async signUp(email: string, password: string) {
+  protected async signUp(email: string, password: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }

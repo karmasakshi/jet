@@ -13,7 +13,7 @@ import { SettingsServiceMock } from '@jet/services/settings/settings.service.moc
 import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { SvgIconServiceMock } from '@jet/services/svg-icon/svg-icon.service.mock';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { EMPTY } from 'rxjs';
+import { EMPTY, Observable } from 'rxjs';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -30,7 +30,10 @@ describe('AppComponent', () => {
       providers: [
         {
           provide: BreakpointObserver,
-          useValue: { isMatched: () => undefined, observe: () => EMPTY },
+          useValue: {
+            isMatched: (): undefined => undefined,
+            observe: (): Observable<never> => EMPTY,
+          },
         },
         provideRouter([]),
         { provide: AnalyticsService, useClass: AnalyticsServiceMock },

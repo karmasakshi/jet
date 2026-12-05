@@ -96,7 +96,7 @@ export class ResetPasswordPageComponent implements HasUnsavedChanges, OnInit {
     this.resetPasswordFormGroup.patchValue({ email: this.email() });
   }
 
-  protected async resetPasswordForEmail(email: string) {
+  protected async resetPasswordForEmail(email: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }

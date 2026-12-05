@@ -1,7 +1,8 @@
 import { inject, Service } from '@angular/core';
 import { SupabaseStorageBucket } from '@jet/enums/supabase-storage-bucket.enum';
 import { SUPABASE_CLIENT } from '@jet/injection-tokens/supabase-client.injection-token';
-import { ProfileUpdate } from '@jet/types/supabase/profile.type';
+import { ProfileRow, ProfileUpdate } from '@jet/types/supabase/profile.type';
+import { PostgrestResponseSuccess } from '@supabase/postgrest-js';
 import { FileObject, StorageError } from '@supabase/storage-js';
 import { LoggerService } from '../logger/logger.service';
 import { UserService } from '../user/user.service';
@@ -33,7 +34,7 @@ export class ProfileService {
     return data.publicUrl;
   }
 
-  public selectProfile() {
+  public selectProfile(): PromiseLike<PostgrestResponseSuccess<ProfileRow>> {
     return this.#supabaseClient
       .from('profiles')
       .select('*')
@@ -42,7 +43,9 @@ export class ProfileService {
       .throwOnError();
   }
 
-  public updateAndSelectProfile(profile: ProfileUpdate) {
+  public updateAndSelectProfile(
+    profile: ProfileUpdate,
+  ): PromiseLike<PostgrestResponseSuccess<ProfileRow>> {
     return this.#supabaseClient
       .from('profiles')
       .update(profile)

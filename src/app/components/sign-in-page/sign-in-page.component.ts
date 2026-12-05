@@ -142,7 +142,7 @@ export class SignInPageComponent implements OnInit {
     this.phoneSignInFormGroup.controls.otp.reset();
   }
 
-  protected async sendEmailSignInLink(email: string) {
+  protected async sendEmailSignInLink(email: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }
@@ -167,7 +167,7 @@ export class SignInPageComponent implements OnInit {
     }
   }
 
-  protected async sendPhoneOtp(phone: string) {
+  protected async sendPhoneOtp(phone: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }
@@ -194,7 +194,7 @@ export class SignInPageComponent implements OnInit {
     }
   }
 
-  protected async signInWithOauth(provider: Provider) {
+  protected async signInWithOauth(provider: Provider): Promise<void> {
     if (this.#isLoading) {
       return;
     }
@@ -219,7 +219,7 @@ export class SignInPageComponent implements OnInit {
     }
   }
 
-  protected async signInWithPassword(email: string, password: string) {
+  protected async signInWithPassword(email: string, password: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }
@@ -246,7 +246,7 @@ export class SignInPageComponent implements OnInit {
     }
   }
 
-  protected async verifyOtp(phone: string, otp: string) {
+  protected async verifyOtp(phone: string, otp: string): Promise<void> {
     if (this.#isLoading) {
       return;
     }

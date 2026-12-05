@@ -14,11 +14,11 @@ export class ProfileServiceMock {
     return '';
   }
 
-  public selectProfile() {
+  public selectProfile(): Promise<void> {
     return Promise.resolve();
   }
 
-  public updateAndSelectProfile(_profile: ProfileUpdate) {
+  public updateAndSelectProfile(_profile: ProfileUpdate): Promise<void> {
     return Promise.resolve();
   }
 

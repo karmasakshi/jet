@@ -4,7 +4,7 @@ import { Database } from '@jet/types/supabase/database.type';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 
 export const SUPABASE_CLIENT = new InjectionToken<SupabaseClient<Database>>('SUPABASE_CLIENT', {
-  factory: () =>
+  factory: (): SupabaseClient<Database> =>
     createClient<Database>(
       import.meta.env.NG_APP_SUPABASE_PROJECT_URL,
       import.meta.env.NG_APP_SUPABASE_PUBLISHABLE_KEY,

@@ -131,7 +131,7 @@ export class DocumentSettingsService {
   #setPlatformClass(): void {
     const platform = this.#document.defaultView?.navigator.platform ?? '';
 
-    const platformClass = (() => {
+    const platformClass = ((): null | string => {
       switch (true) {
         case /mac/i.test(platform):
           return 'macos';
