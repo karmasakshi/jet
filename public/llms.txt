@@ -2,13 +2,11 @@
 
 Angular starter kit for building high quality PWAs.
 
-Refer [llms-full.txt](./llms-full.txt) for the full version.
-
 <br />
 
 ## Highlights
 
-- 🤖 **AI friendly**: Includes [AGENTS.md](./AGENTS.md) and support for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP).
+- 🤖 **AI-first**: Includes [AGENTS.md](./AGENTS.md), boilerplate for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/), and WebMCP support via [Angular WebMCP](https://angular.dev/ai/webmcp).
 - 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
 - 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Worker](https://angular.dev/ecosystem/service-workers).
