@@ -6,12 +6,12 @@ Angular starter kit for building high quality PWAs.
 
 ## Highlights
 
-- 🤖 **AI-first**: Includes [AGENTS.md](./AGENTS.md), boilerplate for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/), and WebMCP support via [Angular WebMCP](https://angular.dev/ai/webmcp).
+- 🤖 **AI ready**: Supports WebMCP via [Angular WebMCP](https://angular.dev/ai/webmcp). Includes [AGENTS.md](./AGENTS.md) and boilerplates for [Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28) (MCP) and [llms.txt](https://llmstxt.org/).
 - 🅰️ **Modern Angular**: Leverages modern APIs and strict conventions, closely following [Angular Style Guide](https://angular.dev/style-guide).
 - 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
 - 📱 **PWA ready**: Provides native-like experiences with edge-to-edge layouts. Supports app installability, offline capabilities, and seamless updates via [Angular Service Worker](https://angular.dev/ecosystem/service-workers).
-- ♿ **Accessible by design**: Promotes inclusive user experiences via [Angular Material](https://material.angular.dev/) components.
-- 🎨 **Themeable**: Supports light, dark, and automatic color schemes. Generate your [custom color palette](https://material.angular.dev/guide/theming#custom-color-palettes) to make the app yours.
+- ♿ **Accessible**: Promotes inclusive UX via [Angular Material](https://material.angular.dev/).
+- 🎨 **Themeable**: Supports light, dark, and automatic color schemes, with [Material 3 palette generator](https://material.angular.dev/guide/theming#custom-color-palettes) to make the app yours.
 - 🌍 **Internationalized**: Supports multiple languages via [Transloco](https://jsverse.gitbook.io/transloco), RTL layouts, and language-specific fonts.
 - 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) via [Supabase Auth](https://supabase.com/docs/guides/auth).
 - 🧩 **Modular backend**: Bring your own backend, or use the provided migrations to start your own Supabase instance.
