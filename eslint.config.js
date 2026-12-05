@@ -1,17 +1,28 @@
 // @ts-check
 const eslint = require('@eslint/js');
-const { defineConfig, globalIgnores } = require('eslint/config');
-const tseslint = require('typescript-eslint');
 const angular = require('angular-eslint');
 const perfectionist = require('eslint-plugin-perfectionist');
+const { defineConfig, globalIgnores } = require('eslint/config');
+const tseslint = require('typescript-eslint');
 
 module.exports = defineConfig([
   globalIgnores([
+    './dist',
     './src/app/svgs',
     './src/app/types/supabase/database.type.ts',
     './supabase',
     './transloco.config.ts',
   ]),
+  {
+    files: ['**/*.html'],
+    extends: [angular.configs.templateAll],
+    rules: {
+      '@angular-eslint/template/cyclomatic-complexity': 'off',
+      '@angular-eslint/template/i18n': 'off',
+      '@angular-eslint/template/no-call-expression': 'off',
+      '@angular-eslint/template/no-inline-styles': 'off',
+    },
+  },
   {
     files: ['**/*.ts'],
     extends: [
@@ -21,16 +32,16 @@ module.exports = defineConfig([
       angular.configs.tsAll,
       perfectionist.configs['recommended-alphabetical'],
     ],
-    processor: angular.processInlineTemplates,
+    languageOptions: { parserOptions: { projectService: true } },
     rules: {
       '@angular-eslint/component-max-inline-declarations': 'off',
       '@angular-eslint/component-selector': [
         'error',
-        { type: 'element', prefix: 'jet', style: 'kebab-case' },
+        { prefix: 'jet', style: 'kebab-case', type: 'element' },
       ],
       '@angular-eslint/directive-selector': [
         'error',
-        { type: 'attribute', prefix: 'jet', style: 'camelCase' },
+        { prefix: 'jet', style: 'camelCase', type: 'attribute' },
       ],
       '@angular-eslint/sort-keys-in-type-decorator': 'off',
       '@typescript-eslint/explicit-function-return-type': 'error',
@@ -53,24 +64,22 @@ module.exports = defineConfig([
       ],
       '@typescript-eslint/naming-convention': [
         'error',
-        { selector: 'default', format: ['camelCase'], leadingUnderscore: 'forbid' },
-        { selector: 'enumMember', format: ['PascalCase'], leadingUnderscore: 'forbid' },
-        { selector: 'objectLiteralProperty', format: null },
-        { selector: 'parameter', format: ['camelCase'], leadingUnderscore: 'forbid' },
+        { format: ['camelCase'], leadingUnderscore: 'forbid', selector: 'default' },
+        { format: ['PascalCase'], leadingUnderscore: 'forbid', selector: 'enumMember' },
+        { format: null, selector: 'objectLiteralProperty' },
         {
-          selector: 'parameter',
           format: ['camelCase'],
-          modifiers: ['unused'],
           leadingUnderscore: 'require',
+          modifiers: ['unused'],
+          selector: 'parameter',
         },
-        { selector: 'property', format: ['camelCase', 'snake_case'], leadingUnderscore: 'forbid' },
-        { selector: 'typeLike', format: ['PascalCase'], leadingUnderscore: 'forbid' },
-        { selector: 'typeProperty', format: null },
+        { format: ['PascalCase'], leadingUnderscore: 'forbid', selector: 'typeLike' },
+        { format: null, selector: 'typeProperty' },
         {
-          selector: 'variable',
-          modifiers: ['const'],
           format: ['camelCase', 'UPPER_CASE'],
           leadingUnderscore: 'forbid',
+          modifiers: ['const'],
+          selector: 'variable',
         },
       ],
       '@typescript-eslint/no-floating-promises': 'error',
@@ -79,6 +88,8 @@ module.exports = defineConfig([
         { ignoreParameters: true, ignoreProperties: true },
       ],
       '@typescript-eslint/no-shadow': 'error',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      '@typescript-eslint/prefer-nullish-coalescing': ['error', { ignoreIfStatements: true }],
       '@typescript-eslint/prefer-readonly': 'error',
       '@typescript-eslint/promise-function-async': 'error',
       '@typescript-eslint/strict-boolean-expressions': 'error',
@@ -89,16 +100,16 @@ module.exports = defineConfig([
       'logical-assignment-operators': ['error', 'never'],
       'no-alert': 'error',
       'no-console': 'error',
-      'no-else-return': 'error',
+      'no-else-return': ['error', { allowElseIf: false }],
       'no-inline-comments': 'error',
       'no-nested-ternary': 'error',
       'no-param-reassign': 'error',
       'no-restricted-syntax': [
         'error',
         {
+          message: 'Use ES Private (#) instead of TS Private (private).',
           selector:
             "AccessorProperty[accessibility='private'], MethodDefinition[accessibility='private'], PropertyDefinition[accessibility='private'], TSParameterProperty[accessibility='private']",
-          message: 'Use ES Private (#) instead of TS Private (private).',
         },
       ],
       'no-useless-return': 'error',
@@ -112,19 +123,11 @@ module.exports = defineConfig([
         },
       ],
       'perfectionist/sort-classes': 'off',
+      'perfectionist/sort-exports': 'off',
       'perfectionist/sort-imports': 'off',
+      'perfectionist/sort-named-exports': 'off',
+      'perfectionist/sort-named-imports': 'off',
       'prefer-template': 'error',
-    },
-    languageOptions: { parserOptions: { projectService: true } },
-  },
-  {
-    files: ['**/*.html'],
-    extends: [angular.configs.templateAll],
-    rules: {
-      '@angular-eslint/template/cyclomatic-complexity': 'off',
-      '@angular-eslint/template/i18n': 'off',
-      '@angular-eslint/template/no-call-expression': 'off',
-      '@angular-eslint/template/no-inline-styles': 'off',
     },
   },
 ]);
