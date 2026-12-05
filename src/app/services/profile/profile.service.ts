@@ -17,7 +17,7 @@ export class ProfileService {
     this.#loggerService.logServiceInitialization('ProfileService');
   }
 
-  public deleteAvatar(
+  public async deleteAvatar(
     publicUrl: string,
   ): Promise<{ data: FileObject[]; error: null } | { data: null; error: StorageError }> {
     const fileName: string | undefined = publicUrl.split('/').pop();
@@ -55,7 +55,7 @@ export class ProfileService {
       .throwOnError();
   }
 
-  public uploadAvatar(
+  public async uploadAvatar(
     file: File,
   ): Promise<
     | { data: { fullPath: string; id: string; path: string }; error: null }

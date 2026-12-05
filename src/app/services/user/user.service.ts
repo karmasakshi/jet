@@ -74,7 +74,7 @@ export class UserService {
     this.#loggerService.logServiceInitialization('UserService');
   }
 
-  public resetPasswordForEmail(
+  public async resetPasswordForEmail(
     email: string,
   ): ReturnType<SupabaseClient['auth']['resetPasswordForEmail']> {
     return this.#supabaseClient.auth.resetPasswordForEmail(email, {
@@ -82,7 +82,7 @@ export class UserService {
     });
   }
 
-  public signInWithOauth(provider: Provider, returnUrl: string): Promise<OAuthResponse> {
+  public async signInWithOauth(provider: Provider, returnUrl: string): Promise<OAuthResponse> {
     return this.#supabaseClient.auth.signInWithOAuth({
       options: {
         redirectTo: this.#getRedirectUrlWithReturnUrl(returnUrl),
@@ -92,7 +92,7 @@ export class UserService {
     });
   }
 
-  public signInWithOtp(
+  public async signInWithOtp(
     credentials: SignInWithPasswordlessCredentials,
     returnUrl?: string,
   ): Promise<AuthOtpResponse> {
@@ -109,7 +109,10 @@ export class UserService {
     return this.#supabaseClient.auth.signInWithOtp(credentials);
   }
 
-  public signInWithPassword(email: string, password: string): Promise<AuthTokenResponsePassword> {
+  public async signInWithPassword(
+    email: string,
+    password: string,
+  ): Promise<AuthTokenResponsePassword> {
     return this.#supabaseClient.auth.signInWithPassword({ email, password });
   }
 
@@ -125,7 +128,7 @@ export class UserService {
     }
   }
 
-  public signUp(email: string, password: string, returnUrl: string): Promise<AuthResponse> {
+  public async signUp(email: string, password: string, returnUrl: string): Promise<AuthResponse> {
     return this.#supabaseClient.auth.signUp({
       email,
       options: { emailRedirectTo: this.#getRedirectUrlWithReturnUrl(returnUrl) },
@@ -133,15 +136,15 @@ export class UserService {
     });
   }
 
-  public updateUser(userAttributes: UserAttributes): Promise<UserResponse> {
+  public async updateUser(userAttributes: UserAttributes): Promise<UserResponse> {
     return this.#supabaseClient.auth.updateUser(userAttributes);
   }
 
-  public waitForInitialSession(): Promise<void> {
+  public async waitForInitialSession(): Promise<void> {
     return this.#initialSession;
   }
 
-  public verifyOtp(params: VerifyOtpParams): Promise<AuthResponse> {
+  public async verifyOtp(params: VerifyOtpParams): Promise<AuthResponse> {
     return this.#supabaseClient.auth.verifyOtp(params);
   }
 

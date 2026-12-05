@@ -34,48 +34,55 @@ export class UserServiceMock {
     this.user = this.#user.asReadonly();
   }
 
-  public resetPasswordForEmail(
+  public async resetPasswordForEmail(
     _email: string,
   ): ReturnType<SupabaseClient['auth']['resetPasswordForEmail']> {
-    return Promise.resolve({ data: {}, error: null });
+    return { data: {}, error: null };
   }
 
   public setIsSignedIn(isSignedIn: boolean): void {
     this.#isSignedIn.set(isSignedIn);
   }
 
-  public signInWithOauth(_provider: Provider, _returnUrl: string): Promise<OAuthResponse> {
-    return Promise.resolve({} as OAuthResponse);
+  public async signInWithOauth(_provider: Provider, _returnUrl: string): Promise<OAuthResponse> {
+    return {} as OAuthResponse;
   }
 
-  public signInWithOtp(
+  public async signInWithOtp(
     _credentials: SignInWithPasswordlessCredentials,
     _returnUrl?: string,
   ): Promise<AuthOtpResponse> {
-    return Promise.resolve({} as AuthOtpResponse);
+    return {} as AuthOtpResponse;
   }
 
-  public signInWithPassword(_email: string, _password: string): Promise<AuthTokenResponsePassword> {
-    return Promise.resolve({} as AuthTokenResponsePassword);
+  public async signInWithPassword(
+    _email: string,
+    _password: string,
+  ): Promise<AuthTokenResponsePassword> {
+    return {} as AuthTokenResponsePassword;
   }
 
   public async signOut(): Promise<void> {
     return Promise.resolve();
   }
 
-  public signUp(_email: string, _password: string, _returnUrl: string): Promise<AuthResponse> {
-    return Promise.resolve({} as AuthResponse);
+  public async signUp(
+    _email: string,
+    _password: string,
+    _returnUrl: string,
+  ): Promise<AuthResponse> {
+    return {} as AuthResponse;
   }
 
-  public updateUser(_userAttributes: UserAttributes): Promise<UserResponse> {
-    return Promise.resolve({} as UserResponse);
+  public async updateUser(_userAttributes: UserAttributes): Promise<UserResponse> {
+    return {} as UserResponse;
   }
 
-  public waitForInitialSession(): Promise<void> {
+  public async waitForInitialSession(): Promise<void> {
     return Promise.resolve();
   }
 
-  public verifyOtp(_params: VerifyOtpParams): Promise<AuthResponse> {
-    return Promise.resolve({} as AuthResponse);
+  public async verifyOtp(_params: VerifyOtpParams): Promise<AuthResponse> {
+    return {} as AuthResponse;
   }
 }

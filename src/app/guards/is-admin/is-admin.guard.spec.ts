@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { CanActivateFn } from '@angular/router';
+import { CanActivateFn, GuardResult, MaybeAsync } from '@angular/router';
 import { isAdminGuard } from './is-admin.guard';
 
 describe('isAdminGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => isAdminGuard(...guardParameters));
+  const executeGuard: CanActivateFn = (...guardParameters): MaybeAsync<GuardResult> =>
+    TestBed.runInInjectionContext((): MaybeAsync<GuardResult> => isAdminGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

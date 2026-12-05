@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
   CanActivateFn,
+  GuardResult,
+  MaybeAsync,
   RouterStateSnapshot,
   UrlTree,
 } from '@angular/router';
@@ -10,8 +12,10 @@ import { UserServiceMock } from '@jet/services/user/user.service.mock';
 import { isSignedInGuard } from './is-signed-in.guard';
 
 describe('isSignedInGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => isSignedInGuard(...guardParameters));
+  const executeGuard: CanActivateFn = (...guardParameters): MaybeAsync<GuardResult> =>
+    TestBed.runInInjectionContext((): MaybeAsync<GuardResult> =>
+      isSignedInGuard(...guardParameters),
+    );
 
   const activatedRouteSnapshot = {} as ActivatedRouteSnapshot;
   const routerStateSnapshot = { url: '/profile' } as RouterStateSnapshot;

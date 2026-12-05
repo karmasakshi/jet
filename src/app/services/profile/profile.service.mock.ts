@@ -4,30 +4,30 @@ import { ProfileUpdate } from '@jet/types/supabase/profile.type';
 import { FileObject, StorageError } from '@supabase/storage-js';
 
 export class ProfileServiceMock {
-  public deleteAvatar(
+  public async deleteAvatar(
     _publicUrl: string,
   ): Promise<{ data: FileObject[]; error: null } | { data: null; error: StorageError }> {
-    return Promise.resolve({ data: [], error: null });
+    return { data: [], error: null };
   }
 
   public getAvatarPublicUrl(_path: string): string {
     return '';
   }
 
-  public selectProfile(): Promise<void> {
+  public async selectProfile(): Promise<void> {
     return Promise.resolve();
   }
 
-  public updateAndSelectProfile(_profile: ProfileUpdate): Promise<void> {
+  public async updateAndSelectProfile(_profile: ProfileUpdate): Promise<void> {
     return Promise.resolve();
   }
 
-  public uploadAvatar(
+  public async uploadAvatar(
     _file: File,
   ): Promise<
     | { data: { fullPath: string; id: string; path: string }; error: null }
     | { data: null; error: StorageError }
   > {
-    return Promise.resolve({ data: { fullPath: '', id: '', path: '' }, error: null });
+    return { data: { fullPath: '', id: '', path: '' }, error: null };
   }
 }

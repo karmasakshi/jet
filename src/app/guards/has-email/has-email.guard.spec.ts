@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
-import { CanActivateFn } from '@angular/router';
+import { CanActivateFn, GuardResult, MaybeAsync } from '@angular/router';
 import { hasEmailGuard } from './has-email.guard';
 
 describe('hasEmailGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => hasEmailGuard(...guardParameters));
+  const executeGuard: CanActivateFn = (...guardParameters): MaybeAsync<GuardResult> =>
+    TestBed.runInInjectionContext((): MaybeAsync<GuardResult> => hasEmailGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

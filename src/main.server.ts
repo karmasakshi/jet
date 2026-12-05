@@ -3,7 +3,7 @@ import { bootstrapApplication, BootstrapContext } from '@angular/platform-browse
 import { config } from '@jet/app.config.server';
 import { AppComponent } from '@jet/components/app/app.component';
 
-const bootstrap = (context: BootstrapContext): Promise<ApplicationRef> =>
+const bootstrap = async (context: BootstrapContext): Promise<ApplicationRef> =>
   bootstrapApplication(AppComponent, config, context);
 
 export default bootstrap;
