@@ -128,20 +128,27 @@ export class DocumentSettingsService {
     const platform = this.#document.defaultView?.navigator.platform ?? '';
 
     const platformClass = ((): null | string => {
-      switch (true) {
-        case /mac/i.test(platform):
-          return 'macos';
-        case /win/i.test(platform):
-          return 'windows';
-        case /linux/i.test(platform):
-          return 'linux';
-        case /android/i.test(platform):
-          return 'android';
-        case /iphone|ipad|ipod/i.test(platform):
-          return 'ios';
-        default:
-          return null;
+      if (/mac/i.test(platform)) {
+        return 'macos';
       }
+
+      if (/win/i.test(platform)) {
+        return 'windows';
+      }
+
+      if (/linux/i.test(platform)) {
+        return 'linux';
+      }
+
+      if (/android/i.test(platform)) {
+        return 'android';
+      }
+
+      if (/iphone|ipad|ipod/i.test(platform)) {
+        return 'ios';
+      }
+
+      return null;
     })();
 
     if (platformClass !== null) {
