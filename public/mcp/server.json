@@ -2,6 +2,6 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "app.vercel.jet-tau/mcp",
   "version": "1.0.0",
-  "description": "Angular framework for building high quality web apps.",
+  "description": "Angular starter kit for building high quality PWAs.",
   "remotes": [{ "type": "streamable-http", "url": "https://jet-tau.vercel.app" }]
 }

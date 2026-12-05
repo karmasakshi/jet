@@ -1,5 +1,5 @@
 {
-  "name": "Jet: Angular framework for building high quality web apps",
+  "name": "Jet: Angular starter kit for building high quality PWAs",
   "short_name": "Jet",
   "display": "standalone",
   "scope": "./",

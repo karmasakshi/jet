@@ -1,84 +1,163 @@
 # Jet
 
-Angular framework for your AI agents to consistently build accessible, performant, scalable and secure web apps.
+A modern Angular starter kit for AI agents to build polished, production-ready PWAs.
 
 <br />
 
-<p align="center">
+<div align="center">
   <img
     alt="Logo"
     src="./public/media/logo.svg"
     width="64"
   />
-</p>
+</div>
 
 <br />
 
 <div align="center">
-  <a href="https://opensource.org/license/mit"><img alt="GitHub License" src="https://img.shields.io/github/license/karmasakshi/jet?color=brightgreen"></a>
-  <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=jet-tau.vercel.app"><img alt="Mozilla HTTP Observatory Grade" src="https://img.shields.io/mozilla-observatory/grade/jet-tau.vercel.app?color=brightgreen"></a>
+  <a href="https://x.com/jetprojectdev">
+    <img
+      alt="Follow on X"
+      src="https://img.shields.io/twitter/follow/jetprojectdev"
+    />
+  </a>
 </div>
 
 <div align="center">
-  <a href="https://github.com/karmasakshi/jet/commits/main"><img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=brightgreen"></a>
-  <a href="https://github.com/karmasakshi/jet/commits/main"><img alt="GitHub last commit" src="https://img.shields.io/github/last-commit/karmasakshi/jet?color=brightgreen"></a>
-  <a href="https://github.com/karmasakshi/jet/pulls"><img alt="Static Badge" src="https://img.shields.io/badge/prs-welcome-brightgreen"></a>
+  <a href="https://opensource.org/license/mit">
+    <img
+      alt="GitHub License"
+      src="https://img.shields.io/github/license/karmasakshi/jet"
+    />
+  </a>
+  <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=jet-tau.vercel.app">
+    <img
+      alt="HTTP Observatory Report"
+      src="https://img.shields.io/mozilla-observatory/grade-score/jet-tau.vercel.app"
+    />
+  </a>
 </div>
 
 <div align="center">
-  <a href="https://github.com/karmasakshi/jet/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/karmasakshi/jet?color=blue"></a>
-  <a href="https://github.com/angular/angular/releases"><img alt="GitHub package.json prod dependency version" src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fcore?color=blue"></a>
-  <a href="https://github.com/angular/components/releases"><img alt="GitHub package.json prod dependency version" src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fmaterial?color=blue"></a>
-  <a href="https://github.com/supabase/supabase-js/releases"><img alt="GitHub package.json prod dependency version" src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40supabase%2Fsupabase-js?color=blue"></a>
+  <a href="https://github.com/karmasakshi/jet/commits/main">
+    <img
+      alt="Commits"
+      src="https://img.shields.io/github/commit-activity/t/karmasakshi/jet?color=gold"
+    />
+  </a>
+  <a href="https://github.com/karmasakshi/jet/commits/main">
+    <img
+      alt="Last commit on main"
+      src="https://img.shields.io/github/last-commit/karmasakshi/jet/main?color=gold"
+    />
+  </a>
+  <a href="https://github.com/karmasakshi/jet/pulls">
+    <img
+      alt="Static badge"
+      src="https://img.shields.io/badge/prs-welcome-gold"
+    />
+  </a>
 </div>
 
 <div align="center">
-  <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fkarmasakshi%2Fjet&countColor=white&style=plastic">
-  <a href="https://x.com/jetprojectdev"><img alt="X (formerly Twitter) Follow" src="https://img.shields.io/twitter/follow/jetprojectdev?style=plastic&logo=X&label=%40jetprojectdev&color=white"></a>
-  <a href="https://github.dev/karmasakshi/jet"><img alt="Static Badge" src="https://img.shields.io/badge/click%20to-code-6e4b3a?style=plastic"></a>
+  <a href="https://github.com/karmasakshi/jet/releases">
+    <img
+      alt="Version"
+      src="https://img.shields.io/github/v/release/karmasakshi/jet?color=blue"
+    />
+  </a>
+  <a href="https://github.com/angular/angular/releases">
+    <img
+      alt="@angular/core version"
+      src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fcore?color=blue"
+    />
+  </a>
+  <a href="https://github.com/angular/components/releases">
+    <img
+      alt="@angular/material version"
+      src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40angular%2Fmaterial?color=blue"
+    />
+  </a>
+  <a href="https://github.com/supabase/supabase-js/releases">
+    <img
+      alt="@supabase/supabase-js version"
+      src="https://img.shields.io/github/package-json/dependency-version/karmasakshi/jet/%40supabase%2Fsupabase-js?color=blue"
+    />
+  </a>
+</div>
+
+<div align="center">
+  <img
+    alt="Visitors"
+    src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fkarmasakshi%2Fjet&countColor=white&style=plastic"
+  />
 </div>
 
 <br />
 
 ## Highlights
 
-- 🆕 **Modern Angular**: Built on latest Angular APIs; updated every release since Angular v18.
-- 🤖 **AI-first**: Built for your and your users' agents.
-- 🕷️ **SEO-friendly**: Built keeping SEO in mind.
-- 📲 **PWA-ready**: Has safe-area styles for native-like edge-to-edge content in both portrait and landscape. Has background updating and offline support via [@angular/service-worker](https://angular.dev/ecosystem/service-workers).
-- 🎨 **Customizable**: Support for light/dark/automatic color schemes. Theme generation via [Angular Material](https://material.angular.dev/guide/theming#custom-color-palettes). Support for multiple languages and language tools via [Transloco](https://jsverse.gitbook.io/transloco). Custom fonts per language, RTL support, and more.
-- 🌿 **Pre-built features**: Production-ready, responsive components for authentication and profile management. Authentication, profile management and RBAC flows integrated with [Supabase](https://supabase.com/docs/guides/auth). Easily set up your own back-end using migrations and swap out Supabase.
-- 🚂 **Services**: Production-ready services for managing alerts, analytics, PWA updates, progress bar, browser storage, and more.
-- 🚀 **Performant**: Modular and tree-shakeable. 90+ on [PageSpeed Insights](https://pagespeed.web.dev/).
-- 🔒 **Secure**: Locked-down CSP and other security headers. 80+ on [Mozilla Observatory](https://developer.mozilla.org/en-US/observatory).
-- 📏 **Strict linting and formatting**: Strict configurations for ESLint, Prettier and TypeScript.
-- 🎁 **Release management**: Commit linting via [@commitlint/\*](https://github.com/conventional-changelog/commitlint). Automatic versioning and changelog generation via [Release Please](https://github.com/marketplace/actions/release-please-action).
-- 🌻 **Environment support**: Easily configure environments via [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular) and injection tokens.
-- 🗻 **Always updated**: Actively maintained and regularly built from the ground-up.
+- 🤖 **AI-agent friendly**: Includes [`AGENTS.md`](./AGENTS.md) to guide your agent.
+- 🅰️ **Modern Angular**: Leverages modern APIs, standalone components, signals, dependency injection, and modular architecture, following [Angular Style Guide](https://angular.dev/style-guide).
+- 🔌 **MCP compatible**: Supports the [Model Context Protocol (MCP)](https://modelcontextprotocol.io/specification/2026-07-28), enabling AI apps and agents to discover and interact with tools and resources through a standardized protocol.
+- 🌐 **WebMCP ready**: Supports the emerging [WebMCP specification](https://webmachinelearning.github.io/webmcp/), enabling browser-based AI agents to discover and invoke app functionality.
+- 🔎 **SEO optimized**: Supports Server-Side Rendering (SSR) and Static Site Generation (SSG), with crawlable content, optimized metadata, and search engine discoverability.
+- 📱 **PWA ready**: Delivers native-like experiences with app installability, offline capabilities, seamless updates, and edge-to-edge layouts across portrait and landscape orientations.
+- 🎨 **Themeable**: Supports light, dark, and system color schemes with customizable palettes powered by [Angular Material theming](https://material.angular.dev/guide/theming#custom-color-palettes).
+- 🌍 **Internationalized**: Supports multiple languages through [Transloco](https://jsverse.gitbook.io/transloco), with language-specific fonts, RTL layouts, and localization-ready architecture.
+- 🔐 **Authentication & authorization**: Provides production-ready authentication, profile management, and Role-Based Access Control (RBAC) through [Supabase Auth](https://supabase.com/docs/guides/auth).
+- 🧩 **Extensible backend**: Includes database migrations and modular backend integrations to simplify data model customization and backend replacement.
+- 🛠️ **Built-in services**: Provides [reusable services](./src/app/services/) for alerts, analytics, PWA updates, loading indicators, web storage, and other common needs.
+- ⚡ **Performance optimized**: Uses modular, lazy-loadable, and tree-shakeable architecture to deliver consistently high performance, with 90+ scores on [Google PageSpeed Insights](https://pagespeed.web.dev/).
+- 🛡️ **Secure by default**: Implements Content Security Policy (CSP), security headers, and hardened defaults, achieving 80+ scores on [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory).
+- ♿ **Accessible by design**: Promotes inclusive user experiences through responsive interfaces and accessibility-conscious component patterns.
+- 🧹 **Code quality**: Enforces consistent coding standards through strict TypeScript, ESLint, and Prettier configurations.
+- 📦 **Automated releases**: Enforces conventional commits through [Commitlint](https://github.com/conventional-changelog/commitlint) and automates versioning and changelog generation through [Release Please](https://github.com/googleapis/release-please).
+- ⚙️ **Environment configuration**: Simplifies environment management through [@ngx-env/builder](https://github.com/chihab/dotenv-run/tree/main/packages/angular) and Angular injection tokens.
+- 🔄 **Actively maintained**: Keeps pace with modern Angular capabilities, evolving web standards, and established development best practices.
 
 <br />
 
-[![Star History Chart](https://api.star-history.com/svg?repos=karmasakshi/jet&type=Date)](https://www.star-history.com/#karmasakshi/jet&Date)
+<div align="center">
+  <a href="https://www.star-history.com/?repos=karmasakshi%2Fjet&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=karmasakshi/jet&type=date&theme=dark&legend=top-left" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=karmasakshi/jet&type=date&legend=top-left" />
+    <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=karmasakshi/jet&type=date&legend=top-left" />
+  </picture>
+  </a>
+</div>
 
 <br />
 
 ## Demo
 
-<a href="https://jet-tau.vercel.app"><img alt="Static Badge" src="https://img.shields.io/badge/click%20to-open-6e4b3a?style=plastic"></a>
+<a href="https://jet-tau.vercel.app">
+  <img
+    alt="Static badge"
+    src="https://img.shields.io/badge/click%20to-open-gold?style=plastic"
+  />
+</a>
 
-## Get started in 30 seconds
+## Get started in a minute
 
-<a href="https://github.com/new?template_name=jet&template_owner=karmasakshi"><img alt="Static Badge" src="https://img.shields.io/badge/click%20to-use-6e4b3a?style=plastic"></a>
+<a href="https://github.com/new?template_name=jet&template_owner=karmasakshi">
+  <img
+    alt="Static badge"
+    src="https://img.shields.io/badge/click%20to-use-gold?style=plastic"
+  />
+</a>
 
-- Click the button above, create your repository, then clone it
-- Create a copy of `.env.template` and name it `.env`; optionally add a `.env.production`
-- Delete `./.github/FUNDING.yml`
-- Delete `./CHANGELOG.md`; a fresh one will be created on first release
-- Delete `./LICENSE` and the `license` property in `./package.json` and `./package-lock.json`
-- Reset the `version` property in both `./package.json` and `./package-lock.json` to `0.0.0`
-- Run `npm install`; this will also enable [Husky](https://typicode.github.io/husky/)
-- Find and replace `https://jet-tau.vercel.app` with the base URL of your app
-- Run `ng serve` and start building!
+1. Click the button above, create your repository, then clone it
+2. Create a copy of [.env.template](./.env.template) and name it `.env`, update `NG_APP_APP_ID` to your app name
+3. Delete [FUNDING.yml](./.github/FUNDING.yml)
+4. Delete [CHANGELOG.md](./CHANGELOG.md) (a fresh one will be created on first release)
+5. Delete [LICENSE](./LICENSE) and the `license` property in [package.json](./package.json) and [package-lock.json](./package-lock.json)
+6. Reset the `version` property in both [package.json](./package.json) and [package-lock.json](./package-lock.json) to `0.0.0`
+7. Run `npm install`; this will also enable [Husky](https://typicode.github.io/husky/)
+8. Find and replace `jet-tau.vercel.app` with the base URL of your app
+9. Commit
+10. Run `ng serve` and start building!
 
 ## License
 
