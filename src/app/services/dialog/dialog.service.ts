@@ -1,6 +1,4 @@
-import { inject, Service, Signal } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ConfirmationDialogComponent } from '@jet/components/confirmation-dialog/confirmation-dialog.component';
+import { inject, injectAsync, Service, Signal } from '@angular/core';
 import { ConfirmationDialogData } from '@jet/interfaces/confirmation-dialog-data.interface';
 import { Direction } from '@jet/types/direction.type';
 import { firstValueFrom } from 'rxjs';
@@ -9,9 +7,11 @@ import { SettingsService } from '../settings/settings.service';
 
 @Service()
 export class DialogService {
-  readonly #matDialog = inject(MatDialog);
   readonly #loggerService = inject(LoggerService);
   readonly #settingsService = inject(SettingsService);
+  readonly #matDialog = injectAsync(
+    async () => (await import('@angular/material/dialog')).MatDialog,
+  );
 
   readonly #direction: Signal<Direction>;
 
@@ -22,9 +22,14 @@ export class DialogService {
   }
 
   public async confirm(confirmationDialogData: ConfirmationDialogData): Promise<boolean> {
+    const matDialog = await this.#matDialog();
+    const confirmationDialogComponent = (
+      await import('@jet/components/confirmation-dialog/confirmation-dialog.component')
+    ).ConfirmationDialogComponent;
+
     const isConfirmed = await firstValueFrom(
-      this.#matDialog
-        .open(ConfirmationDialogComponent, {
+      matDialog
+        .open(confirmationDialogComponent, {
           data: confirmationDialogData,
           direction: this.#direction(),
         })

@@ -71,6 +71,9 @@ Keep the codebase organized and readable by humans.
 - Use Angular CLI generator to generate services; then add a mock.
 - Log service initialization.
 - Note that translations may not be available at the time of a root service initialization.
+- Wrap heavy UI libraries (dialogs, snack bars) in a service; load them inside it with `injectAsync()` and `import()`; inject the wrapper with `inject()` everywhere.
+- Avoid providing a wrapped library's tokens (e.g. `MAT_SNACK_BAR_DEFAULT_OPTIONS`) in [app.config.ts](./src/app/app.config.ts); their static import keeps the library in the initial bundle. Pass options where the wrapper opens it.
+- Return `void` from fire-and-forget methods and `Promise` only when callers need a result.
 
 ## Storage
 
