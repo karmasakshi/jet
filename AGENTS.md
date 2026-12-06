@@ -17,6 +17,7 @@ Keep the codebase organized and readable by humans.
 - Log component initialization.
 - Use the component selector (without the `jet-` prefix) as its Transloco `prefix`.
 - Use the `title` attribute instead of `MatTooltip`; it pulls the CDK overlay into the bundle.
+- Import standalone Angular CDK and Material components, directives and pipes instead of their `NgModule`s; `MatIconTestingModule` is the exception.
 
 ## Dependencies
 

@@ -23,38 +23,33 @@
         />
       }
     </mat-sidenav>
-    <mat-sidenav-content
-      class="jet-sidenav-content"
-      [class.jet-add-nav-padding]="!_isLargeViewport"
-    >
+    <mat-sidenav-content class="jet-sidenav-content">
       <jet-toolbar
         [isLargeViewport]="_isLargeViewport"
         [shouldAddSafeAreaPadding]="_shouldAddSafeAreaPadding"
         (toggleMatSidenav)="matSidenav.toggle()"
       />
-      <mat-tab-nav-panel #tabPanel>
-        <main [class.jet-add-safe-area-padding]="_shouldAddSafeAreaPadding">
-          <router-outlet />
-        </main>
-      </mat-tab-nav-panel>
-      <footer [class.jet-add-safe-area-padding]="_shouldAddSafeAreaPadding">
+      <main [class.jet-add-safe-area-padding]="_shouldAddSafeAreaPadding">
+        <router-outlet />
+      </main>
+      <footer
+        [class.jet-add-nav-padding]="!_isLargeViewport"
+        [class.jet-add-safe-area-padding]="_shouldAddSafeAreaPadding"
+      >
         <jet-footer />
       </footer>
       @if (!_isLargeViewport) {
-        <nav
-          class="jet-tab-nav-bar"
-          disablePagination
-          mat-tab-nav-bar
-          [tabPanel]="tabPanel"
-        >
+        <nav class="jet-nav">
           @for (navItem of navItems; track navItem.path) {
             <a
-              mat-tab-link
-              [active]="navItem.path === _navItemPath"
               [aria-label]="navItem.nameKey | transloco"
+              [aria-current]="navItem.path === _navItemPath ? 'page' : null"
+              [matButton]="navItem.path === _navItemPath ? 'tonal' : 'text'"
               [routerLink]="[navItem.path]"
             >
-              <mat-icon [svgIcon]="navItem.svgIcon.name" />
+              <span class="flex">
+                <mat-icon [svgIcon]="navItem.svgIcon.name" />
+              </span>
             </a>
           }
         </nav>

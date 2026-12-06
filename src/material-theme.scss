@@ -166,10 +166,6 @@ body {
     min-height: 100dvh;
     padding-top: var(--jet-safe-area-inset-top);
 
-    &.jet-add-nav-padding {
-      padding-bottom: calc(env(safe-area-inset-bottom) + 48px);
-    }
-
     .jet-sidenav-content-toolbar {
       gap: 8px;
       overflow-x: auto;
@@ -182,30 +178,27 @@ body {
       }
     }
 
-    .mat-mdc-tab-nav-panel {
+    main {
       flex: 1;
-
-      main {
-        padding-bottom: 16px;
-        padding-inline-end: calc(16px + var(--jet-safe-area-end));
-        padding-inline-start: 16px;
-        padding-top: 16px;
-
-        &.jet-add-safe-area-padding {
-          padding-inline-start: calc(16px + var(--jet-safe-area-start));
-        }
-      }
-    }
-
-    footer {
-      background-color: var(--mat-sys-surface-container-low);
       padding-bottom: 16px;
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
       padding-top: 16px;
 
-      &:last-child {
-        padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      &.jet-add-safe-area-padding {
+        padding-inline-start: calc(16px + var(--jet-safe-area-start));
+      }
+    }
+
+    footer {
+      background-color: var(--mat-sys-surface-container-low);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      padding-inline-end: calc(16px + var(--jet-safe-area-end));
+      padding-inline-start: 16px;
+      padding-top: 16px;
+
+      &.jet-add-nav-padding {
+        padding-bottom: calc(16px + env(safe-area-inset-bottom) + 60px);
       }
 
       &.jet-add-safe-area-padding {
@@ -213,44 +206,34 @@ body {
       }
     }
 
-    .jet-tab-nav-bar {
-      background-color: var(--mat-sys-secondary);
-      bottom: 0;
-      left: 0;
+    .jet-nav {
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      background-color: color-mix(
+        in srgb,
+        var(--mat-sys-surface-container-highest) 50%,
+        transparent
+      );
+      border-radius: var(--mat-sys-corner-full);
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      left: env(safe-area-inset-left);
+      margin-inline: auto;
       position: fixed;
-      right: 0;
+      right: env(safe-area-inset-right);
+      width: fit-content;
       z-index: 2;
 
-      @include mat.tabs-overrides(
+      @include mat.button-overrides(
         (
-          active-focus-indicator-color: var(--mat-sys-on-secondary),
-          active-focus-label-text-color: var(--mat-sys-on-secondary),
-          active-hover-indicator-color: var(--mat-sys-on-secondary),
-          active-hover-label-text-color: var(--mat-sys-on-secondary),
-          active-indicator-color: var(--mat-sys-on-secondary),
-          active-label-text-color: var(--mat-sys-on-secondary),
-          active-ripple-color: var(--mat-sys-on-secondary),
-          disabled-ripple-color: var(--mat-sys-on-secondary),
-          divider-height: 0,
-          inactive-focus-label-text-color: var(--mat-sys-on-secondary),
-          inactive-hover-label-text-color: var(--mat-sys-on-secondary),
-          inactive-label-text-color: var(--mat-sys-on-secondary),
-          inactive-ripple-color: var(--mat-sys-on-secondary),
-          pagination-icon-color: var(--mat-sys-on-secondary),
+          text-container-height: 44px,
+          text-label-text-color: var(--mat-sys-on-surface),
+          tonal-container-color: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
+          tonal-container-height: 44px,
+          tonal-horizontal-padding: 12px,
+          tonal-label-text-color: var(--mat-sys-primary),
         )
       );
-
-      .mat-mdc-tab-header-pagination-after {
-        padding-inline-end: calc(4px + var(--jet-safe-area-end));
-      }
-
-      .mat-mdc-tab-header-pagination-before {
-        padding-inline-start: calc(4px + var(--jet-safe-area-start));
-      }
-
-      .mat-mdc-tab-link-container {
-        padding-bottom: env(safe-area-inset-bottom);
-      }
     }
   }
 
