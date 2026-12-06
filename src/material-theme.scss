@@ -214,7 +214,7 @@ body {
         transparent
       );
       border-radius: var(--mat-sys-corner-full);
-      bottom: calc(12px + env(safe-area-inset-bottom));
+      bottom: calc(8px + env(safe-area-inset-bottom));
       display: grid;
       grid-auto-columns: minmax(64px, 96px);
       grid-auto-flow: column;
@@ -227,10 +227,10 @@ body {
 
       @include mat.button-overrides(
         (
-          text-container-height: 56px,
+          text-container-height: 60px,
           text-label-text-color: var(--mat-sys-on-surface),
           tonal-container-color: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
-          tonal-container-height: 56px,
+          tonal-container-height: 60px,
           tonal-label-text-color: var(--mat-sys-primary),
         )
       );
