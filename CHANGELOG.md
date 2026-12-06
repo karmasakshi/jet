@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.4.0](https://github.com/karmasakshi/jet/compare/v6.3.0...v6.4.0) (2026-12-06)
+
+
+### Features
+
+* **general:** replace bottom navigation with navigation bar ([6351ef4](https://github.com/karmasakshi/jet/commit/6351ef40cba5ed20a5fe6dfd6184048006cb6c6d))
+
 ## [6.3.0](https://github.com/karmasakshi/jet/compare/v6.2.1...v6.3.0) (2026-12-03)
 
 
