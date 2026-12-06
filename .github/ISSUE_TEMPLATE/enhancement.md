@@ -1,7 +1,7 @@
 ---
 name: Enhancement
 about: Something is missing
-title: 'feat: '
+title: 'feat(general): '
 labels: enhancement
 assignees: ''
 ---

@@ -1,7 +1,7 @@
 ---
 name: Documentation
 about: Something is confusing
-title: 'docs: '
+title: 'docs(general): '
 labels: documentation
 assignees: ''
 ---

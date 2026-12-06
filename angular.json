@@ -38,6 +38,7 @@
                 { "type": "initial", "maximumWarning": "500kB", "maximumError": "1MB" },
                 { "type": "anyComponentStyle", "maximumWarning": "4kB", "maximumError": "8kB" }
               ],
+              "optimization": { "styles": { "inlineCritical": false } },
               "outputHashing": "all",
               "serviceWorker": "ngsw-config.json",
               "subresourceIntegrity": true

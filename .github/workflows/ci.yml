@@ -1,0 +1,40 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v7 # https://github.com/marketplace/actions/checkout
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7 # https://github.com/marketplace/actions/setup-node-js-environment
+        with:
+          cache: npm
+          node-version: 26
+
+      - name: create-env
+        run: cp .env.template .env
+
+      - name: install-dependencies
+        run: npm ci
+
+      - name: lint
+        run: npm run lint
+
+      - name: build
+        run: npm run build
+
+      - name: test
+        run: npm run test
