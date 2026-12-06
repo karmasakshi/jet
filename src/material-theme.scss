@@ -227,6 +227,11 @@ body {
           tonal-container-height: 60px,
         )
       );
+
+      .mat-mdc-button-base,
+      .mdc-button__label {
+        min-width: 0;
+      }
     }
   }
 
@@ -258,7 +263,7 @@ img {
   }
 
   .mat-mdc-card-header-text {
-    overflow: hidden;
+    min-width: 0;
   }
 }
 

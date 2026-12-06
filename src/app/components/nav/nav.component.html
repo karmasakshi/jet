@@ -9,7 +9,7 @@
     >
       <span class="flex flex-col items-center [font:var(--mat-sys-body-small)]">
         <mat-icon [svgIcon]="navItem.svgIcon.name" />
-        {{ navItem.nameKey | transloco }}
+        <span class="max-w-full truncate">{{ navItem.nameKey | transloco }}</span>
       </span>
     </a>
   }
