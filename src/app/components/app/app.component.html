@@ -46,6 +46,7 @@
               [aria-current]="navItem.path === _navItemPath ? 'page' : null"
               [matButton]="navItem.path === _navItemPath ? 'tonal' : 'text'"
               [routerLink]="[navItem.path]"
+              [title]="navItem.nameKey | transloco"
             >
               <span class="flex">
                 <mat-icon [svgIcon]="navItem.svgIcon.name" />
