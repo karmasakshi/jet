@@ -11,7 +11,11 @@ import { PageComponent } from '../page/page.component';
 export class HomePageComponent {
   readonly #loggerService = inject(LoggerService);
 
+  protected readonly items: number[];
+
   public constructor() {
+    this.items = Array.from({ length: 30 }, (_value, index) => index + 1);
+
     this.#loggerService.logComponentInitialization('HomePageComponent');
   }
 }
