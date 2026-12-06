@@ -3,8 +3,8 @@
 @let _usernameControl = profileFormGroup.controls.username;
 
 <jet-page *transloco="let t; prefix: 'profile-page'">
-  <div class="jet-stack">
-    <mat-card class="jet-centered-card">
+  <div class="stack">
+    <mat-card class="centered-card">
       <img
         height="180"
         mat-card-image
@@ -149,9 +149,9 @@
         </button>
       </mat-card-actions>
     </mat-card>
-    <mat-card class="jet-centered-card">
+    <mat-card class="centered-card">
       <mat-card-content>
-        <div class="jet-stack items-center">
+        <div class="stack items-center">
           @if (hasEmail()) {
             <a
               matButton
@@ -167,9 +167,9 @@
         </div>
       </mat-card-content>
     </mat-card>
-    <mat-card class="jet-centered-card">
+    <mat-card class="centered-card">
       <mat-card-content>
-        <div class="jet-stack items-center">
+        <div class="stack items-center">
           <small>{{
             t('profile-last-updated-on-x', { x: (_profile?.updated_at | date: 'medium') })
           }}</small>

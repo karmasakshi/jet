@@ -6,11 +6,11 @@
 @let _returnUrl = returnUrl();
 
 <jet-page *transloco="let t; prefix: 'sign-in-page'">
-  <div class="jet-stack items-center">
+  <div class="stack items-center">
     @if (_returnUrl !== '/') {
       <span>{{ t('sign-in-to-continue-to-x', { x: _returnUrl }) }}</span>
     }
-    <mat-card class="jet-centered-card">
+    <mat-card class="centered-card">
       <img
         height="180"
         mat-card-image
@@ -31,7 +31,7 @@
       </mat-card-actions>
     </mat-card>
     <span>{{ t('or') }}</span>
-    <mat-card class="jet-centered-card overflow-hidden">
+    <mat-card class="centered-card overflow-hidden">
       <mat-tab-group>
         <mat-tab [label]="t('phone-otp')">
           <mat-card-content>
@@ -276,9 +276,9 @@
         </mat-tab>
       </mat-tab-group>
     </mat-card>
-    <mat-card class="jet-centered-card">
+    <mat-card class="centered-card">
       <mat-card-content>
-        <div class="jet-stack items-center">
+        <div class="stack items-center">
           <a
             matButton
             [disabled]="signInFormGroup.disabled"

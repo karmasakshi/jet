@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import 'tailwind-scrollbar-hide/v4';
 
-.jet-carousel {
+.carousel {
   @apply flex gap-4 overflow-x-auto px-4 py-0.5 scrollbar-hide;
 
   > * {
@@ -9,14 +9,14 @@
   }
 }
 
-.jet-centered-card {
+.centered-card {
   @apply max-w-120 mx-auto w-full;
 }
 
-.jet-stack {
+.stack {
   @apply flex flex-col gap-4;
 }
 
-.jet-title {
+.title {
   font: var(--mat-sys-title-large);
 }
