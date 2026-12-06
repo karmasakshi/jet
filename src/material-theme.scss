@@ -207,12 +207,7 @@ body {
     }
 
     .jet-nav {
-      backdrop-filter: blur(16px);
-      background-color: color-mix(
-        in srgb,
-        var(--mat-sys-surface-container-highest) 50%,
-        transparent
-      );
+      background-color: var(--mat-sys-surface-container);
       border-radius: var(--mat-sys-corner-full);
       bottom: calc(8px + env(safe-area-inset-bottom));
       display: grid;
@@ -229,9 +224,7 @@ body {
         (
           text-container-height: 60px,
           text-label-text-color: var(--mat-sys-on-surface),
-          tonal-container-color: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
           tonal-container-height: 60px,
-          tonal-label-text-color: var(--mat-sys-primary),
         )
       );
     }
