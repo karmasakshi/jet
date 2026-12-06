@@ -1,3 +1,4 @@
+import { Dir } from '@angular/cdk/bidi';
 import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
 import {
   Component,
@@ -34,6 +35,7 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 
 @Component({
   imports: [
+    Dir,
     FooterComponent,
     MatIcon,
     MatSidenav,
