@@ -207,7 +207,6 @@ body {
     }
 
     .jet-nav {
-      -webkit-backdrop-filter: blur(16px);
       backdrop-filter: blur(16px);
       background-color: color-mix(
         in srgb,
@@ -216,7 +215,6 @@ body {
       );
       border-radius: var(--mat-sys-corner-full);
       bottom: calc(16px + env(safe-area-inset-bottom));
-      display: flex;
       left: env(safe-area-inset-left);
       margin-inline: auto;
       position: fixed;
