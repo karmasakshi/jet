@@ -71,8 +71,8 @@ export class AppComponent implements OnInit {
 
     // To keep MatSidenav closed by default on large viewports, set
     // this.isMatSidenavOpen = signal(false);
-    // and
-    // @defer (on idle) { <jet-sidenav ... /> }
+    // and optionally load it before it is first opened with
+    // @defer (on idle; when isMatSidenavOpen()) { <jet-sidenav ... /> }
     this.isMatSidenavOpen = linkedSignal(() => this.isLargeViewport());
 
     this.matSidenavMode = computed(() => (this.isLargeViewport() ? 'side' : 'over'));

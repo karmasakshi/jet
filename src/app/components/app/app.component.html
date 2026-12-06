@@ -15,7 +15,7 @@
       [mode]="_matSidenavMode"
       [(opened)]="isMatSidenavOpen"
     >
-      @defer (on immediate; hydrate on idle) {
+      @defer (when isMatSidenavOpen()) {
         <jet-sidenav (clickNavItem)="_matSidenavMode === 'over' && matSidenav.close()" />
       }
     </mat-sidenav>
@@ -35,9 +35,7 @@
         <jet-footer />
       </footer>
       @if (!_isLargeViewport) {
-        @defer (on immediate; hydrate on idle) {
-          <jet-nav />
-        }
+        <jet-nav />
       }
     </mat-sidenav-content>
   </mat-sidenav-container>

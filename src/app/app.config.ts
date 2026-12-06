@@ -7,7 +7,7 @@ import {
   provideBrowserGlobalErrorListeners,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
+import { provideClientHydration } from '@angular/platform-browser';
 import {
   provideRouter,
   TitleStrategy,
@@ -38,7 +38,7 @@ export const appConfig: ApplicationConfig = {
       inject(ServiceWorkerService);
     }),
     { provide: TitleStrategy, useExisting: DocumentMetaService },
-    provideClientHydration(withIncrementalHydration()),
+    provideClientHydration(),
     provideRouter(
       routes,
       withComponentInputBinding(),
