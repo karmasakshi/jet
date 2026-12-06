@@ -23,6 +23,7 @@
         "build": {
           "builder": "@ngx-env/builder:application",
           "options": {
+            "allowedCommonJsDependencies": ["ga-gtag"],
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "assets": [{ "glob": "**/*", "input": "public" }],

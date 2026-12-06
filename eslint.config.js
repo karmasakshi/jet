@@ -147,6 +147,7 @@ module.exports = defineConfig([
       'perfectionist/sort-named-exports': 'off', // Allow named exports in any order; prettier-plugin-organize-imports sorts them
       'perfectionist/sort-named-imports': 'off', // Allow named imports in any order; prettier-plugin-organize-imports sorts them
       'prefer-object-has-own': 'error', // Require `Object.hasOwn` over `hasOwnProperty`
+      'prefer-object-spread': 'error', // Require object spread over `Object.assign` with an object literal
       'prefer-template': 'error', // Require template literals over string concatenation
     },
   },
