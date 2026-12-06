@@ -198,7 +198,7 @@ body {
       padding-top: 16px;
 
       &.jet-add-nav-padding {
-        padding-bottom: calc(16px + env(safe-area-inset-bottom) + 78px);
+        padding-bottom: calc(16px + env(safe-area-inset-bottom) + 74px);
       }
 
       &.jet-add-safe-area-padding {
@@ -214,7 +214,7 @@ body {
         transparent
       );
       border-radius: var(--mat-sys-corner-full);
-      bottom: calc(16px + env(safe-area-inset-bottom));
+      bottom: calc(12px + env(safe-area-inset-bottom));
       display: grid;
       grid-auto-columns: minmax(64px, 96px);
       grid-auto-flow: column;
@@ -230,9 +230,11 @@ body {
         (
           text-container-height: 58px,
           text-label-text-color: var(--mat-sys-on-surface),
+          text-label-text-size: var(--mat-sys-label-small-size),
           tonal-container-color: color-mix(in srgb, var(--mat-sys-on-surface) 10%, transparent),
           tonal-container-height: 58px,
           tonal-label-text-color: var(--mat-sys-primary),
+          tonal-label-text-size: var(--mat-sys-label-small-size),
         )
       );
     }
