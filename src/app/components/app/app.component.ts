@@ -10,26 +10,21 @@ import {
   Signal,
   WritableSignal,
 } from '@angular/core';
-import { MatButton } from '@angular/material/button';
-import { MatIcon } from '@angular/material/icon';
 import {
   MatDrawerMode,
   MatSidenav,
   MatSidenavContainer,
   MatSidenavContent,
 } from '@angular/material/sidenav';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
 import { APP_VERSION } from '@jet/constants/app-version.constant';
-import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
-import { NavItem } from '@jet/interfaces/nav-item.interface';
 import { AnalyticsService } from '@jet/services/analytics/analytics.service';
 import { LoggerService } from '@jet/services/logger/logger.service';
-import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { SettingsService } from '@jet/services/settings/settings.service';
-import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { Direction } from '@jet/types/direction.type';
 import { TranslocoModule } from '@jsverse/transloco';
 import { FooterComponent } from '../footer/footer.component';
+import { NavComponent } from '../nav/nav.component';
 import { SidenavComponent } from '../sidenav/sidenav.component';
 import { ToolbarComponent } from '../toolbar/toolbar.component';
 
@@ -37,12 +32,10 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
   imports: [
     Dir,
     FooterComponent,
-    MatButton,
-    MatIcon,
     MatSidenav,
     MatSidenavContainer,
     MatSidenavContent,
-    RouterLink,
+    NavComponent,
     RouterOutlet,
     SidenavComponent,
     ToolbarComponent,
@@ -56,21 +49,15 @@ export class AppComponent implements OnInit {
   readonly #breakpointObserver = inject(BreakpointObserver);
   readonly #analyticsService = inject(AnalyticsService);
   readonly #loggerService = inject(LoggerService);
-  readonly #navItemService = inject(NavItemService);
   readonly #settingsService = inject(SettingsService);
-  readonly #svgIconService = inject(SvgIconService);
 
   protected readonly direction: Signal<Direction>;
   protected readonly isLargeViewport: Signal<boolean>;
   protected readonly isMatSidenavOpen: WritableSignal<boolean>;
   protected readonly matSidenavMode: Signal<MatDrawerMode>;
-  protected readonly navItemPath: Signal<NavItem['path'] | undefined>;
-  protected readonly navItems: NavItem[];
   protected readonly shouldAddSafeAreaPadding: Signal<boolean>;
 
   public constructor() {
-    this.#svgIconService.addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
-
     this.direction = this.#settingsService.direction;
 
     // To continuously listen to viewport changes, set
@@ -89,10 +76,6 @@ export class AppComponent implements OnInit {
     this.isMatSidenavOpen = linkedSignal(() => this.isLargeViewport());
 
     this.matSidenavMode = computed(() => (this.isLargeViewport() ? 'side' : 'over'));
-
-    this.navItemPath = this.#navItemService.navItemPath;
-
-    this.navItems = NAV_ITEMS;
 
     this.shouldAddSafeAreaPadding = computed(() =>
       this.matSidenavMode() === 'over' ? true : !this.isMatSidenavOpen(),

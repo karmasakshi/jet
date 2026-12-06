@@ -1,4 +1,4 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, inject, output, Signal } from '@angular/core';
 import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatListItem, MatListItemIcon, MatListItemTitle, MatNavList } from '@angular/material/list';
@@ -8,6 +8,7 @@ import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { NavItem } from '@jet/interfaces/nav-item.interface';
 import { LoggerService } from '@jet/services/logger/logger.service';
+import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { TranslocoModule } from '@jsverse/transloco';
 
@@ -30,15 +31,17 @@ import { TranslocoModule } from '@jsverse/transloco';
 })
 export class SidenavComponent {
   readonly #loggerService = inject(LoggerService);
+  readonly #navItemService = inject(NavItemService);
   readonly #svgIconService = inject(SvgIconService);
 
   protected readonly clickNavItem = output<void>();
+  protected readonly navItemPath: Signal<NavItem['path'] | undefined>;
   protected readonly navItems: NavItem[];
-
-  public readonly navItemPath = input.required<string | undefined>();
 
   public constructor() {
     this.#svgIconService.addSvgIcons(NAV_ITEMS.map(({ svgIcon }) => svgIcon));
+
+    this.navItemPath = this.#navItemService.navItemPath;
 
     this.navItems = NAV_ITEMS;
 

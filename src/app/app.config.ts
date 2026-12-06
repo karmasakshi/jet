@@ -22,6 +22,7 @@ import { progressBarInterceptor } from '@jet/interceptors/progress-bar/progress-
 import { timeoutInterceptor } from '@jet/interceptors/timeout/timeout.interceptor';
 import { DocumentMetaService } from '@jet/services/document-meta/document-meta.service';
 import { DocumentSettingsService } from '@jet/services/document-settings/document-settings.service';
+import { NavItemService } from '@jet/services/nav-item/nav-item.service';
 import { ServiceWorkerService } from '@jet/services/service-worker/service-worker.service';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
@@ -33,6 +34,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideEnvironmentInitializer(() => {
       inject(DocumentSettingsService);
+      inject(NavItemService);
       inject(ServiceWorkerService);
     }),
     { provide: TitleStrategy, useExisting: DocumentMetaService },

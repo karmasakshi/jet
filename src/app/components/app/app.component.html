@@ -1,7 +1,6 @@
 @let _direction = direction();
 @let _isLargeViewport = isLargeViewport();
 @let _matSidenavMode = matSidenavMode();
-@let _navItemPath = navItemPath();
 @let _shouldAddSafeAreaPadding = shouldAddSafeAreaPadding();
 
 <ng-container *transloco="let t; prefix: 'app'">
@@ -17,10 +16,7 @@
       [(opened)]="isMatSidenavOpen"
     >
       @defer (on immediate; hydrate on idle) {
-        <jet-sidenav
-          [navItemPath]="_navItemPath"
-          (clickNavItem)="_matSidenavMode === 'over' && matSidenav.close()"
-        />
+        <jet-sidenav (clickNavItem)="_matSidenavMode === 'over' && matSidenav.close()" />
       }
     </mat-sidenav>
     <mat-sidenav-content class="jet-sidenav-content">
@@ -39,20 +35,9 @@
         <jet-footer />
       </footer>
       @if (!_isLargeViewport) {
-        <nav class="jet-nav">
-          @for (navItem of navItems; track navItem.path) {
-            <a
-              [aria-current]="navItem.path === _navItemPath ? 'page' : null"
-              [matButton]="navItem.path === _navItemPath ? 'tonal' : 'text'"
-              [routerLink]="[navItem.path]"
-            >
-              <span class="flex flex-col items-center [font:var(--mat-sys-body-small)]">
-                <mat-icon [svgIcon]="navItem.svgIcon.name" />
-                {{ navItem.nameKey | transloco }}
-              </span>
-            </a>
-          }
-        </nav>
+        @defer (on immediate; hydrate on idle) {
+          <jet-nav />
+        }
       }
     </mat-sidenav-content>
   </mat-sidenav-container>

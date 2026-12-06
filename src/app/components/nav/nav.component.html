@@ -1,0 +1,16 @@
+@let _navItemPath = navItemPath();
+
+<nav class="jet-nav">
+  @for (navItem of navItems; track navItem.path) {
+    <a
+      [aria-current]="navItem.path === _navItemPath ? 'page' : null"
+      [matButton]="navItem.path === _navItemPath ? 'tonal' : 'text'"
+      [routerLink]="[navItem.path]"
+    >
+      <span class="flex flex-col items-center [font:var(--mat-sys-body-small)]">
+        <mat-icon [svgIcon]="navItem.svgIcon.name" />
+        {{ navItem.nameKey | transloco }}
+      </span>
+    </a>
+  }
+</nav>
