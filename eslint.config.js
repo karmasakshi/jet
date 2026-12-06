@@ -73,6 +73,7 @@ module.exports = defineConfig([
         'error',
         { format: ['camelCase'], selector: 'default' },
         { format: ['PascalCase'], selector: 'enumMember' },
+        { format: null, selector: 'import' },
         { format: null, selector: 'objectLiteralProperty' },
         {
           format: ['camelCase'],
