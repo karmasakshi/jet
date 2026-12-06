@@ -20,7 +20,6 @@ import {
 import { MatError, MatFormField, MatHint, MatLabel, MatSuffix } from '@angular/material/form-field';
 import { MatIcon } from '@angular/material/icon';
 import { MatInput } from '@angular/material/input';
-import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { HasUnsavedChanges } from '@jet/interfaces/has-unsaved-changes.interface';
@@ -58,7 +57,6 @@ import { PageComponent } from '../page/page.component';
     MatInput,
     MatLabel,
     MatSuffix,
-    MatTooltip,
     NgOptimizedImage,
     PageComponent,
     ReactiveFormsModule,

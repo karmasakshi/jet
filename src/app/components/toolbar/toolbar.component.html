@@ -18,11 +18,10 @@
     @if (_isLargeViewport) {
       <button
         matIconButton
-        matTooltipPosition="after"
         type="button"
         [aria-label]="t('toggle-menu')"
         [jetAnalyticsEvent]="{ name: 'toggle_sidenav' }"
-        [matTooltip]="t('toggle-menu')"
+        [title]="t('toggle-menu')"
         (click)="toggleMatSidenav.emit()"
       >
         <mat-icon svgIcon="short-text-fill" />
@@ -30,10 +29,9 @@
     } @else {
       <a
         matIconButton
-        matTooltipPosition="after"
         [aria-label]="t('open-home')"
         [jetAnalyticsEvent]="{ name: 'open_home' }"
-        [matTooltip]="t('home')"
+        [title]="t('home')"
         [routerLink]="['/']"
       >
         <mat-icon svgIcon="logo" />

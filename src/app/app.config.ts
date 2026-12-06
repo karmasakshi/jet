@@ -7,7 +7,6 @@ import {
   provideBrowserGlobalErrorListeners,
   provideEnvironmentInitializer,
 } from '@angular/core';
-import { MAT_TOOLTIP_DEFAULT_OPTIONS } from '@angular/material/tooltip';
 import { provideClientHydration, withIncrementalHydration } from '@angular/platform-browser';
 import {
   provideRouter,
@@ -36,10 +35,6 @@ export const appConfig: ApplicationConfig = {
       inject(DocumentSettingsService);
       inject(ServiceWorkerService);
     }),
-    {
-      provide: MAT_TOOLTIP_DEFAULT_OPTIONS,
-      useValue: { disableTooltipInteractivity: true, position: 'above', showDelay: 900 },
-    },
     { provide: TitleStrategy, useExisting: DocumentMetaService },
     provideClientHydration(withIncrementalHydration()),
     provideRouter(

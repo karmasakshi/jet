@@ -53,7 +53,7 @@
               type="button"
               [aria-label]="t('delete-picture')"
               [disabled]="profileFormGroup.disabled || !_profile?.avatar_url"
-              [matTooltip]="t('delete-picture')"
+              [title]="t('delete-picture')"
               (click)="deleteAvatar()"
             >
               <mat-icon svgIcon="delete-fill" />

@@ -3,7 +3,6 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatListItem, MatListItemIcon, MatListItemTitle, MatNavList } from '@angular/material/list';
 import { MatToolbar } from '@angular/material/toolbar';
-import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { NAV_ITEMS } from '@jet/constants/nav-items.constant';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
@@ -22,7 +21,6 @@ import { TranslocoModule } from '@jsverse/transloco';
     MatListItemTitle,
     MatNavList,
     MatToolbar,
-    MatTooltip,
     RouterLink,
     TranslocoModule,
   ],

@@ -16,6 +16,7 @@ Keep the codebase organized and readable by humans.
 - Use Angular CLI generator to generate components.
 - Log component initialization.
 - Use the component selector (without the `jet-` prefix) as its Transloco `prefix`.
+- Use the `title` attribute instead of `MatTooltip`; it pulls the CDK overlay into the bundle.
 
 ## Dependencies
 

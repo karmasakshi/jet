@@ -3,7 +3,6 @@ import { MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatProgressBar } from '@angular/material/progress-bar';
 import { MatToolbar } from '@angular/material/toolbar';
-import { MatTooltip } from '@angular/material/tooltip';
 import { RouterLink } from '@angular/router';
 import { AnalyticsEventDirective } from '@jet/directives/analytics-event/analytics-event.directive';
 import { ProgressBarConfiguration } from '@jet/interfaces/progress-bar-configuration.interface';
@@ -21,7 +20,6 @@ import { TranslocoModule } from '@jsverse/transloco';
     MatIconButton,
     MatProgressBar,
     MatToolbar,
-    MatTooltip,
     RouterLink,
     TranslocoModule,
   ],
