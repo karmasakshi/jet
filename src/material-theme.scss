@@ -206,7 +206,7 @@ body {
         border-radius: inherit;
         content: '';
         inset: 0;
-        mask-image: linear-gradient(black, transparent);
+        mask-image: linear-gradient(black 50%, transparent);
         position: absolute;
         z-index: -1;
       }
