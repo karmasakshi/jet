@@ -191,7 +191,13 @@ body {
     }
 
     footer {
-      background-color: var(--mat-sys-surface-container-low);
+      background: linear-gradient(
+        180deg,
+        var(--mat-sys-surface-container-low) 0%,
+        var(--mat-sys-surface) 100%
+      );
+      border-top-left-radius: var(--mat-sys-corner-large);
+      border-top-right-radius: var(--mat-sys-corner-large);
       padding-bottom: calc(16px + env(safe-area-inset-bottom));
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
