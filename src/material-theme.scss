@@ -221,7 +221,8 @@ body {
     }
 
     .jet-nav {
-      background-color: var(--mat-sys-surface-container);
+      backdrop-filter: blur(16px) saturate(180%);
+      background-color: color-mix(in srgb, var(--mat-sys-surface-container) 72%, transparent);
       border-radius: var(--mat-sys-corner-full);
       bottom: calc(8px + env(safe-area-inset-bottom));
       display: grid;
