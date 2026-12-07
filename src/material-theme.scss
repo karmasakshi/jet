@@ -191,17 +191,25 @@ body {
     }
 
     footer {
-      background: linear-gradient(
-        180deg,
-        var(--mat-sys-surface-container-low) 0%,
-        var(--mat-sys-surface) 100%
-      );
+      background-color: var(--mat-sys-surface);
       border-top-left-radius: var(--mat-sys-corner-large);
       border-top-right-radius: var(--mat-sys-corner-large);
+      isolation: isolate;
       padding-bottom: calc(16px + env(safe-area-inset-bottom));
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
       padding-top: 16px;
+      position: relative;
+
+      &::before {
+        background-color: var(--mat-sys-surface-container-low);
+        border-radius: inherit;
+        content: '';
+        inset: 0;
+        mask-image: linear-gradient(black, transparent);
+        position: absolute;
+        z-index: -1;
+      }
 
       &.jet-add-nav-padding {
         padding-bottom: calc(16px + env(safe-area-inset-bottom) + 72px);
