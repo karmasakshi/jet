@@ -1,6 +1,6 @@
 @let _navItemPath = navItemPath();
 
-<nav class="jet-nav">
+<nav class="jet-nav scrollbar-hide">
   @for (navItem of navItems; track navItem.path) {
     <a
       [aria-current]="navItem.path === _navItemPath ? 'page' : null"
