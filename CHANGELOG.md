@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.0](https://github.com/karmasakshi/jet/compare/v6.4.0...v6.5.0) (2026-12-09)
+
+
+### Features
+
+* **general:** show progress spinner during routing ([1dd19ac](https://github.com/karmasakshi/jet/commit/1dd19acd516589579b34265eaa94b7a0faa07b96))
+
 ## [6.4.0](https://github.com/karmasakshi/jet/compare/v6.3.0...v6.4.0) (2026-12-06)
 
 
