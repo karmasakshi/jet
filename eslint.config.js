@@ -1,9 +1,9 @@
 // @ts-check
 const eslint = require('@eslint/js');
-const angular = require('angular-eslint');
-const perfectionist = require('eslint-plugin-perfectionist');
 const { defineConfig, globalIgnores } = require('eslint/config');
 const tseslint = require('typescript-eslint');
+const angular = require('angular-eslint');
+const perfectionist = require('eslint-plugin-perfectionist');
 
 module.exports = defineConfig([
   globalIgnores([
@@ -13,16 +13,6 @@ module.exports = defineConfig([
     './supabase',
     './transloco.config.ts',
   ]),
-  {
-    files: ['**/*.html'],
-    extends: [angular.configs.templateAll],
-    rules: {
-      '@angular-eslint/template/cyclomatic-complexity': 'off', // Allow templates of any complexity; control flow blocks exceed the limit quickly
-      '@angular-eslint/template/i18n': 'off', // Allow text without i18n attributes; Transloco handles translations
-      '@angular-eslint/template/no-call-expression': 'off', // Allow function calls in templates; signals are read by calling them
-      '@angular-eslint/template/no-inline-styles': 'off', // Allow inline styles in templates; style bindings set runtime sizes
-    },
-  },
   {
     files: ['**/*.ts'],
     extends: [
@@ -149,6 +139,16 @@ module.exports = defineConfig([
       'prefer-object-has-own': 'error', // Require `Object.hasOwn` over `hasOwnProperty`
       'prefer-object-spread': 'error', // Require object spread over `Object.assign` with an object literal
       'prefer-template': 'error', // Require template literals over string concatenation
+    },
+  },
+  {
+    files: ['**/*.html'],
+    extends: [angular.configs.templateAll],
+    rules: {
+      '@angular-eslint/template/cyclomatic-complexity': 'off', // Allow templates of any complexity; control flow blocks exceed the limit quickly
+      '@angular-eslint/template/i18n': 'off', // Allow text without i18n attributes; Transloco handles translations
+      '@angular-eslint/template/no-call-expression': 'off', // Allow function calls in templates; signals are read by calling them
+      '@angular-eslint/template/no-inline-styles': 'off', // Allow inline styles in templates; style bindings set runtime sizes
     },
   },
 ]);

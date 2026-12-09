@@ -13,7 +13,6 @@
     "i18n:extract": "transloco-keys-manager extract",
     "i18n:find": "transloco-keys-manager find",
     "lint": "ng lint",
-    "lint-and-fix": "ng lint --fix",
     "lint-and-fix-staged": "lint-staged",
     "prepare": "husky && npm run svg-generator",
     "reinstall-dependencies": "npm run x:uninstall-devDependencies && npm run x:uninstall-dependencies && rm -rf ./.angular ./dist ./node_modules ./package-lock.json && npm run x:install-dependencies && npm run x:install-devDependencies",
