@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.5.1](https://github.com/karmasakshi/jet/compare/v6.5.0...v6.5.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **main:** crossorigin opens a separate connection that's unused ([8d88be7](https://github.com/karmasakshi/jet/commit/8d88be7ff171ca7f74370c917df851ebdb0d3ebb))
+
 ## [6.5.0](https://github.com/karmasakshi/jet/compare/v6.4.0...v6.5.0) (2026-12-09)
 
 
