@@ -1,4 +1,5 @@
 @let _navItemPath = navItemPath();
+@let _pendingNavItemPath = pendingNavItemPath();
 
 <ng-container *transloco="let t; prefix: 'sidenav'">
   <mat-toolbar class="jet-sidenav-toolbar">
@@ -21,13 +22,22 @@
           mat-list-item
           matListItemTitle
           [activated]="_navItemPath === navItem.path"
+          [attr.aria-busy]="navItem.path === _pendingNavItemPath || null"
           [routerLink]="[navItem.path]"
           (click)="clickNavItem.emit()"
         >
-          <mat-icon
-            matListItemIcon
-            [svgIcon]="navItem.svgIcon.name"
-          />
+          @if (navItem.path === _pendingNavItemPath) {
+            <mat-progress-spinner
+              diameter="24"
+              matListItemIcon
+              mode="indeterminate"
+            />
+          } @else {
+            <mat-icon
+              matListItemIcon
+              [svgIcon]="navItem.svgIcon.name"
+            />
+          }
           <span>{{ navItem.nameKey | transloco }}</span>
         </a>
       }

@@ -1,16 +1,28 @@
 @let _navItemPath = navItemPath();
+@let _pendingNavItemPath = pendingNavItemPath();
 
 <nav class="jet-nav scrollbar-hide">
   @for (navItem of navItems; track navItem.path) {
     <a
       [aria-current]="navItem.path === _navItemPath ? 'page' : null"
+      [attr.aria-busy]="navItem.path === _pendingNavItemPath || null"
       [matButton]="navItem.path === _navItemPath ? 'tonal' : 'text'"
       [routerLink]="[navItem.path]"
+      [showProgress]="navItem.path === _pendingNavItemPath"
     >
       <span class="flex flex-col items-center [font:var(--mat-sys-body-small)]">
         <mat-icon [svgIcon]="navItem.svgIcon.name" />
-        <span class="max-w-full truncate">{{ navItem.nameKey | transloco }}</span>
+        <span
+          class="max-w-full truncate"
+          [class.invisible]="navItem.path === _pendingNavItemPath"
+          >{{ navItem.nameKey | transloco }}</span
+        >
       </span>
+      <mat-progress-spinner
+        diameter="24"
+        mode="indeterminate"
+        progressIndicator
+      />
     </a>
   }
 </nav>

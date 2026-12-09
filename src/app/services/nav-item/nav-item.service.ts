@@ -5,6 +5,7 @@ import {
   NavigationEnd,
   NavigationError,
   NavigationStart,
+  PRIMARY_OUTLET,
   Router,
 } from '@angular/router';
 import { filter } from 'rxjs';
@@ -21,6 +22,7 @@ export class NavItemService {
   readonly #alertService = inject(AlertService);
 
   public readonly navItemPath = signal<string | undefined>(undefined);
+  public readonly pendingNavItemPath = signal<string | undefined>(undefined);
 
   public constructor() {
     this.#router.events
@@ -36,12 +38,13 @@ export class NavItemService {
       )
       .subscribe((event) => {
         if (event instanceof NavigationStart) {
+          this.pendingNavItemPath.set(this.#getPath(event.url));
           this.#progressBarService.showQueryProgressBar();
           return;
         }
 
         if (event instanceof NavigationEnd) {
-          this.navItemPath.set(event.url.split('?')[0]);
+          this.navItemPath.set(this.#getPath(event.url));
         }
 
         if (event instanceof NavigationError) {
@@ -49,9 +52,16 @@ export class NavItemService {
           this.#alertService.showExceptionAlert(event.error);
         }
 
+        this.pendingNavItemPath.set(undefined);
         this.#progressBarService.hideProgressBar();
       });
 
     this.#loggerService.logServiceInitialization('NavItemService');
+  }
+
+  #getPath(url: string): string {
+    const segments = this.#router.parseUrl(url).root.children[PRIMARY_OUTLET]?.segments ?? [];
+
+    return `/${segments.map(({ path }) => path).join('/')}`;
   }
 }
