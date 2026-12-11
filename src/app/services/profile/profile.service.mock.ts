@@ -1,4 +1,5 @@
-import { ProfileUpdate } from '@jet/types/supabase/profile.type';
+import { ProfileRow, ProfileUpdate } from '@jet/types/supabase/profile.type';
+import { PostgrestResponseSuccess } from '@supabase/postgrest-js';
 import { FileObject, StorageError } from '@supabase/storage-js';
 
 export class ProfileServiceMock {
@@ -12,12 +13,14 @@ export class ProfileServiceMock {
     return '';
   }
 
-  public async selectProfile(): Promise<void> {
-    return Promise.resolve();
+  public selectProfile(): PromiseLike<PostgrestResponseSuccess<ProfileRow>> {
+    return Promise.resolve({} as PostgrestResponseSuccess<ProfileRow>);
   }
 
-  public async updateAndSelectProfile(_profile: ProfileUpdate): Promise<void> {
-    return Promise.resolve();
+  public updateAndSelectProfile(
+    _profile: ProfileUpdate,
+  ): PromiseLike<PostgrestResponseSuccess<ProfileRow>> {
+    return Promise.resolve({} as PostgrestResponseSuccess<ProfileRow>);
   }
 
   public async uploadAvatar(

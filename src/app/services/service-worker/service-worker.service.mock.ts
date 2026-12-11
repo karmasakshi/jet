@@ -16,10 +16,6 @@ export class ServiceWorkerServiceMock {
   }
 
   public async checkForUpdate(): Promise<boolean> {
-    return Promise.resolve(true);
-  }
-
-  public subscribeToVersionUpdates(): void {
-    // Do nothing
+    return true;
   }
 }

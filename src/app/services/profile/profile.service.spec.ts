@@ -15,7 +15,6 @@ describe('ProfileService', () => {
         { provide: SUPABASE_CLIENT, useValue: undefined },
         { provide: LoggerService, useClass: LoggerServiceMock },
         { provide: UserService, useClass: UserServiceMock },
-        ProfileService,
       ],
     });
     service = TestBed.inject(ProfileService);

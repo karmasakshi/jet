@@ -9,6 +9,7 @@ import { SettingsService } from '../settings/settings.service';
 export class DialogService {
   readonly #loggerService = inject(LoggerService);
   readonly #settingsService = inject(SettingsService);
+
   readonly #matDialog = injectAsync(
     async () => (await import('@angular/material/dialog')).MatDialog,
   );

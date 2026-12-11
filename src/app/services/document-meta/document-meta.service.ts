@@ -32,6 +32,7 @@ export class DocumentMetaService extends TitleStrategy {
   readonly #title = inject(Title);
   readonly #translocoService = inject(TranslocoService);
   readonly #loggerService = inject(LoggerService);
+
   #translationSubscription: Subscription | undefined;
 
   public constructor() {

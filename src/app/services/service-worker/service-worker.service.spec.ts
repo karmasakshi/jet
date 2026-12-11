@@ -1,6 +1,5 @@
 import { TestBed } from '@angular/core/testing';
 import { SwUpdate } from '@angular/service-worker';
-import { TranslocoTestingModule } from '@jsverse/transloco';
 import { EMPTY } from 'rxjs';
 import { AlertService } from '../alert/alert.service';
 import { AlertServiceMock } from '../alert/alert.service.mock';
@@ -17,7 +16,6 @@ describe('ServiceWorkerService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [TranslocoTestingModule.forRoot({ langs: { en: {} } })],
       providers: [
         { provide: SwUpdate, useValue: { versionUpdates: EMPTY } },
         { provide: AlertService, useClass: AlertServiceMock },

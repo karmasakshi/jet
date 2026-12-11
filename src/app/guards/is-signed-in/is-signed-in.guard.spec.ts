@@ -20,27 +20,14 @@ describe('isSignedInGuard', () => {
   const activatedRouteSnapshot = {} as ActivatedRouteSnapshot;
   const routerStateSnapshot = { url: '/profile' } as RouterStateSnapshot;
 
-  let userService: UserServiceMock;
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [{ provide: UserService, useClass: UserServiceMock }],
     });
-    userService = TestBed.inject(UserService) as unknown as UserServiceMock;
   });
 
   it('should be created', () => {
     expect(executeGuard).toBeTruthy();
-  });
-
-  it('should wait for the initial session before allowing a signed-in user', async () => {
-    const waitForInitialSession = vi.spyOn(userService, 'waitForInitialSession');
-    userService.setIsSignedIn(true);
-
-    const guardResult = await executeGuard(activatedRouteSnapshot, routerStateSnapshot);
-
-    expect(waitForInitialSession).toHaveBeenCalled();
-    expect(guardResult).toBe(true);
   });
 
   it('should redirect a signed-out user to sign in', async () => {

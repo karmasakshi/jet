@@ -11,7 +11,7 @@ export class ToolbarTitleServiceMock {
     this.toolbarTitle = this.#toolbarTitle.asReadonly();
   }
 
-  public setToolbarTitle(toolbarTitle: string): void {
-    this.#toolbarTitle.set(toolbarTitle);
+  public setToolbarTitle(_toolbarTitle: string): void {
+    // Do nothing
   }
 }

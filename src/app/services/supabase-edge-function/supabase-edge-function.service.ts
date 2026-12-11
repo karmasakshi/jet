@@ -5,7 +5,7 @@ import { SUPABASE_CLIENT } from '@jet/injection-tokens/supabase-client.injection
 import { FunctionInvokeOptions, FunctionsHttpError } from '@supabase/functions-js';
 import { LoggerService } from '../logger/logger.service';
 
-@Service({ autoProvided: false })
+@Service()
 export class SupabaseEdgeFunctionService {
   readonly #supabaseClient = inject(SUPABASE_CLIENT);
   readonly #loggerService = inject(LoggerService);

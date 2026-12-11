@@ -2,6 +2,6 @@ import { ConfirmationDialogData } from '@jet/interfaces/confirmation-dialog-data
 
 export class DialogServiceMock {
   public async confirm(_confirmationDialogData: ConfirmationDialogData): Promise<boolean> {
-    return Promise.resolve(true);
+    return true;
   }
 }

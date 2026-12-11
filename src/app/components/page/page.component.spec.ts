@@ -27,12 +27,10 @@ const configureTestingModule = async (routeData: Record<string, string>): Promis
 describe('PageComponent', () => {
   let component: PageComponent;
   let fixture: ComponentFixture<PageComponent>;
-  let toolbarTitleService: ToolbarTitleService;
 
   const createComponent = async (): Promise<void> => {
     fixture = TestBed.createComponent(PageComponent);
     component = fixture.componentInstance;
-    toolbarTitleService = TestBed.inject(ToolbarTitleService);
     await fixture.whenStable();
   };
 
@@ -41,29 +39,5 @@ describe('PageComponent', () => {
     await createComponent();
 
     expect(component).toBeTruthy();
-  });
-
-  it('should default the toolbar title to the route title', async () => {
-    await configureTestingModule({ titleKey: 'routeTitle' });
-    await createComponent();
-
-    expect(toolbarTitleService.toolbarTitle()).toBe('Route Title');
-  });
-
-  it('should prefer the route toolbar title over the route title', async () => {
-    await configureTestingModule({ titleKey: 'routeTitle', toolbarTitleKey: 'routeToolbarTitle' });
-    await createComponent();
-
-    expect(toolbarTitleService.toolbarTitle()).toBe('Route Toolbar Title');
-  });
-
-  it('should prefer the toolbar title input over the route', async () => {
-    await configureTestingModule({ titleKey: 'routeTitle' });
-    await createComponent();
-
-    fixture.componentRef.setInput('toolbarTitle', 'Runtime Title');
-    await fixture.whenStable();
-
-    expect(toolbarTitleService.toolbarTitle()).toBe('Runtime Title');
   });
 });

@@ -2,12 +2,14 @@ import { DOCUMENT, inject, Service } from '@angular/core';
 import { LoggerService } from '../logger/logger.service';
 
 @Service()
-export class ShareService {
-  readonly #navigator = inject(DOCUMENT).defaultView?.navigator;
+export class WebShareService {
+  readonly #document = inject(DOCUMENT);
   readonly #loggerService = inject(LoggerService);
 
+  readonly #navigator = this.#document.defaultView?.navigator;
+
   public constructor() {
-    this.#loggerService.logServiceInitialization('ShareService');
+    this.#loggerService.logServiceInitialization('WebShareService');
   }
 
   public get isSupported(): boolean {

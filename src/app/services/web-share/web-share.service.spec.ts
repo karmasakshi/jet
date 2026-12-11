@@ -1,16 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { LoggerService } from '../logger/logger.service';
 import { LoggerServiceMock } from '../logger/logger.service.mock';
-import { ShareService } from './share.service';
+import { WebShareService } from './web-share.service';
 
-describe('ShareService', () => {
-  let service: ShareService;
+describe('WebShareService', () => {
+  let service: WebShareService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [{ provide: LoggerService, useClass: LoggerServiceMock }],
     });
-    service = TestBed.inject(ShareService);
+    service = TestBed.inject(WebShareService);
   });
 
   it('should be created', () => {

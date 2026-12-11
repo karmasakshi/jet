@@ -6,6 +6,6 @@ export class SupabaseEdgeFunctionServiceMock {
     _supabaseEdgeFunction: SupabaseEdgeFunction,
     _functionInvokeOptions?: FunctionInvokeOptions,
   ): Promise<T> {
-    return Promise.resolve({} as T);
+    return {} as T;
   }
 }

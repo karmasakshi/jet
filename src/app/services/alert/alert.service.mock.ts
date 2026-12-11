@@ -1,5 +1,5 @@
 export class AlertServiceMock {
-  public showAlert(_message: string, _action: string = '', _callback?: () => void): void {
+  public showAlert(_message: string, _action?: string, _callback?: () => void): void {
     // Do nothing
   }
 

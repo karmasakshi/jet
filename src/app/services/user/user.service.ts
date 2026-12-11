@@ -3,6 +3,7 @@ import { QueryParam } from '@jet/enums/query-param.enum';
 import { SUPABASE_CLIENT } from '@jet/injection-tokens/supabase-client.injection-token';
 import { CustomUserAppMetadata } from '@jet/interfaces/custom-user-app-metadata.interface';
 import {
+  AuthError,
   AuthOtpResponse,
   AuthResponse,
   AuthTokenResponsePassword,
@@ -10,7 +11,6 @@ import {
   Provider,
   Session,
   SignInWithPasswordlessCredentials,
-  SupabaseClient,
   User,
   UserAttributes,
   UserResponse,
@@ -76,7 +76,7 @@ export class UserService {
 
   public async resetPasswordForEmail(
     email: string,
-  ): ReturnType<SupabaseClient['auth']['resetPasswordForEmail']> {
+  ): Promise<{ data: null; error: AuthError } | { data: Record<string, unknown>; error: null }> {
     return this.#supabaseClient.auth.resetPasswordForEmail(email, {
       redirectTo: this.#getRedirectUrlWithReturnUrl('/update-password'),
     });

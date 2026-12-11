@@ -20,8 +20,8 @@ import { WebStorageService } from '../web-storage/web-storage.service';
 
 @Service()
 export class ServiceWorkerService {
-  readonly #document = inject(DOCUMENT);
   readonly #destroyRef = inject(DestroyRef);
+  readonly #document = inject(DOCUMENT);
   readonly #swUpdate = inject(SwUpdate);
   readonly #alertService = inject(AlertService);
   readonly #analyticsService = inject(AnalyticsService);
@@ -76,7 +76,7 @@ export class ServiceWorkerService {
         },
       );
 
-      return Promise.resolve(true);
+      return true;
     }
 
     return this.#swUpdate.checkForUpdate();

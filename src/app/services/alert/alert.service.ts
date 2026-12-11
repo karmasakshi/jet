@@ -8,6 +8,7 @@ import { SettingsService } from '../settings/settings.service';
 export class AlertService {
   readonly #loggerService = inject(LoggerService);
   readonly #settingsService = inject(SettingsService);
+
   readonly #matSnackBar = injectAsync(
     async () => (await import('@angular/material/snack-bar')).MatSnackBar,
   );
@@ -20,13 +21,9 @@ export class AlertService {
     this.#loggerService.logServiceInitialization('AlertService');
   }
 
-  public showAlert(
-    message: string,
-    action: string = translate('alerts.ok'),
-    callback?: () => void,
-  ): void {
+  public showAlert(message: string, action?: string, callback?: () => void): void {
     void this.#matSnackBar().then((matSnackBar) => {
-      const matSnackBarRef = matSnackBar.open(message, action, {
+      const matSnackBarRef = matSnackBar.open(message, action ?? translate('alerts.ok'), {
         direction: this.#direction(),
         duration: 4500,
         verticalPosition: 'top',

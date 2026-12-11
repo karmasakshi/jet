@@ -15,11 +15,11 @@ import { ProgressBarService } from '../progress-bar/progress-bar.service';
 
 @Service()
 export class NavItemService {
-  readonly #router = inject(Router);
   readonly #destroyRef = inject(DestroyRef);
-  readonly #progressBarService = inject(ProgressBarService);
-  readonly #loggerService = inject(LoggerService);
+  readonly #router = inject(Router);
   readonly #alertService = inject(AlertService);
+  readonly #loggerService = inject(LoggerService);
+  readonly #progressBarService = inject(ProgressBarService);
 
   public readonly navItemPath = signal<string | undefined>(undefined);
   public readonly pendingNavItemPath = signal<string | undefined>(undefined);

@@ -12,7 +12,6 @@ describe('SupabaseEdgeFunctionService', () => {
       providers: [
         { provide: SUPABASE_CLIENT, useValue: undefined },
         { provide: LoggerService, useClass: LoggerServiceMock },
-        SupabaseEdgeFunctionService,
       ],
     });
     service = TestBed.inject(SupabaseEdgeFunctionService);

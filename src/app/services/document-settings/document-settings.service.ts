@@ -30,9 +30,9 @@ export class DocumentSettingsService {
   readonly #destroyRef = inject(DestroyRef);
   readonly #document = inject(DOCUMENT);
   readonly #meta = inject(Meta);
+  readonly #translocoService = inject(TranslocoService);
   readonly #loggerService = inject(LoggerService);
   readonly #settingsService = inject(SettingsService);
-  readonly #translocoService = inject(TranslocoService);
 
   readonly #colorSchemeOption: Signal<ColorSchemeOption>;
   readonly #languageOption: Signal<LanguageOption>;
