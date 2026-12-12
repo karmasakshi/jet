@@ -3,7 +3,6 @@ import { hasEmailGuard } from '@jet/guards/has-email/has-email.guard';
 import { hasUnsavedChangesGuard } from '@jet/guards/has-unsaved-changes/has-unsaved-changes.guard';
 import { isSignedInGuard } from '@jet/guards/is-signed-in/is-signed-in.guard';
 import { isSignedOutGuard } from '@jet/guards/is-signed-out/is-signed-out.guard';
-import { ProfileService } from '@jet/services/profile/profile.service';
 import { marker } from '@jsverse/transloco-keys-manager/marker';
 
 export const lazyRoutes: Routes = [
@@ -24,7 +23,6 @@ export const lazyRoutes: Routes = [
     loadComponent: async () =>
       (await import('@jet/components/profile-page/profile-page.component')).ProfilePageComponent,
     path: 'profile',
-    providers: [ProfileService],
   },
   {
     canActivate: [isSignedOutGuard],

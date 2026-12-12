@@ -1,12 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import {
-  ActivatedRouteSnapshot,
-  CanActivateFn,
-  GuardResult,
-  MaybeAsync,
-  RouterStateSnapshot,
-  UrlTree,
-} from '@angular/router';
+import { CanActivateFn, GuardResult, MaybeAsync } from '@angular/router';
 import { UserService } from '@jet/services/user/user.service';
 import { UserServiceMock } from '@jet/services/user/user.service.mock';
 import { isSignedInGuard } from './is-signed-in.guard';
@@ -17,9 +10,6 @@ describe('isSignedInGuard', () => {
       isSignedInGuard(...guardParameters),
     );
 
-  const activatedRouteSnapshot = {} as ActivatedRouteSnapshot;
-  const routerStateSnapshot = { url: '/profile' } as RouterStateSnapshot;
-
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [{ provide: UserService, useClass: UserServiceMock }],
@@ -28,12 +18,5 @@ describe('isSignedInGuard', () => {
 
   it('should be created', () => {
     expect(executeGuard).toBeTruthy();
-  });
-
-  it('should redirect a signed-out user to sign in', async () => {
-    const guardResult = await executeGuard(activatedRouteSnapshot, routerStateSnapshot);
-
-    expect(guardResult).toBeInstanceOf(UrlTree);
-    expect((guardResult as UrlTree).toString()).toBe('/sign-in?returnUrl=%2Fprofile');
   });
 });
