@@ -1,10 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatIconTestingModule } from '@angular/material/icon/testing';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { LoggerServiceMock } from '@jet/services/logger/logger.service.mock';
 import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { SvgIconServiceMock } from '@jet/services/svg-icon/svg-icon.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { FooterComponent } from './footer.component';
 
 describe('FooterComponent', () => {
@@ -12,17 +11,10 @@ describe('FooterComponent', () => {
   let fixture: ComponentFixture<FooterComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [
-        FooterComponent,
-        MatIconTestingModule,
-        TranslocoTestingModule.forRoot({ langs: { en: {} } }),
-      ],
-      providers: [
-        { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: SvgIconService, useClass: SvgIconServiceMock },
-      ],
-    }).compileComponents();
+    await MockBuilder(FooterComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock })
+      .provide({ provide: SvgIconService, useClass: SvgIconServiceMock });
 
     fixture = TestBed.createComponent(FooterComponent);
     component = fixture.componentInstance;

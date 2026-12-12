@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { AlertService } from '@jet/services/alert/alert.service';
 import { AlertServiceMock } from '@jet/services/alert/alert.service.mock';
 import { LoggerService } from '@jet/services/logger/logger.service';
@@ -8,7 +7,7 @@ import { ProgressBarService } from '@jet/services/progress-bar/progress-bar.serv
 import { ProgressBarServiceMock } from '@jet/services/progress-bar/progress-bar.service.mock';
 import { UserService } from '@jet/services/user/user.service';
 import { UserServiceMock } from '@jet/services/user/user.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { SignOutPageComponent } from './sign-out-page.component';
 
 describe('SignOutPageComponent', () => {
@@ -16,16 +15,12 @@ describe('SignOutPageComponent', () => {
   let fixture: ComponentFixture<SignOutPageComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [SignOutPageComponent, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
-      providers: [
-        provideRouter([]),
-        { provide: AlertService, useClass: AlertServiceMock },
-        { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: ProgressBarService, useClass: ProgressBarServiceMock },
-        { provide: UserService, useClass: UserServiceMock },
-      ],
-    }).compileComponents();
+    await MockBuilder(SignOutPageComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide({ provide: AlertService, useClass: AlertServiceMock })
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock })
+      .provide({ provide: ProgressBarService, useClass: ProgressBarServiceMock })
+      .provide({ provide: UserService, useClass: UserServiceMock });
 
     fixture = TestBed.createComponent(SignOutPageComponent);
     component = fixture.componentInstance;

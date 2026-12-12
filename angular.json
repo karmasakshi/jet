@@ -42,7 +42,8 @@
               "serviceWorker": "ngsw-config.json",
               "subresourceIntegrity": true
             },
-            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true }
+            "development": { "optimization": false, "extractLicenses": false, "sourceMap": true },
+            "test": { "aot": false }
           },
           "defaultConfiguration": "production"
         },
@@ -67,7 +68,12 @@
         },
         "test": {
           "builder": "@ngx-env/builder:unit-test",
-          "options": { "reporters": ["default"] }
+          "options": {
+            "buildTarget": "jet:build:development,test",
+            "providersFile": "src/test-providers.ts",
+            "reporters": ["default"],
+            "setupFiles": ["src/setup-vitest.ts"]
+          }
         },
         "lint": {
           "builder": "@angular-eslint/builder:lint",

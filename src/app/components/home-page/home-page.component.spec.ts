@@ -1,8 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { LoggerService } from '@jet/services/logger/logger.service';
 import { LoggerServiceMock } from '@jet/services/logger/logger.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { HomePageComponent } from './home-page.component';
 
 describe('HomePageComponent', () => {
@@ -10,10 +9,9 @@ describe('HomePageComponent', () => {
   let fixture: ComponentFixture<HomePageComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [HomePageComponent, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
-      providers: [provideRouter([]), { provide: LoggerService, useClass: LoggerServiceMock }],
-    }).compileComponents();
+    await MockBuilder(HomePageComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock });
 
     fixture = TestBed.createComponent(HomePageComponent);
     component = fixture.componentInstance;

@@ -17,7 +17,7 @@ Keep the codebase organized and readable by humans.
 - Log component initialization.
 - Use the component selector (without the `jet-` prefix) as its Transloco `prefix`.
 - Use the `title` attribute instead of `MatTooltip`; it pulls the CDK overlay into the bundle.
-- Import standalone Angular CDK and Material components, directives and pipes instead of their `NgModule`s; `MatIconTestingModule` is the exception.
+- Import standalone Angular CDK and Material components, directives and pipes instead of their `NgModule`s.
 
 ## Dependencies
 
@@ -80,3 +80,12 @@ Keep the codebase organized and readable by humans.
 ## Storage
 
 - Change a `LocalStorageKey` or `SessionStorageKey` value when the shape of its stored data changes incompatibly; unknown app keys are removed on initialization.
+
+## Tests
+
+- Replace the generated `TestBed` setup in component specs with `MockBuilder` from `ng-mocks`; it replaces the component's imports with stand-ins.
+- Add `.keep(NG_MOCKS_ROOT_PROVIDERS)` to `MockBuilder` so root services stay real unless mocked.
+- Provide mocks only for services the unit under test injects itself.
+- Add `provideRouter([])` only when the unit under test injects `ActivatedRoute`.
+- Avoid adding Transloco to specs; [test-providers.ts](./src/test-providers.ts) and [setup-vitest.ts](./src/setup-vitest.ts) provide it with empty translations, so templates render keys.
+- Keep `aot: false` in the `test` build configuration in [angular.json](./angular.json); `ng-mocks` needs it.

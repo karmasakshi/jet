@@ -4,7 +4,7 @@ import { LoggerService } from '@jet/services/logger/logger.service';
 import { LoggerServiceMock } from '@jet/services/logger/logger.service.mock';
 import { ToolbarTitleService } from '@jet/services/toolbar-title/toolbar-title.service';
 import { ToolbarTitleServiceMock } from '@jet/services/toolbar-title/toolbar-title.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { PageComponent } from './page.component';
 
 describe('PageComponent', () => {
@@ -12,14 +12,11 @@ describe('PageComponent', () => {
   let fixture: ComponentFixture<PageComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [PageComponent, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
-      providers: [
-        provideRouter([]),
-        { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: ToolbarTitleService, useClass: ToolbarTitleServiceMock },
-      ],
-    }).compileComponents();
+    await MockBuilder(PageComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide(provideRouter([]))
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock })
+      .provide({ provide: ToolbarTitleService, useClass: ToolbarTitleServiceMock });
 
     fixture = TestBed.createComponent(PageComponent);
     component = fixture.componentInstance;

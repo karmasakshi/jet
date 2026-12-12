@@ -1,5 +1,4 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { AlertService } from '../alert/alert.service';
 import { AlertServiceMock } from '../alert/alert.service.mock';
 import { LoggerService } from '../logger/logger.service';
@@ -14,7 +13,6 @@ describe('NavItemService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter([]),
         { provide: AlertService, useClass: AlertServiceMock },
         { provide: LoggerService, useClass: LoggerServiceMock },
         { provide: ProgressBarService, useClass: ProgressBarServiceMock },

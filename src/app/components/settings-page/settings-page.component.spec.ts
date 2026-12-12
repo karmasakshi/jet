@@ -1,6 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MatIconTestingModule } from '@angular/material/icon/testing';
-import { provideRouter } from '@angular/router';
 import { AlertService } from '@jet/services/alert/alert.service';
 import { AlertServiceMock } from '@jet/services/alert/alert.service.mock';
 import { LoggerService } from '@jet/services/logger/logger.service';
@@ -15,7 +13,7 @@ import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { SvgIconServiceMock } from '@jet/services/svg-icon/svg-icon.service.mock';
 import { WebStorageService } from '@jet/services/web-storage/web-storage.service';
 import { WebStorageServiceMock } from '@jet/services/web-storage/web-storage.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { SettingsPageComponent } from './settings-page.component';
 
 describe('SettingsPageComponent', () => {
@@ -23,23 +21,15 @@ describe('SettingsPageComponent', () => {
   let fixture: ComponentFixture<SettingsPageComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [
-        MatIconTestingModule,
-        SettingsPageComponent,
-        TranslocoTestingModule.forRoot({ langs: { en: {} } }),
-      ],
-      providers: [
-        provideRouter([]),
-        { provide: AlertService, useClass: AlertServiceMock },
-        { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: ProgressBarService, useClass: ProgressBarServiceMock },
-        { provide: ServiceWorkerService, useClass: ServiceWorkerServiceMock },
-        { provide: SettingsService, useClass: SettingsServiceMock },
-        { provide: SvgIconService, useClass: SvgIconServiceMock },
-        { provide: WebStorageService, useClass: WebStorageServiceMock },
-      ],
-    }).compileComponents();
+    await MockBuilder(SettingsPageComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide({ provide: AlertService, useClass: AlertServiceMock })
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock })
+      .provide({ provide: ProgressBarService, useClass: ProgressBarServiceMock })
+      .provide({ provide: ServiceWorkerService, useClass: ServiceWorkerServiceMock })
+      .provide({ provide: SettingsService, useClass: SettingsServiceMock })
+      .provide({ provide: SvgIconService, useClass: SvgIconServiceMock })
+      .provide({ provide: WebStorageService, useClass: WebStorageServiceMock });
 
     fixture = TestBed.createComponent(SettingsPageComponent);
     component = fixture.componentInstance;

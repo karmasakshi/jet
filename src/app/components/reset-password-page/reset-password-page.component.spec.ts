@@ -1,5 +1,4 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
 import { AlertService } from '@jet/services/alert/alert.service';
 import { AlertServiceMock } from '@jet/services/alert/alert.service.mock';
 import { LoggerService } from '@jet/services/logger/logger.service';
@@ -10,7 +9,7 @@ import { SvgIconService } from '@jet/services/svg-icon/svg-icon.service';
 import { SvgIconServiceMock } from '@jet/services/svg-icon/svg-icon.service.mock';
 import { UserService } from '@jet/services/user/user.service';
 import { UserServiceMock } from '@jet/services/user/user.service.mock';
-import { TranslocoTestingModule } from '@jsverse/transloco';
+import { MockBuilder, NG_MOCKS_ROOT_PROVIDERS } from 'ng-mocks';
 import { ResetPasswordPageComponent } from './reset-password-page.component';
 
 describe('ResetPasswordPageComponent', () => {
@@ -18,17 +17,13 @@ describe('ResetPasswordPageComponent', () => {
   let fixture: ComponentFixture<ResetPasswordPageComponent>;
 
   beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [ResetPasswordPageComponent, TranslocoTestingModule.forRoot({ langs: { en: {} } })],
-      providers: [
-        provideRouter([]),
-        { provide: AlertService, useClass: AlertServiceMock },
-        { provide: LoggerService, useClass: LoggerServiceMock },
-        { provide: ProgressBarService, useClass: ProgressBarServiceMock },
-        { provide: SvgIconService, useClass: SvgIconServiceMock },
-        { provide: UserService, useClass: UserServiceMock },
-      ],
-    }).compileComponents();
+    await MockBuilder(ResetPasswordPageComponent)
+      .keep(NG_MOCKS_ROOT_PROVIDERS)
+      .provide({ provide: AlertService, useClass: AlertServiceMock })
+      .provide({ provide: LoggerService, useClass: LoggerServiceMock })
+      .provide({ provide: ProgressBarService, useClass: ProgressBarServiceMock })
+      .provide({ provide: SvgIconService, useClass: SvgIconServiceMock })
+      .provide({ provide: UserService, useClass: UserServiceMock });
 
     fixture = TestBed.createComponent(ResetPasswordPageComponent);
     component = fixture.componentInstance;
