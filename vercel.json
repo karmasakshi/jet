@@ -22,5 +22,5 @@
     }
   ],
   "outputDirectory": "dist/jet/browser",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.csr.html" }]
+  "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.csr.html" }]
 }

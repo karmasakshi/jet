@@ -7,6 +7,7 @@ const perfectionist = require('eslint-plugin-perfectionist');
 
 module.exports = defineConfig([
   globalIgnores([
+    './api',
     './dist',
     './src/app/svgs',
     './src/app/types/supabase/database.type.ts',
