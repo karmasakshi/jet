@@ -14,7 +14,7 @@ describe('SkeletonCardComponent', () => {
       .provide({ provide: LoggerService, useClass: LoggerServiceMock });
 
     fixture = TestBed.createComponent(SkeletonCardComponent);
-    fixture.componentRef.setInput('height', undefined);
+    fixture.componentRef.setInput('heightPx', undefined);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -34,8 +34,8 @@ import { LoggerService } from '@jet/services/logger/logger.service';
 export class SkeletonCardComponent {
   readonly #loggerService = inject(LoggerService);
 
-  public readonly height = input.required<number>();
-  public readonly width = input<number | undefined>(undefined);
+  public readonly heightPx = input.required<number>();
+  public readonly widthPx = input<number | undefined>(undefined);
 
   public constructor() {
     this.#loggerService.logComponentInitialization('SkeletonCardComponent');

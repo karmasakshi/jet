@@ -1,8 +1,8 @@
-@let _height = height();
-@let _width = width();
+@let _heightPx = heightPx();
+@let _widthPx = widthPx();
 
 <mat-card
   class="overflow-hidden"
-  [style.height]="`${_height}px`"
-  [style.width]="!_width ? '100%' : `${_width}px`"
+  [style.height]="`${_heightPx}px`"
+  [style.width]="!_widthPx ? '100%' : `${_widthPx}px`"
 />

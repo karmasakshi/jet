@@ -1,12 +1,19 @@
 import { DestroyRef, DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PRIMARY_OUTLET, RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { DocumentMeta } from '@jet/interfaces/document-meta.interface';
 import { TranslocoService } from '@jsverse/transloco';
 import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { catchError, of, Subscription, switchMap } from 'rxjs';
 import { WebSite, WithContext } from 'schema-dts';
 import { LoggerService } from '../logger/logger.service';
+
+interface DocumentMeta {
+  description: string;
+  noIndex: boolean;
+  og: { image: string; type: string };
+  title: string;
+  twitter: { card: 'app' | 'player' | 'summary_large_image' | 'summary' };
+}
 
 const DEFAULT_DOCUMENT_META: Omit<DocumentMeta, 'description' | 'title'> = {
   noIndex: false,

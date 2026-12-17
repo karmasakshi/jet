@@ -22,7 +22,6 @@
           mat-list-item
           matListItemTitle
           [activated]="_navItemPath === navItem.path"
-          [attr.aria-busy]="navItem.path === _pendingNavItemPath || null"
           [routerLink]="[navItem.path]"
           (click)="clickNavItem.emit()"
         >

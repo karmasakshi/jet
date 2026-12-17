@@ -1,22 +1,18 @@
 @import 'tailwindcss';
 @import 'tailwind-scrollbar-hide/v4';
 
-.carousel {
-  @apply flex gap-4 overflow-x-auto px-4 py-0.5 scrollbar-hide;
-
-  > * {
-    @apply flex-none;
+/* Breakpoints.Web from https://github.com/angular/components/blob/main/src/cdk/layout/breakpoints.ts */
+@custom-variant web {
+  @media (min-width: 840px) and (orientation: portrait),
+    (min-width: 1280px) and (orientation: landscape) {
+    @slot;
   }
 }
 
-.centered-card {
-  @apply max-w-120 mx-auto w-full;
+.carousel {
+  @apply flex gap-4 overflow-x-auto px-4 py-0.5 scrollbar-hide *:flex-none;
 }
 
 .stack {
   @apply flex flex-col gap-4;
-}
-
-.title {
-  font: var(--mat-sys-title-large);
 }

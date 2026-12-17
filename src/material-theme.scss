@@ -180,7 +180,7 @@ body {
 
     main {
       flex: 1;
-      padding-bottom: 16px;
+      padding-bottom: 160px;
       padding-inline-end: calc(16px + var(--jet-safe-area-end));
       padding-inline-start: 16px;
       padding-top: 16px;
@@ -242,7 +242,6 @@ body {
           text-container-height: 60px,
           text-label-text-color: var(--mat-sys-on-surface),
           tonal-container-height: 60px,
-          tonal-horizontal-padding: 12px,
         )
       );
 
