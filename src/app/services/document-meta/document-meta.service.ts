@@ -2,7 +2,6 @@ import { DestroyRef, DOCUMENT, inject, Service } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PRIMARY_OUTLET, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
-import { marker } from '@jsverse/transloco-keys-manager/marker';
 import { catchError, of, Subscription, switchMap } from 'rxjs';
 import { WebSite, WithContext } from 'schema-dts';
 import { LoggerService } from '../logger/logger.service';
@@ -20,8 +19,6 @@ const DEFAULT_DOCUMENT_META: Omit<DocumentMeta, 'description' | 'title'> = {
   og: { image: new URL('/og-image.jpg', import.meta.env.NG_APP_APP_URL).href, type: 'website' },
   twitter: { card: 'summary_large_image' },
 };
-const DEFAULT_DESCRIPTION_KEY = marker('constants.document-meta.description');
-const DEFAULT_TITLE_KEY = marker('constants.document-meta.title');
 const SITE_NAME = 'Jet';
 
 const WEBSITE_JSON_LD: WithContext<WebSite> = {
@@ -53,8 +50,8 @@ export class DocumentMetaService extends TitleStrategy {
   public override updateTitle(routerStateSnapshot: RouterStateSnapshot): void {
     let route = routerStateSnapshot.root;
     let documentMeta: Partial<DocumentMeta> | undefined;
-    let descriptionKey: string = DEFAULT_DESCRIPTION_KEY;
-    let titleKey: string = DEFAULT_TITLE_KEY;
+    let descriptionKey = '';
+    let titleKey = '';
 
     while (true) {
       documentMeta = route.data['documentMeta'] ?? documentMeta;
@@ -82,9 +79,13 @@ export class DocumentMetaService extends TitleStrategy {
             .pipe(catchError(() => of([]))),
         ),
       )
-      .subscribe(([translatedTitle, translatedDescription]) => {
-        this.#updateTitle(documentMeta?.title ?? routeTitle ?? translatedTitle ?? SITE_NAME);
-        this.#updateDescription(documentMeta?.description ?? translatedDescription ?? '');
+      .subscribe(([translatedTitle = '', translatedDescription = '']) => {
+        this.#updateTitle(
+          documentMeta?.title ??
+            routeTitle ??
+            (translatedTitle === '' ? SITE_NAME : translatedTitle),
+        );
+        this.#updateDescription(documentMeta?.description ?? translatedDescription);
       });
     this.#updateCanonical(url.href);
     this.#updateWebsiteJsonLd(url.pathname === '/');
