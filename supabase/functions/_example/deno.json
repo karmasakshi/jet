@@ -1,7 +1,7 @@
 {
   "imports": {
     "@jet/": "../_shared/",
-    "@supabase/functions-js": "jsr:@supabase/functions-js@^2.120.0",
+    "@supabase/functions-js": "jsr:@supabase/functions-js@^2.120.1",
     "@supabase/server": "jsr:@supabase/server@^1.10.0",
     "@zod/zod": "jsr:@zod/zod@^4.6.7"
   }
