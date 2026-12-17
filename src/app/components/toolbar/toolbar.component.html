@@ -21,7 +21,6 @@
         type="button"
         [aria-label]="t('toggle-menu')"
         [jetAnalyticsEvent]="{ name: 'toggle_sidenav' }"
-        [title]="t('toggle-menu')"
         (click)="toggleMatSidenav.emit()"
       >
         <mat-icon svgIcon="short-text-fill" />
@@ -29,9 +28,8 @@
     } @else {
       <a
         matIconButton
-        [aria-label]="t('open-home')"
+        [aria-label]="t('home')"
         [jetAnalyticsEvent]="{ name: 'open_home' }"
-        [title]="t('home')"
         [routerLink]="['/']"
       >
         <mat-icon svgIcon="logo" />

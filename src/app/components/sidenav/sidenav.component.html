@@ -5,9 +5,8 @@
   <mat-toolbar class="jet-sidenav-toolbar">
     <a
       matIconButton
-      [aria-label]="t('open-home')"
+      [aria-label]="t('home')"
       [jetAnalyticsEvent]="{ name: 'open_home' }"
-      [title]="t('home')"
       [routerLink]="['/']"
       (click)="clickNavItem.emit()"
     >
@@ -18,7 +17,6 @@
     <mat-nav-list>
       @for (navItem of navItems; track navItem.path) {
         <a
-          /* [title]="navItem.nameKey | transloco" */
           mat-list-item
           matListItemTitle
           [activated]="_navItemPath === navItem.path"
@@ -30,6 +28,7 @@
               diameter="24"
               matListItemIcon
               mode="indeterminate"
+              [aria-label]="t('loading')"
             />
           } @else {
             <mat-icon

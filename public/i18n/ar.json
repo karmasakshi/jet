@@ -42,9 +42,9 @@
   },
   "message-page": {
     "document-meta": { "title": "رسالة" },
+    "home": "الرئيسية",
     "message": "رسالة",
     "not-found": "غير موجود",
-    "open-home": "فتح الرئيسية",
     "sign-in-link-description": "انقر على الرابط الموجود في البريد الإلكتروني الذي أرسلناه لتسجيل الدخول.",
     "sign-in-link-sent": "تم إرسال رابط تسجيل الدخول",
     "that-page-doesnt-exist": "هذه الصفحة غير موجودة.",
@@ -53,6 +53,7 @@
     "verify-link-description": "انقر على الرابط الموجود في البريد الإلكتروني الذي أرسلناه للتحقق من بريدك الإلكتروني.",
     "well-email-you": "سنرسل إليك بريدًا إلكترونيًا"
   },
+  "nav": { "loading": "جارٍ التحميل..." },
   "paginator": {
     "first-page": "الصفحة الأولى",
     "last-page": "الصفحة الأخيرة",
@@ -101,7 +102,7 @@
     "reset": "إعادة تعيين",
     "reset-settings-and-reload": "إعادة تعيين الإعدادات وإعادة التحميل"
   },
-  "sidenav": { "home": "الرئيسية", "open-home": "فتح الرئيسية" },
+  "sidenav": { "home": "الرئيسية", "loading": "جارٍ التحميل..." },
   "sign-in-page": {
     "clear": "مسح",
     "document-meta": { "title": "تسجيل الدخول" },
@@ -150,12 +151,7 @@
     "sign-up": "إنشاء حساب",
     "toggle-visibility": "إظهار/إخفاء"
   },
-  "toolbar": {
-    "home": "الرئيسية",
-    "loading": "جارٍ التحميل...",
-    "open-home": "فتح الرئيسية",
-    "toggle-menu": "تبديل القائمة"
-  },
+  "toolbar": { "home": "الرئيسية", "loading": "جارٍ التحميل...", "toggle-menu": "تبديل القائمة" },
   "update-password-page": {
     "document-meta": { "title": "تحديث كلمة المرور" },
     "email": "البريد الإلكتروني",

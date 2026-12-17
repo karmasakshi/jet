@@ -42,9 +42,9 @@
   },
   "message-page": {
     "document-meta": { "title": "Message" },
+    "home": "Home",
     "message": "Message",
     "not-found": "Not found",
-    "open-home": "Open Home",
     "sign-in-link-description": "Click the link in the email we sent to sign in.",
     "sign-in-link-sent": "Sign in link sent",
     "that-page-doesnt-exist": "That page doesn't exist.",
@@ -53,6 +53,7 @@
     "verify-link-description": "Click the link in the email we sent to verify your email.",
     "well-email-you": "We'll email you"
   },
+  "nav": { "loading": "Loading..." },
   "paginator": {
     "first-page": "First page",
     "last-page": "Last page",
@@ -101,7 +102,7 @@
     "reset": "Reset",
     "reset-settings-and-reload": "Reset settings and reload"
   },
-  "sidenav": { "home": "Home", "open-home": "Open Home" },
+  "sidenav": { "home": "Home", "loading": "Loading..." },
   "sign-in-page": {
     "clear": "Clear",
     "document-meta": { "title": "Sign In" },
@@ -150,12 +151,7 @@
     "sign-up": "Sign up",
     "toggle-visibility": "Toggle visibility"
   },
-  "toolbar": {
-    "home": "Home",
-    "loading": "Loading...",
-    "open-home": "Open Home",
-    "toggle-menu": "Toggle menu"
-  },
+  "toolbar": { "home": "Home", "loading": "Loading...", "toggle-menu": "Toggle menu" },
   "update-password-page": {
     "document-meta": { "title": "Update Password" },
     "email": "Email",
