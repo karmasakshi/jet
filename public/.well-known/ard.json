@@ -5,7 +5,7 @@
       "displayName": "Jet",
       "type": "application/mcp-server-card+json",
       "url": "https://jet-tau.vercel.app/mcp/server.json",
-      "description": "Angular starter kit for building high quality PWAs.",
+      "description": "Angular starter kit for building beautiful, fast, secure PWAs.",
       "capabilities": [],
       "representativeQueries": []
     }

@@ -1,6 +1,6 @@
 # Jet
 
-Angular starter kit for building high-quality PWAs.
+Angular starter kit for building beautiful, fast, secure PWAs.
 
 <br />
 

@@ -34,8 +34,8 @@
   "footer": { "v-x": "v{{ x }}" },
   "home-page": {
     "document-meta": {
-      "description": "A modern Angular starter kit for AI agents to build polished, production-ready PWAs.",
-      "title": "Jet: Angular starter kit for building high quality PWAs"
+      "description": "Angular starter kit for building beautiful, fast, secure PWAs.",
+      "title": "Jet: Angular starter kit for building quality PWAs"
     },
     "toolbar-title": "Jet"
   },
