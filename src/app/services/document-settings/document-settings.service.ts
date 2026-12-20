@@ -89,7 +89,8 @@ export class DocumentSettingsService {
 
   #disableUserScalable(): void {
     this.#meta.updateTag({
-      content: 'initial-scale=0.85, user-scalable=no, viewport-fit=cover, width=device-width',
+      content:
+        'initial-scale=0.85, interactive-widget=resizes-visual, user-scalable=no, viewport-fit=cover, width=device-width',
       name: 'viewport',
     });
   }
